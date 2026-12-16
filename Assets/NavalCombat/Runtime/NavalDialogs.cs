@@ -67,6 +67,20 @@ public sealed partial class NavalGame
         page.Actions.Clear();ActionButton(page.Actions,U("Ui.Pause.Cancel"),CloseDialog);
         ActionButton(page.Actions,U("Ui.Pause.Confirm"),()=>{ClearDialogs();action();});
     }
+    void OpenMobilityDecision()
+    {
+        var title = Message("Conclude battle?", "戦闘を終了しますか？", "结束海战？", "結束海戰？");
+        var page = PushDialog(title, Text(Message(
+            "Fewer than two fleets remain operational. You can continue fighting with any weapons still available.",
+            "行動可能な艦隊が二つ未満になりました。使用可能な兵装で戦闘を続行できます。",
+            "仍能作战的舰队已不足两方。可以结束海战，也可以用剩余武器继续交战。",
+            "仍能作戰的艦隊已不足兩方。可以結束海戰，也可以用剩餘武器繼續交戰。")));
+        void Decide(bool end) { ClearDialogs(); Session.ResolveMobilityDecision(end); }
+        page.Actions.Clear();
+        ActionButton(page.Actions, Message("Continue fighting","戦闘続行","继续交战","繼續交戰"), () => Decide(false));
+        ActionButton(page.Actions, Message("Conclude battle","戦闘終了","结束海战","結束海戰"), () => Decide(true));
+    }
+
     void OpenPause()
     {
         var body=new VisualElement();body.AddToClassList("menu-body");body.Add(Text(Session?.ScenarioTitle??L("ScenarioArchiveNavalCombat")));
@@ -293,7 +307,31 @@ public sealed partial class NavalGame
     void OpenSettingsDialog()
     {
         var body=new ScrollView();body.AddToClassList("grow");
-        var languageSource=Q<DropdownField>("language");var languageSetting=new DropdownField("Language",languageSource.choices,languageSource.index){name="settingsLanguage"};body.Add(languageSetting);
+        var languageSource=Q<DropdownField>("language");var languageSetting=new DropdownField(Message("Language","言語","语言","語言"),languageSource.choices,languageSource.index){name="settingsLanguage"};body.Add(languageSetting);
+        var game = CurrentScreen == "archive" ? null : Session?.GameState;
+        var mode = game?.scenarioState.leaderRules ?? PreferredLeaderRules;
+        var leaderRules = new DropdownField(Message("Leader rules","指揮官能力ルール","将领能力规则","將領能力規則"), new()
+        {
+            Message("None", "なし", "无", "無"),
+            Message("Classic", "クラシック", "经典", "經典"),
+            Message("Enhanced", "強化", "增强", "增強")
+        }, (int)mode) { name = "settingsLeaderRules" };
+        body.Add(leaderRules);
+        var immobileShips = ImmobileShipRuleField(game?.scenarioState.resolveImmobileShips ?? ResolveImmobileShips);
+        body.Add(immobileShips);
+        var structuralDamage = StructuralDamageRuleField(game?.scenarioState.sinkOnStructuralDamage ?? StructuralDamageSinking);
+        body.Add(structuralDamage);
+        DropdownField moonlight = null;
+        if (game != null)
+        {
+            moonlight = new DropdownField(Message("Moonlight","月明かり","月光","月光"), new()
+            {
+                Message("Automatic (astronomical)","自動（天文）","自动（按天象）","自動（按天象）"),
+                Message("Moonlit","月明かりあり","有月光","有月光"),
+                Message("Moonless","月明かりなし","无月光","無月光")
+            }, (int)game.scenarioState.Moonlight) { name = "settingsMoonlight" };
+            body.Add(moonlight);
+        }
         var fog=new Toggle(Message("Fog of war","戦場の霧","战争迷雾","戰爭迷霧")){name="settingsFogOfWar",value=fogOfWar};body.Add(fog);
         var debug=new Toggle(Message("Debug mode","デバッグモード","调试模式","除錯模式")){name="settingsDebug",value=debugMode};body.Add(debug);
         var follow=new Toggle(Message("Camera follows selection","選択艦を追尾","相机跟随选中舰艇","相機跟隨選中艦艇")){value=World.Follow};body.Add(follow);
@@ -306,6 +344,7 @@ public sealed partial class NavalGame
         var noPenetrationDamage=new Slider(U("Ui.No Penetration Damage Coef"),0,1){name="settingsNoPenetrationDamage",showInputField=true,value=(float)CoreParameter.Instance.noPenetrationDamageCoef};body.Add(noPenetrationDamage);
         var projectiles=new DropdownField(L("GunneryProjectileVisuals"),new(){NavalText.Instance.Get("None"),Message("Projectiles","砲弾","弹丸","彈丸"),Message("Projectiles and trails","砲弾と曳跡","弹丸与轨迹","彈丸與軌跡")},(int)World.ProjectileMode);body.Add(projectiles);
         var style=new DropdownField(U("Ui.Scene.Style"),new(){U("Ui.Scene.Color"),U("Ui.Scene.Wireframe"),U("Ui.Scene.Sketch"),U("Ui.Scene.LineArt")},World.SceneStyle);body.Add(style);
+        var shipPaint=NavalPaintPreferences.CreateField();body.Add(shipPaint);
         var prefix=new DropdownField(U("Ui.MapShipName.Prefix"),new(){U("Ui.MapShipName.None"),U("Ui.MapShipName.Classic"),U("Ui.MapShipName.Extended")},(int)shipNamePrefix);body.Add(prefix);
         var trim=new Toggle(U("Ui.MapShipName.Trim")){value=trimShipSuffix};body.Add(trim);
         var labels=new DropdownField(Message("Ship labels","艦名表示","舰名显示模式","艦名顯示模式"),new(){Message("Hide overlaps","重複を非表示","隐藏重叠","隱藏重疊"),Message("Always show","常に表示","总是显示","總是顯示"),Message("Local avoidance","近距離回避","简单避让","簡單避讓"),Message("Full avoidance","全域回避","完全避让","完全避讓")},shipLabelMode);body.Add(labels);
@@ -313,6 +352,26 @@ public sealed partial class NavalGame
         var minPixels=new FloatField(Message("Minimum ship length (px)","最小艦長 (px)","最小舰长（像素）","最小艦長（像素）")){value=shipLabelMinPixels};body.Add(minPixels);minPixels.SetEnabled(hideSmall.value);hideSmall.RegisterValueChangedCallback(e=>minPixels.SetEnabled(e.newValue));
         var page=PushDialog(L("Settings"),body,size:"medium");ActionButton(page.Actions,L("Apply"),()=>
         {
+            var rules = (LeaderRuleMode)leaderRules.index;
+            PreferredLeaderRules = rules;
+            ResolveImmobileShips = immobileShips.value;
+            StructuralDamageSinking = structuralDamage.value;
+            if (game != null)
+            {
+                game.scenarioState.resolveImmobileShips = immobileShips.value;
+                if (game.scenarioState.Moonlight != (MoonlightMode)moonlight.index)
+                {
+                    game.scenarioState.Moonlight = (MoonlightMode)moonlight.index;
+                    game.RefreshVisualContacts();
+                }
+                game.scenarioState.immobileShipRuleChosen = true;
+                game.scenarioState.sinkOnStructuralDamage = structuralDamage.value;
+                game.scenarioState.structuralDamageRuleChosen = true;
+                game.scenarioState.leaderRules = rules;
+                game.scenarioState.leaderRulesChosen = true;
+                game.PrepareLeaderInfluence();
+            }
+            NavalPaintPreferences.Enhanced=shipPaint.index==1;
             if(fogOfWar!=fog.value)
             {
                 fogOfWar=fog.value;

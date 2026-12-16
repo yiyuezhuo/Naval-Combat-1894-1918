@@ -28,7 +28,7 @@ public sealed partial class NavalGame
         portrait=new NavalLeaderPortraitView(this,()=>Cycle(-1),()=>Cycle(1));
         portrait.DisplayedLeaderChanged+=leader=>
         {
-            snapshot?.Dispose();snapshot=DossierSnapshotFactory.CreateLeader(leader);
+            snapshot?.Dispose();snapshot=DossierSnapshotFactory.CreateLeader(leader, Session);
             details.Clear();
             if(snapshot!=null){details.Add(Text(snapshot.Title,"title"));details.Add(BuildDossierBody(snapshot));}
         };

@@ -8370,4 +8370,31 @@ https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo</value>
   <data name="Ui.Shell.BattleTimeRange" xml:space="preserve">
     <value>開始  {0:yyyy-MM-dd HH:mm:ss zzz}&#10;結束  {1:yyyy-MM-dd HH:mm:ss zzz}</value>
   </data>
+  <data name="Core.Sunk due to structural damage (&gt;1000% damage)" xml:space="preserve">
+    <value>因結構損傷（&gt;1000% 損傷）沉沒</value>
+  </data>
+  <data name="Ui.ShipPaint.Title" xml:space="preserve"><value>艦船塗裝</value></data>
+  <data name="Ui.ShipPaint.Realistic" xml:space="preserve"><value>真實</value></data>
+  <data name="Ui.ShipPaint.Enhanced" xml:space="preserve"><value>增強</value></data>
+  <data name="Ui.ShipPaint.Hint" xml:space="preserve"><value>真實模式沿用原有配色。增強模式採用以和平時期為靈感的塗裝。</value></data>
+  <data name="Core.ShipGunAppearance.HoodedShield" xml:space="preserve">
+    <value>帶頂砲盾</value>
+  </data>
+  <data name="Core.GunMounting.TurretOrGunMount" xml:space="preserve">
+    <value>砲塔／普通砲座</value>
+  </data>
+  <data name="Core.GunMounting.Casemate" xml:space="preserve">
+    <value>砲廓</value>
+  </data>
+  <data name="Core.GunMounting.Fixed" xml:space="preserve">
+    <value>固定砲架</value>
+  </data>
+  <data name="Core.TorpedoMounting.Trainable" xml:space="preserve">
+    <value>可旋轉</value>
+  </data>
+  <data name="Core.TorpedoMounting.Fixed" xml:space="preserve">
+    <value>固定</value>
+  </data>
+  <data name="Ui.CommandInfluence" xml:space="preserve"><value>指揮鏈修正</value></data>
+  <data name="Ui.AnonymousCaptain" xml:space="preserve"><value>匿名艦長</value></data>
 </root>

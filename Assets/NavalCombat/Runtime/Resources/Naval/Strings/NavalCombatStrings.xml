@@ -8371,4 +8371,31 @@ Threshold {3:0.00} (not a hit probability)</value>
   <data name="Ui.Shell.BattleTimeRange" xml:space="preserve">
     <value>Start  {0:yyyy-MM-dd HH:mm:ss zzz}&#10;End  {1:yyyy-MM-dd HH:mm:ss zzz}</value>
   </data>
+  <data name="Core.Sunk due to structural damage (&gt;1000% damage)" xml:space="preserve">
+    <value>Sunk due to structural damage (&gt;1000% damage)</value>
+  </data>
+  <data name="Ui.ShipPaint.Title" xml:space="preserve"><value>Ship paint</value></data>
+  <data name="Ui.ShipPaint.Realistic" xml:space="preserve"><value>Realistic</value></data>
+  <data name="Ui.ShipPaint.Enhanced" xml:space="preserve"><value>Enhanced</value></data>
+  <data name="Ui.ShipPaint.Hint" xml:space="preserve"><value>Realistic uses the original colours. Enhanced uses peacetime-inspired liveries.</value></data>
+  <data name="Core.ShipGunAppearance.HoodedShield" xml:space="preserve">
+    <value>Hooded shield</value>
+  </data>
+  <data name="Core.GunMounting.TurretOrGunMount" xml:space="preserve">
+    <value>Turret / gun mount</value>
+  </data>
+  <data name="Core.GunMounting.Casemate" xml:space="preserve">
+    <value>Casemate</value>
+  </data>
+  <data name="Core.GunMounting.Fixed" xml:space="preserve">
+    <value>Fixed mount</value>
+  </data>
+  <data name="Core.TorpedoMounting.Trainable" xml:space="preserve">
+    <value>Trainable</value>
+  </data>
+  <data name="Core.TorpedoMounting.Fixed" xml:space="preserve">
+    <value>Fixed</value>
+  </data>
+  <data name="Ui.CommandInfluence" xml:space="preserve"><value>Command influence</value></data>
+  <data name="Ui.AnonymousCaptain" xml:space="preserve"><value>Anonymous captain</value></data>
 </root>

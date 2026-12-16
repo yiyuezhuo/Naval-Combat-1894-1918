@@ -15,6 +15,35 @@ namespace NavalCombat.Unity
 [RequireComponent(typeof(UIDocument))]
 public sealed partial class NavalGame : MonoBehaviour
 {
+    static bool StructuralDamageSinking
+    {
+        get => PlayerPrefs.GetInt("Naval.StructuralDamageSinking", 1) != 0;
+        set => PlayerPrefs.SetInt("Naval.StructuralDamageSinking", value ? 1 : 0);
+    }
+    static Toggle StructuralDamageRuleField(bool enabled) => new Toggle(Message(
+        "Sink ships above 1000% damage", "損傷が1000%を超えた艦は沈没", "损伤超过 1000% 时沉没", "損傷超過 1000% 時沉沒"))
+        { name = "settingsStructuralDamageSinking", value = enabled };
+
+    static bool ResolveImmobileShips
+    {
+        get => PlayerPrefs.GetInt("Naval.ResolveImmobileShips", 0) != 0;
+        set => PlayerPrefs.SetInt("Naval.ResolveImmobileShips", value ? 1 : 0);
+    }
+    static Toggle ImmobileShipRuleField(bool enabled) => new Toggle(Message("Post-battle immobile ships","戦闘後の航行不能艦処理","战后不可机动舰船处理","戰後不可機動艦船處理"))
+    {
+        name = "settingsImmobileShips", value = enabled,
+        tooltip = Message("Sink permanently immobile ships with armed mobile enemies and no armed mobile allies within 36,000 yards.",
+            "36,000ヤード以内に航行可能な武装敵艦がいて、同条件の味方艦がいない場合、航行能力を回復できない艦を沈没とします。",
+            "本场无法恢复机动的舰船，若 36,000 码内有可机动的武装敌舰且无同条件的友舰，则在战后判沉。",
+            "本場無法恢復機動的艦船，若 36,000 碼內有可機動的武裝敵艦且無同條件的友艦，則在戰後判沉。")
+    };
+
+    static LeaderRuleMode PreferredLeaderRules
+    {
+        get => (LeaderRuleMode)Math.Clamp(PlayerPrefs.GetInt("Naval.LeaderRules", (int)LeaderRuleMode.Classic), 0, 2);
+        set => PlayerPrefs.SetInt("Naval.LeaderRules", (int)value);
+    }
+
     public BattleSession Session { get; private set; }
     public NavalWorld World { get; private set; }
     public bool Ready { get; private set; }
@@ -214,6 +243,23 @@ public sealed partial class NavalGame : MonoBehaviour
             NavalHostServices.Configure();Session=new BattleSession(source);
             var loaded=await Session.LoadScenarioAsync(chosen.Id,lifetime.Token);if(this==null)return;
             if(!loaded)throw new InvalidOperationException(Session.ErrorMessage+"\n"+Session.ErrorDetails);
+            var state = Session.GameState.scenarioState;
+            if (!state.structuralDamageRuleChosen)
+            {
+                state.sinkOnStructuralDamage = StructuralDamageSinking;
+                state.structuralDamageRuleChosen = true;
+            }
+            if (!state.immobileShipRuleChosen)
+            {
+                state.resolveImmobileShips = ResolveImmobileShips;
+                state.immobileShipRuleChosen = true;
+            }
+            if (!state.leaderRulesChosen)
+            {
+                state.leaderRules = PreferredLeaderRules;
+                state.leaderRulesChosen = true;
+            }
+            Session.GameState.PrepareLeaderInfluence();
             Session.GunneryShotsResolved += OnShots;
             Session.GameState.InitializeLeaderEmbarkation();
             IndexCommanders();
@@ -360,6 +406,7 @@ public sealed partial class NavalGame : MonoBehaviour
                 Session.GameState.ContactSince(Session.PlayerRootGroupId,SelectedShip)>beforeAdvance))Select(null);
             if(contextMenu?.userData is ShipLog hit && !Session.CanDisplay(hit))CloseContext();
         }
+        if(Session.AwaitingMobilityDecision && !modal) OpenMobilityDecision();
         if(Session.Phase!=lastPhase){lastPhase=Session.Phase;if(Session.Phase==BattlePhase.Ended)ShowReport();if(Session.Phase==BattlePhase.Faulted)OpenFault(Session.ErrorMessage,Session.ErrorDetails);}
         if(Time.unscaledTime<nextRefresh)return;nextRefresh=Time.unscaledTime+.25f;
         RefreshBattleClock();
