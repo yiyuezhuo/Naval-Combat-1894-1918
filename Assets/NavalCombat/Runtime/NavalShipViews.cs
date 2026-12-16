@@ -68,7 +68,7 @@ public sealed partial class NavalWorld
             if(view.Marker!=null)view.Marker.gameObject.SetActive(marker);
             bool closeUp=NearPreview(position);
             if(marker&&!closeUp){if(view.Model!=null)view.Model.gameObject.SetActive(false);continue;}
-            var pose=ShipLayoutMesh.UpdatePose(ship);pose.ApplyShots(ship,Gunfire);
+            var pose=ShipLayoutMesh.UpdatePose(ship);pose.ApplyShots(ship,Gunfire,(float)ship.headingDeg);
             if(!ReferenceEquals(view.Geometry,pose.Model))BuildShipView(view,pose.Model);
             int layer=marker?PreviewLayer:0;
             if(view.ModelLayer!=layer){foreach(var part in view.ModelParts)part.gameObject.layer=layer;view.ModelLayer=layer;}

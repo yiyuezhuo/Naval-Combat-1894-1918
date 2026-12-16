@@ -36,23 +36,23 @@ internal sealed class NavalMesh
     }
     internal void Quad(Vector3 a, Vector3 b, Vector3 c, Vector3 d, Vector3 color)
     { Triangle(a, b, c, color); Triangle(a, c, d, color); }
-    internal void Box(Vector3 center, Vector3 size, Vector3 color)
+    internal void Box(Vector3 center, Vector3 size, Vector3 color, Vector3? topColor = null)
     {
         var a = center - size / 2; var b = center + size / 2;
-        Quad(new(a.X,a.Y,b.Z),new(b.X,a.Y,b.Z),b,new(a.X,b.Y,b.Z),color);
+        Quad(new(a.X,a.Y,b.Z),new(b.X,a.Y,b.Z),b,new(a.X,b.Y,b.Z),topColor ?? color);
         Quad(a,new(b.X,a.Y,a.Z),new(b.X,a.Y,b.Z),new(a.X,a.Y,b.Z),color);
         Quad(new(b.X,a.Y,a.Z),new(b.X,b.Y,a.Z),b,new(b.X,a.Y,b.Z),color);
         Quad(new(b.X,b.Y,a.Z),new(a.X,b.Y,a.Z),new(a.X,b.Y,b.Z),b,color);
         Quad(new(a.X,b.Y,a.Z),a,new(a.X,a.Y,b.Z),new(a.X,b.Y,b.Z),color);
     }
-    internal void Cylinder(Vector3 center, float radius, float height, Vector3 color, int sides = 10)
+    internal void Cylinder(Vector3 center, float radius, float height, Vector3 color, int sides = 10, Vector3? topColor = null)
     {
         for (var i=0; i<sides; i++)
         {
             var a = center + new Vector3(MathF.Cos(i*(2 * MathF.PI)/sides)*radius,MathF.Sin(i*(2 * MathF.PI)/sides)*radius,0);
             var b = center + new Vector3(MathF.Cos((i+1)*(2 * MathF.PI)/sides)*radius,MathF.Sin((i+1)*(2 * MathF.PI)/sides)*radius,0);
             var z = new Vector3(0,0,height);
-            Quad(a,b,b+z,a+z,color); Triangle(center+z,a+z,b+z,color);
+            Quad(a,b,b+z,a+z,color); Triangle(center+z,a+z,b+z,topColor ?? color);
         }
     }
 }

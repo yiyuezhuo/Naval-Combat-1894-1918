@@ -3,7 +3,8 @@
   "references": [
     "NavalCombat.Core",
     "NavalCombat.Application",
-    "Unity.InputSystem"
+    "Unity.InputSystem",
+    "Unity.RenderPipelines.Universal.Runtime"
   ],
   "autoReferenced": true
 }
