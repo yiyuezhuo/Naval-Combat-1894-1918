@@ -5,7 +5,7 @@ Shader "Naval/GunneryParticle"
         Tags { "RenderPipeline"="UniversalPipeline" "Queue"="Transparent" "RenderType"="Transparent" }
         Pass
         {
-            Blend SrcAlpha OneMinusSrcAlpha
+            Blend SrcAlpha OneMinusSrcAlpha, One OneMinusSrcAlpha
             ZWrite Off
             Cull Off
             HLSLPROGRAM
@@ -16,7 +16,7 @@ Shader "Naval/GunneryParticle"
             float _Emissive;
             struct Attributes { float4 positionOS:POSITION; half4 color:COLOR; float2 uv:TEXCOORD0; };
             struct Varyings { float4 positionCS:SV_POSITION; half4 color:COLOR; float2 uv:TEXCOORD0; float height:TEXCOORD1; };
-            Varyings vert(Attributes v){Varyings o;float3 world=TransformObjectToWorld(v.positionOS.xyz);o.positionCS=TransformWorldToHClip(world);o.height=world.y;o.color=v.color;o.uv=v.uv;return o;}
+            Varyings vert(Attributes v){Varyings o;float3 world=TransformObjectToWorld(v.positionOS.xyz);o.positionCS=TransformWorldToHClip(world);o.height=world.y;o.color=v.color;o.color.a*=NavalTransmission(world);o.uv=v.uv;return o;}
             half4 frag(Varyings i):SV_Target
             {
                 clip(i.height);

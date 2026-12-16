@@ -20,7 +20,7 @@ public sealed partial class NavalWorld
     {
         float length=NavalShipMesh.Dimensions(ship.shipClass).Length*ShipScale(ship);
         if(ViewCamera.orthographic)return length/ChartMetersPerPixel;
-        float depth=ViewCamera.WorldToScreenPoint(Project(ship.position.LatDeg,ship.position.LonDeg)).z;
+        float depth=ViewCamera.WorldToScreenPoint(DisplayPosition(ship)).z;
         return depth>0?length*ViewCamera.pixelHeight/(2*depth*Mathf.Tan(ViewCamera.fieldOfView*Mathf.Deg2Rad*.5f)):0;
     }
     float ChartSelectionRadius(ShipLog ship)=>GetChartRepresentation(ship)==ChartRepresentation.Model
@@ -45,8 +45,8 @@ public sealed partial class NavalWorld
     {
         var delta=point-new Vector2(center.x,center.y);
         if(GetChartRepresentation(ship)==ChartRepresentation.Dot)return delta.sqrMagnitude<=8*8;
-        var world=Project(ship.position.LatDeg,ship.position.LonDeg);
-        var forwardPoint=ViewCamera.WorldToScreenPoint(world+Quaternion.Euler(0,(float)ship.headingDeg,0)*Vector3.forward*100);
+        var world=DisplayPosition(ship);
+        var forwardPoint=ViewCamera.WorldToScreenPoint(world+Quaternion.Euler(0,DisplayHeading(ship),0)*Vector3.forward*100);
         var forward=new Vector2(forwardPoint.x-center.x,forwardPoint.y-center.y).normalized;
         return Mathf.Abs(Vector2.Dot(delta,forward))<=15 && Mathf.Abs(Vector2.Dot(delta,new(-forward.y,forward.x)))<=7;
     }
@@ -64,7 +64,7 @@ public sealed partial class NavalWorld
         }
         var go=view.Marker.gameObject;go.SetActive(true);view.Marker.sharedMesh=mesh;
         go.name=$"{ship.GetMemberName()} — {representation}";
-        go.transform.SetPositionAndRotation(position+Vector3.up*5,Quaternion.Euler(0,(float)ship.headingDeg,0));go.transform.localScale=Vector3.one*ChartMetersPerPixel;
+        go.transform.SetPositionAndRotation(position+Vector3.up*5,Quaternion.Euler(0,DisplayHeading(ship),0));go.transform.localScale=Vector3.one*ChartMetersPerPixel;
         return true;
     }
     static Mesh MakeMarkerMesh(bool dot,bool friendly,bool sunk)

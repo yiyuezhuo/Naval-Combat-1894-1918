@@ -53,8 +53,10 @@ public sealed partial class NavalWorld
                 if(first<0)first=ship.timeLocLogs.Count;
             }
             int count=ship.timeLocLogs.Count-first;bool append=ship.IsOnMap();
+            while(count>0&&ship.timeLocLogs[first+count-1].time>displayTime)count--;
             line.gameObject.SetActive(ViewMode!="Bridge"&&count+(append?1:0)>1);
-            line.startWidth=line.endWidth=Mathf.Max(.5f,ChartMetersPerPixel*1.5f);
+            line.startColor=line.endColor=OverlayColor(line.startColor);
+            line.startWidth=line.endWidth=Mathf.Max(.5f,OverlayMetersPerPixel(DisplayPosition(ship))*1.5f);
             int pointCount=count+(append?1:0);
             if(contact || line.positionCount!=pointCount)
             {
@@ -64,7 +66,7 @@ public sealed partial class NavalWorld
                     var point=ship.timeLocLogs[first+i];line.SetPosition(i,Project(point.latDeg,point.lonDeg)+Vector3.up*3);
                 }
             }
-            if(append)line.SetPosition(count,Project(ship.position.LatDeg,ship.position.LonDeg)+Vector3.up*3);
+            if(append)line.SetPosition(count,DisplayPosition(ship)+Vector3.up*3);
         }
     }
 }

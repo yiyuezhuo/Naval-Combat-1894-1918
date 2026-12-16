@@ -224,13 +224,13 @@ public sealed partial class NavalGame : MonoBehaviour
                 var label=new Label(ship.GetMemberName()){pickingMode=PickingMode.Ignore};label.AddToClassList("ship-label");
                 Q<VisualElement>("viewport").Add(label);mapLabels.Add(ship,label);
             }
-            coastline.Load(World,Q<DropdownField>("coastline").value);audioPlayer.Attach(Session);
+            coastline.Load(World,Q<DropdownField>("coastline").value);audioPlayer.Attach(Session,World);
             Q<Label>("briefTitle").text=chosen.GetDisplayName(NavalText.Instance.Culture);BuildPosts();ShowScreen("briefing");
         }
         catch(Exception e){if(this!=null && e is not OperationCanceledException)OpenFault(e.Message,e.ToString());}
         finally {busy=false;}
     }
-    void OnShots(IReadOnlyList<GunneryShotResolvedEvent> shots,SimulationSpeed speed)=>World.Gunfire.Enqueue(shots,speed);
+    void OnShots(IReadOnlyList<GunneryShotResolvedEvent> shots,SimulationSpeed speed)=>World.QueueShots(shots);
     void BuildPosts()=>BuildPostTree();
     public void StartParticipation(BattleParticipationMode mode)
     {
@@ -394,7 +394,7 @@ public sealed partial class NavalGame : MonoBehaviour
             var ship=pair.Key;var label=pair.Value;
             if(!Session.CanDisplay(ship)){label.AddToClassList("hidden");continue;}
             label.text=NavalMapShipNames.Format(ship,shipNamePrefix,trimShipSuffix);
-            var p=World.ViewCamera.WorldToScreenPoint(World.Project(ship.position.LatDeg,ship.position.LonDeg));
+            var p=World.ViewCamera.WorldToScreenPoint(World.DisplayPosition(ship));
             var panel=RuntimePanelUtils.ScreenToPanel(root.panel,new Vector2(p.x,Screen.height-p.y));
             var local=viewport.WorldToLocal(panel);
             bool visible=(World.ViewMode!="Bridge"||World.BridgeLabels) && ship.IsOnMap() && p.z>0 && area.Contains(local)

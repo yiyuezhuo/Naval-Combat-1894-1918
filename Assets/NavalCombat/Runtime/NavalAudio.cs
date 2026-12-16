@@ -68,15 +68,16 @@ public sealed class NavalAudio : MonoBehaviour
         viewActive=active;modal=hasModal;world=navalWorld;view=world?.ViewCamera;
         if(!CanPlay)StopEffects();
     }
-    public void Attach(BattleSession battle)
+    NavalWorld shotWorld;
+    public void Attach(BattleSession battle,NavalWorld visualWorld)
     {
-        Detach();StopEffects();session=battle;
-        session.GunneryShotsResolved+=Shots;session.TorpedoesLaunched+=Torpedoes;session.Changed+=StateChanged;
+        Detach();StopEffects();session=battle;shotWorld=visualWorld;
+        shotWorld.ShotsPresented+=Shots;shotWorld.TorpedoesPresented+=Torpedoes;session.Changed+=StateChanged;
     }
     void Detach()
     {
         if(session==null)return;
-        session.GunneryShotsResolved-=Shots;session.TorpedoesLaunched-=Torpedoes;session.Changed-=StateChanged;
+        shotWorld.ShotsPresented-=Shots;shotWorld.TorpedoesPresented-=Torpedoes;session.Changed-=StateChanged;
         session=null;
     }
     void StateChanged(){if(!CanPlay)StopEffects();}

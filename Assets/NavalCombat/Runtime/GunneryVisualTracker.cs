@@ -21,6 +21,7 @@ public sealed class GunneryShellVisual
 
     public GunneryShotResolvedEvent Shot { get; }
     public double DurationWallSeconds { get; }
+    internal double LaunchSpeed = 1;
     public double ElapsedWallSeconds { get; internal set; }
     public const double BridgeFlashSeconds = .25;
     public const double MuzzleSmokeSeconds = .9;
@@ -89,7 +90,7 @@ public sealed class GunneryVisualTracker
                 physicalFlightSeconds / speedMultiplier,
                 MinimumDurationWallSeconds,
                 MaximumDurationWallSeconds);
-            var visual = new GunneryShellVisual(shot, duration);
+            var visual = new GunneryShellVisual(shot, duration) { LaunchSpeed = speedMultiplier };
             var key=(shot.ShooterId,shot.WeaponId);
             barrelSequences.TryGetValue(key,out var sequence);
             visual.BarrelSequence=sequence;
@@ -110,15 +111,29 @@ public sealed class GunneryVisualTracker
         return true;
     }
 
-    public bool Advance(double elapsedWallSeconds)
+    public bool Advance(double elapsedWallSeconds) => Advance(elapsedWallSeconds, 0);
+
+    internal bool AdvanceSimulation(double seconds, SimulationSpeed speed) => Advance(seconds, Math.Max(1, (int)speed));
+
+    bool Advance(double elapsedSeconds, int speed)
     {
         if (bridgeShells.Count == 0
-            || !double.IsFinite(elapsedWallSeconds)
-            || elapsedWallSeconds <= 0d)
+            || !double.IsFinite(elapsedSeconds)
+            || elapsedSeconds <= 0d)
             return false;
 
         foreach (var shell in bridgeShells)
-            shell.ElapsedWallSeconds += elapsedWallSeconds;
+        {
+            // Keep progress continuous on speed changes, within the normal replay duration limits.
+            double rate = 1;
+            if (speed > 0)
+            {
+                double duration = Math.Clamp(shell.DurationWallSeconds * shell.LaunchSpeed / speed,
+                    MinimumDurationWallSeconds, MaximumDurationWallSeconds);
+                rate = shell.DurationWallSeconds / (duration * speed);
+            }
+            shell.ElapsedWallSeconds += elapsedSeconds * rate;
+        }
         activeShells.RemoveAll(shell =>
             shell.ElapsedWallSeconds >= shell.DurationWallSeconds);
         bridgeShells.RemoveAll(shell => shell.ElapsedWallSeconds >= shell.BridgeLifetimeSeconds);

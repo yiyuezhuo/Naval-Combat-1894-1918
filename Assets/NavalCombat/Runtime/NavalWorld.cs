@@ -22,6 +22,7 @@ public sealed partial class NavalWorld : MonoBehaviour
     public int SceneStyle;
     public GunneryVisualMode ProjectileMode=GunneryVisualMode.ProjectilesWithTrails;
     public string SelectedId;
+    internal Color SelectionColor = new Color32(34,197,94,255);
     public readonly GunneryVisualTracker Gunfire = new();
     public BattleSession Session;
     double originLat, originLon;
@@ -29,9 +30,11 @@ public sealed partial class NavalWorld : MonoBehaviour
     float distance = 10000, yaw, pitch = 52, bridgeYaw, bridgePitch;
     readonly Dictionary<float[], Mesh> meshes = new();
     Material shipMaterial, seaMaterial, lineMaterial;
-    GameObject sea;
+    Mesh oceanMesh;
     readonly List<LineRenderer> effects = new();
     int usedEffects;
+
+    internal static Material CreateShipMaterial() => new(Resources.Load<Shader>("Naval/ShipVertexColor"));
 
     void Awake()
     {
@@ -42,13 +45,10 @@ public sealed partial class NavalWorld : MonoBehaviour
         ViewCamera.backgroundColor = new Color(.69f, .75f, .77f);
         ViewCamera.nearClipPlane = .15f;
         ViewCamera.farClipPlane = 250000;
-        shipMaterial = new Material(Resources.Load<Shader>("Naval/ShipVertexColor"));
+        shipMaterial = CreateShipMaterial();
         seaMaterial = new Material(Resources.Load<Shader>("Naval/Ocean"));
         lineMaterial = new Material(Resources.Load<Shader>("Naval/EffectLine"));
-        sea = GameObject.CreatePrimitive(PrimitiveType.Plane);
-        sea.name = "Sea"; sea.transform.SetParent(EnvironmentRoot,false); sea.transform.localScale = Vector3.one * 40000;
-        sea.GetComponent<Renderer>().sharedMaterial = seaMaterial;
-        Destroy(sea.GetComponent<Collider>());
+        SetupOcean();
         SetupSky(ViewCamera);
     }
     public Vector3 Project(double lat, double lon) => new((float)(Math.IEEERemainder(lon-originLon,360)*111320*Math.Cos(originLat*Math.PI/180)), 0, (float)((lat-originLat)*111320));
@@ -61,24 +61,34 @@ public sealed partial class NavalWorld : MonoBehaviour
         ResetShipViews();
         ResetShipPreview();
         foreach(var mesh in meshes.Values)Destroy(mesh);meshes.Clear();
-        Session = session; Gunfire.Reset();
+        AttachMotion(session);Session = session; Gunfire.Reset();
+        // Freeze inherited colours before ships can be detached or reassigned.
+        var scenario=session.GameState.scenarioState;
+        var start=scenario.beginDateTime==default?scenario.dateTime:scenario.beginDateTime;
+        int year=start==default?0:session.ToScenarioTime(start).Year;
+        foreach(var ship in session.GameState.shipLogs)
+            if(ship.paintScheme==ShipPaintScheme.Auto && ship.shipClass!=null)
+                ship.paintScheme=ShipPaintRules.Battle(ship,year);
         ResetTracks();
         ResetRangeOverlays();
         var ships=session.GameState.shipLogsOnMap.ToList();
         originLat=ships.Count>0?ships.Average(s=>s.position.LatDeg):0;
         originLon=ships.Count>0?ships[0].position.LonDeg:0;
-        SelectedId=null; SetMode("Chart"); Fit();
+        SelectedId=BridgeObserverId=BridgeTargetId=null;
+        yaw=0;pitch=52;
+        SetMode("Chart");Fit();
     }
     public void Fit()
     {
-        var points=Session?.GameState?.shipLogsOnMap.Where(Session.CanDisplay).Select(s=>Project(s.position.LatDeg,s.position.LonDeg)).ToList();
+        var points=Session?.GameState?.shipLogsOnMap.Where(Session.CanDisplay).Select(s=>DisplayPosition(s)).ToList();
         if(points==null || points.Count==0)return;
         var bounds=new Bounds(points[0],Vector3.zero); foreach(var p in points)bounds.Encapsulate(p);
         focus=bounds.center; distance=Mathf.Clamp(Mathf.Max(bounds.size.x/ViewCamera.aspect,bounds.size.z)*1.3f+1500,500,150000);
     }
+    public void CenterOn(ShipLog ship)=>focus=DisplayPosition(ship);
     public void OnVisibilityChanged()
     {
-        Gunfire.Reset();ResetGunneryEffects();
+        queuedShots.Clear();queuedLaunches.Clear();Gunfire.Reset();ResetGunneryEffects();
         if(ViewMode=="Bridge" && Session.HasPlayerFog && !Session.IsPlayerSideMember(Session.GameState.shipLogs.FirstOrDefault(s=>s.objectId==BridgeObserverId)))SetMode("Chart");
         BridgeTargetId=null;
     }
@@ -96,7 +106,12 @@ public sealed partial class NavalWorld : MonoBehaviour
     public void TopDown(){SetMode("3D");pitch=89;yaw=0;}
     public void ResetView()
     {
-        if(Session?.InitialMapView is {} view){focus=Project(view.CenterLatitudeDeg,view.CenterLongitudeDeg);distance=Mathf.Clamp((float)view.OrthographicSize*2,80,150000);yaw=0;pitch=52;}
+        yaw=0;pitch=52;
+        if(Session?.InitialMapView is {} view)
+        {
+            focus=Project(view.CenterLatitudeDeg,view.CenterLongitudeDeg);
+            distance=Mathf.Clamp((float)view.OrthographicSize*2,80,150000);
+        }
         else Fit();
     }
     public void Pan(Vector2 delta)
@@ -105,7 +120,7 @@ public sealed partial class NavalWorld : MonoBehaviour
         var right=ViewCamera.transform.right; var forward=Vector3.ProjectOnPlane(ViewCamera.transform.up,Vector3.up).normalized;
         focus-= (right*delta.x + forward*delta.y)*distance/Math.Max(100,Screen.height); Follow=false;
     }
-    public void Orbit(Vector2 delta) { yaw+=delta.x*.2f; pitch=Mathf.Clamp(pitch-delta.y*.2f,12,89); }
+    public void Orbit(Vector2 delta) { yaw+=delta.x*.2f; pitch=Mathf.Clamp(pitch-delta.y*.2f,5,89); }
     public void Zoom(float delta)
     {
         if(ViewMode=="Bridge")ViewCamera.fieldOfView=Mathf.Clamp(ViewCamera.fieldOfView*Mathf.Exp(-delta*.12f),8,75);
@@ -117,7 +132,7 @@ public sealed partial class NavalWorld : MonoBehaviour
         foreach(var ship in Session?.GameState?.shipLogsOnMap ?? Enumerable.Empty<ShipLog>())
         {
             if(!Session.CanDisplay(ship))continue;
-            var center=Project(ship.position.LatDeg,ship.position.LonDeg)+Vector3.up*3;
+            var center=DisplayPosition(ship)+Vector3.up*3;
             var projected=ViewCamera.WorldToScreenPoint(center);
             if(projected.z<=ViewCamera.nearClipPlane)continue;
             float radius=SelectionRadius(ship);
@@ -148,13 +163,21 @@ public sealed partial class NavalWorld : MonoBehaviour
     Mesh GetMesh(float[] raw)
     {
         if(meshes.TryGetValue(raw,out var found))return found;
-        int actualStride=MeijiPolitics.Rendering.SketchMesh.Stride;
+        var mesh=BuildShipMesh(raw);
+        meshes.Add(raw,mesh);
+        return mesh;
+    }
+    public static Mesh BuildShipModel(ShipClass design,ShipPaintScheme scheme=ShipPaintScheme.NeutralGrey) =>
+        BuildShipMesh(ShipLayoutMesh.Build(design,scheme:scheme),9);
+
+    internal static Mesh BuildShipMesh(float[] raw,int actualStride=MeijiPolitics.Rendering.SketchMesh.Stride)
+    {
         var count=raw.Length/actualStride; var vertices=new Vector3[count];var colors=new Color[count];var triangles=new int[count];var bary=new List<Vector3>();
         for(int i=0;i<count;i++)bary.Add(i%3==0?Vector3.right:i%3==1?Vector3.up:Vector3.forward);
         for(int i=0;i<count;i++) {int j=i*actualStride;vertices[i]=new(raw[j],raw[j+2],raw[j+1]);colors[i]=new(raw[j+3],raw[j+4],raw[j+5]);triangles[i]=i;}
         for(int i=0;i+2<count;i+=3)(triangles[i+1],triangles[i+2])=(triangles[i+2],triangles[i+1]);
         var mesh=new Mesh {name="Historical ship geometry",indexFormat=IndexFormat.UInt32};mesh.vertices=vertices;mesh.colors=colors;mesh.SetUVs(0,bary);mesh.triangles=triangles;mesh.RecalculateNormals();mesh.RecalculateBounds();
-        meshes.Add(raw,mesh);return mesh;
+        return mesh;
     }
     void Line(Vector3 a,Vector3 b,Color color,float width,int layer=0)
     {
@@ -162,25 +185,43 @@ public sealed partial class NavalWorld : MonoBehaviour
         var line=effects[usedEffects++];line.gameObject.SetActive(true);line.gameObject.layer=layer;line.startColor=line.endColor=color;
         line.startWidth=line.endWidth=width;line.SetPosition(0,a);line.SetPosition(1,b);
     }
+
+    Color OverlayColor(Color color)
+    {
+        color.a = ViewMode == "3D" ? .58f : 1f;
+        return color;
+    }
+
+    float OverlayMetersPerPixel(Vector3 position)
+    {
+        if (ViewCamera.orthographic) return ChartMetersPerPixel;
+        float depth = Mathf.Max(1, ViewCamera.WorldToViewportPoint(position).z);
+        return 2 * depth * Mathf.Tan(ViewCamera.fieldOfView * Mathf.Deg2Rad * .5f) / Mathf.Max(1, ViewCamera.pixelHeight);
+    }
+
+    float OverlayHeight(float chartHeight) => ViewMode == "3D"
+        ? chartHeight + WaveHeights[Math.Clamp(Session.GameState.scenarioState.seaStateBeaufort, 0, 12)] * .5f
+        : chartHeight;
     void LateUpdate()
     {
         if(Session?.GameState==null)return;
+        AdvancePresentation();
         UpdateOcean();
         shipMaterial.SetFloat("_Style",SceneStyle);
         var selected=Session.GameState.shipLogs.FirstOrDefault(s=>s.objectId==(ViewMode=="Bridge"?BridgeObserverId:SelectedId));
         if(selected!=null && !Session.CanDisplay(selected))selected=null;
-        if(Follow && selected!=null)focus=Project(selected.position.LatDeg,selected.position.LonDeg);
-        if(ViewMode=="Bridge" && selected==null)ViewMode="Chart";
+        if(Follow && selected!=null && selected.IsOnMap())CenterOn(selected);
+        if(ViewMode=="Bridge" && selected==null)SetMode("Chart");
         ViewCamera.orthographic=ViewMode=="Chart";
         if(ViewMode=="Bridge")
         {
             var eye=NavalShipMesh.BridgeEye(selected.shipClass);
-            var rotation=Quaternion.Euler(0,(float)selected.headingDeg,0);
-            ViewCamera.transform.position=Project(selected.position.LatDeg,selected.position.LonDeg)+rotation*new Vector3(eye.X,eye.Z+BridgeHeight,eye.Y);
-            ViewCamera.transform.rotation=Quaternion.Euler(bridgePitch,(float)selected.headingDeg+bridgeYaw,0);
+            var rotation=Quaternion.Euler(0,DisplayHeading(selected),0);
+            ViewCamera.transform.position=DisplayPosition(selected)+rotation*new Vector3(eye.X,eye.Z+BridgeHeight,eye.Y);
+            ViewCamera.transform.rotation=Quaternion.Euler(bridgePitch,DisplayHeading(selected)+bridgeYaw,0);
             var target=Session.GameState.shipLogsOnMap.FirstOrDefault(s=>s.objectId==BridgeTargetId);
             if(target!=null && !Session.CanDisplay(target)){BridgeTargetId=null;target=null;}
-            if(BridgeLock&&target!=null)ViewCamera.transform.LookAt(Project(target.position.LatDeg,target.position.LonDeg)+Vector3.up*8);
+            if(BridgeLock&&target!=null)ViewCamera.transform.LookAt(DisplayPosition(target)+Vector3.up*8);
         }
         else
         {
@@ -194,22 +235,22 @@ public sealed partial class NavalWorld : MonoBehaviour
         UpdateRangeOverlay(selected);
         usedEffects=0;
         var lineWidth=Mathf.Max(1,distance/1600);
-        if(ViewMode=="Chart")
+        if(ViewMode!="Bridge")
             foreach(var ship in Session.GameState.shipLogsOnMap)
                 if(ship.GetEffectiveControlMode()==ControlMode.Independent && (Session.IsObserverMode || Session.IsPlayerSideMember(ship)))
-                    DrawCourseOrder(ship,Project(ship.position.LatDeg,ship.position.LonDeg)+Vector3.up*3);
+                    DrawCourseOrder(ship,DisplayPosition(ship)+Vector3.up*OverlayHeight(3));
         if(selected!=null)
         {
-            var p=Project(selected.position.LatDeg,selected.position.LonDeg)+Vector3.up*3;
-            if(ViewMode=="Chart" && Session.CanInspect(selected))DrawSelectedFireLines(selected,p);
+            var p=DisplayPosition(selected)+Vector3.up*OverlayHeight(3);
+            if(ViewMode!="Bridge" && Session.CanInspect(selected))DrawSelectedFireLines(selected,p);
             if(ViewMode!="Bridge")
             {
                 var radius=SelectionRadius(selected);
-                for(int i=0;i<32;i++){float a=i*Mathf.PI/16,b=(i+1)*Mathf.PI/16;Line(p+new Vector3(Mathf.Sin(a),0,Mathf.Cos(a))*radius,p+new Vector3(Mathf.Sin(b),0,Mathf.Cos(b))*radius,new Color(.9f,.79f,.4f),lineWidth,ChartOverlayLayer);}
+                for(int i=0;i<32;i++){float a=i*Mathf.PI/16,b=(i+1)*Mathf.PI/16;Line(p+new Vector3(Mathf.Sin(a),0,Mathf.Cos(a))*radius,p+new Vector3(Mathf.Sin(b),0,Mathf.Cos(b))*radius,OverlayColor(SelectionColor),lineWidth,ChartOverlayLayer);}
             }
-            if(Session.CanInspect(selected))foreach(var waypoint in selected.manualRoute){var q=Project(waypoint.LatDeg,waypoint.LonDeg)+Vector3.up*3;Line(p,q,Color.white,lineWidth,ChartOverlayLayer);p=q;}
+            if(Session.CanInspect(selected))foreach(var waypoint in selected.manualRoute){var q=Project(waypoint.LatDeg,waypoint.LonDeg)+Vector3.up*OverlayHeight(3);Line(p,q,OverlayColor(Color.white),lineWidth,ChartOverlayLayer);p=q;}
         }
-        if(Session.Speed!=SimulationSpeed.Paused)Gunfire.Advance(Time.unscaledDeltaTime);
+
         UpdateGunneryEffects();
         foreach(var shot in Gunfire.ActiveShells.Take(ProjectileMode==GunneryVisualMode.None?0:300))
         {
@@ -219,13 +260,7 @@ public sealed partial class NavalWorld : MonoBehaviour
             if(shotEffects.TryGetValue(shot,out var effect)){a=effect.Start;b=effect.End;}
             RenderShell(a,b,(float)shot.Progress);
         }
-        foreach(var torpedo in Session.GameState.launchedTorpedosOnMap)
-        {
-            if(Session.HasPlayerFog && !Session.IsPlayerSideMember(torpedo.GetShooter()))continue;
-            var p=Project(torpedo.position.LatDeg,torpedo.position.LonDeg)+Vector3.up*2;
-            var direction=Quaternion.Euler(0,(float)torpedo.headingDeg,0)*Vector3.forward;
-            Line(p,p-direction*Mathf.Max(30,distance*.004f),new Color(.6f,.9f,.9f),Mathf.Max(1,lineWidth*.7f));
-        }
+        DrawTorpedoes(lineWidth);
         for(int i=usedEffects;i<effects.Count;i++)effects[i].gameObject.SetActive(false);
     }
     static Vector3 ShellArc(Vector3 start,Vector3 end,float progress)
@@ -233,11 +268,12 @@ public sealed partial class NavalWorld : MonoBehaviour
 
     void DrawCourseOrder(ShipLog ship,Vector3 origin)
     {
-        float pixel=ChartMetersPerPixel;
+        float pixel=OverlayMetersPerPixel(origin);
         var direction=Quaternion.Euler(0,(float)ship.desiredHeadingDeg,0)*Vector3.forward;
-        float length=ChartSelectionRadius(ship)*2;
+        float length=ViewMode=="Chart" ? ChartSelectionRadius(ship)*2 :
+            Mathf.Max(NavalShipMesh.Dimensions(ship.shipClass).Length*DisplayScale*1.3f,36*pixel);
         var tip=origin+direction*length;
-        var courseColor=new Color(1,.78f,.16f);
+        var courseColor=OverlayColor(new Color(1,.78f,.16f));
         Line(origin,tip,courseColor,1.5f*pixel,ChartOverlayLayer);
         var side=Vector3.Cross(Vector3.up,direction);
         Line(tip,tip-direction*9*pixel+side*4*pixel,courseColor,1.5f*pixel,ChartOverlayLayer);
@@ -246,16 +282,16 @@ public sealed partial class NavalWorld : MonoBehaviour
 
     void DrawSelectedFireLines(ShipLog ship,Vector3 origin)
     {
-        float pixel=ChartMetersPerPixel;
+        float pixel=OverlayMetersPerPixel(origin);
         foreach(var target in ship.GetFiringToTargets())
         {
             if(!target.IsOnMap() || !Session.CanDisplay(target))continue;
-            var end=Project(target.position.LatDeg,target.position.LonDeg)+Vector3.up*3;
+            var end=DisplayPosition(target)+Vector3.up*OverlayHeight(3);
             var delta=end-origin;float distance=delta.magnitude;
             var step=delta.normalized;
             float dash=Mathf.Max(8*pixel,distance/200);
             for(float offset=0;offset<distance;offset+=dash*1.6f)
-                Line(origin+step*offset,origin+step*Mathf.Min(distance,offset+dash),new Color(1,.32f,.2f),pixel,ChartOverlayLayer);
+                Line(origin+step*offset,origin+step*Mathf.Min(distance,offset+dash),OverlayColor(new Color(1,.32f,.2f)),pixel,ChartOverlayLayer);
         }
     }
 
@@ -290,7 +326,7 @@ public sealed partial class NavalWorld : MonoBehaviour
         var half=camera.transform.up*metersPerPixel;
         Line(head-half,head+half,new Color(1,1,.85f),2*metersPerPixel,layer);
     }
-    void OnDestroy(){Destroy(skyMaterial);Destroy(particleMaterial);DisposeShipPreview();ResetWakes();ResetShipViews();Destroy(wakeMaterial);DisposeChartMarkers();foreach(var mesh in meshes.Values)Destroy(mesh);Destroy(shipMaterial);Destroy(seaMaterial);Destroy(lineMaterial);}
+    void OnDestroy(){DetachMotion();Destroy(oceanMesh);Destroy(skyMaterial);Destroy(particleMaterial);DisposeShipPreview();ResetWakes();ResetShipViews();Destroy(wakeMaterial);DisposeChartMarkers();foreach(var mesh in meshes.Values)Destroy(mesh);Destroy(shipMaterial);Destroy(seaMaterial);Destroy(lineMaterial);}
 }
 
 }

@@ -26,7 +26,7 @@ public sealed partial class NavalWorld
             previewCamera.nearClipPlane=.1f;previewCamera.farClipPlane=5000;previewCamera.fieldOfView=35;
             previewTexture=new RenderTexture(512,512,24){name="Live battlefield close-up"};previewTexture.Create();previewCamera.targetTexture=previewTexture;
         }
-        var position=Project(ship.position.LatDeg,ship.position.LonDeg);
+        var position=DisplayPosition(ship);
         float scale=ShipScale(ship);
         float length=Mathf.Max(40,NavalShipMesh.Dimensions(ship.shipClass).Length*scale);
         var target=position+Vector3.up*6*scale;

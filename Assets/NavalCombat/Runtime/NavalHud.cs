@@ -239,7 +239,8 @@ public sealed partial class NavalGame
         var range=Q<Label>("cursorRange");range.text="";
         if(mapHover.HasValue && !modal && SelectedShip!=null && World.SeaPoint(PanelToScreen(mapHover.Value),out var point))
         {
-            GeographicLib.Geodesic.WGS84.Inverse(SelectedShip.position.LatDeg,SelectedShip.position.LonDeg,point.LatDeg,point.LonDeg,out var metersToCursor,out _,out _);
+            var origin=World.Unproject(World.DisplayPosition(SelectedShip));
+            GeographicLib.Geodesic.WGS84.Inverse(origin.LatDeg,origin.LonDeg,point.LatDeg,point.LonDeg,out var metersToCursor,out _,out _);
             double yards=metersToCursor/.9144;
             range.text=yards<=35000?$"↔ {yards:N0} yd":$"↔ {metersToCursor/1852:0.0} nmi";
         }

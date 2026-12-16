@@ -12,6 +12,7 @@ public sealed partial class NavalWorld
     {
         public Vector3 Start,End,Direction;
         public bool Impact;
+        public ShipLog HitTarget;
     }
     readonly Dictionary<GunneryShellVisual,ShotEffect> shotEffects=new();
     readonly HashSet<GunneryShellVisual> retainedShots=new();
@@ -63,18 +64,21 @@ public sealed partial class NavalWorld
         var target=Session.GameState.shipLogs.FirstOrDefault(s=>s.objectId==shot.TargetId);
         var effect=new ShotEffect{Start=Project(shot.ShooterLatitudeDeg,shot.ShooterLongitudeDeg)+Vector3.up*10,
             End=Project(shot.TargetLatitudeDeg,shot.TargetLongitudeDeg)+Vector3.up*(shot.Hit?6:0)};
+        if(shot.Hit)effect.HitTarget=target;
+
         if(source!=null)
         {
+            effect.Start=DisplayPosition(source)+Vector3.up*10;
             // Resolve even if the chart has not needed to instantiate this vessel's model.
             if(!shell.Muzzle.HasValue && shot.WeaponKind==GunneryWeaponKind.Battery)
             {
                 var pose=ShipLayoutMesh.UpdatePose(source);
                 if(pose.Mounts.TryGetValue(shot.WeaponId,out var index)&&pose.Recoils[index].Length>0)
-                    shell.Muzzle=pose.Model.Muzzle(index,shell.BarrelSequence%pose.Recoils[index].Length,pose.Angles[index],source.headingDeg);
+                    shell.Muzzle=pose.Model.Muzzle(index,shell.BarrelSequence%pose.Recoils[index].Length,pose.Angles[index],DisplayHeading(source));
             }
             if(shell.Muzzle is {} muzzle)
             {
-                effect.Start=Project(source.position.LatDeg,source.position.LonDeg)+new Vector3(muzzle.Offset.X,muzzle.Offset.Z,muzzle.Offset.Y)*ShipScale(source);
+                effect.Start=DisplayPosition(source)+new Vector3(muzzle.Offset.X,muzzle.Offset.Z,muzzle.Offset.Y)*ShipScale(source);
                 effect.Direction=new Vector3(muzzle.Direction.X,muzzle.Direction.Z,muzzle.Direction.Y);
             }
         }
@@ -82,7 +86,7 @@ public sealed partial class NavalWorld
         {
             // The rules report hit/miss, not a miss coordinate. Presentation-only scatter,
             // outside the target hull; used by BOTH shell endpoint and splash.
-            float heading=target==null?0:(float)target.headingDeg;
+            float heading=target==null?0:DisplayHeading(target);
             var dimensions=target==null?(Length:80f,Beam:12f):NavalShipMesh.Dimensions(target.shipClass);
             float side=RandomEffect(0,1)<.5f?-1:1;
             var scatter=new Vector3(side*RandomEffect(dimensions.Beam*.5f+12,dimensions.Beam*.5f+70),0,RandomEffect(-dimensions.Length*.65f,dimensions.Length*.65f));
@@ -122,7 +126,7 @@ public sealed partial class NavalWorld
     {
         if(Gunfire.BridgeShells.Count>0)EnsureGunneryEffects();
         if(gunneryEffectRoot==null)return;
-        float dt=Session.Speed==SimulationSpeed.Paused?0:Time.unscaledDeltaTime;
+        float dt=visualSeconds;
         if(dt>0)foreach(var ps in gunneryParticles)ps.Simulate(dt,false,false,false);
         retainedShots.Clear();
         int flashBudget=96,splashBudget=96;
@@ -135,6 +139,8 @@ public sealed partial class NavalWorld
                 effect=ResolveShotEffect(shell);shotEffects.Add(shell,effect);
                 if(shell.ElapsedWallSeconds<.25&&flashBudget-->0)FireMuzzle(shell,effect);
             }
+            if(!effect.Impact&&effect.HitTarget!=null&&Session.CanDisplay(effect.HitTarget))
+                effect.End=DisplayPosition(effect.HitTarget)+Vector3.up*6;
             if(!effect.Impact&&shell.ElapsedWallSeconds>=shell.DurationWallSeconds)
             {
                 effect.Impact=true;if(!shell.Shot.Hit&&splashBudget-->0)Splash(shell,effect);

@@ -45,7 +45,7 @@ public sealed partial class NavalWorld
     void UpdateRangeOverlay(ShipLog ship)
     {
         var options = RangeDisplay;
-        if (ViewMode != "Chart" || ship != SelectedRangeShip || ship?.IsOnMap() != true || !Session.CanInspect(ship)
+        if (ViewMode == "Bridge" || ship != SelectedRangeShip || ship?.IsOnMap() != true || !Session.CanInspect(ship)
             || (!options.TargetSize.HasValue && options.GunBatteries.Count == 0 && options.RapidBatteries.Count == 0 && !options.Torpedoes))
         {
             if (rangeRoot != null) ClearRangeLines();
@@ -55,7 +55,7 @@ public sealed partial class NavalWorld
         var scenario = Session.GameState.scenarioState;
         double visibility = options.TargetSize is int targetSize
             ? RuleChart.GetVisibilityRangeYards(design.targetSizeModifier, targetSize, scenario.visibility,
-                scenario.GetSunPosition(ship.position).GetDayNightLevel(), !scenario.hasMoonlight,
+                scenario.GetSunPosition(ship.position).GetDayNightLevel(), !scenario.HasMoonlightAt(ship.position),
                 searchVesselIsNotAWarship: !design.IsCombatShip() && !ship.IsLandBattery(),
                 searchVesselSpeedKnots: ship.speedKnots)
             : 0;
@@ -85,14 +85,19 @@ public sealed partial class NavalWorld
             if (options.Torpedoes)
                 AddMountRanges(torpedoes.mountLocationRecords, torpedoes.torpedoSettings.Select(s=>s.rangeYards).DefaultIfEmpty().Max(), new Color(.53f,.32f,.70f));
         }
-        rangeRoot.SetPositionAndRotation(Project(ship.position.LatDeg, ship.position.LonDeg) + Vector3.up * 2,
-            Quaternion.Euler(0, (float)ship.headingDeg, 0));
-        foreach (var line in rangeLines) line.startWidth = line.endWidth = ChartMetersPerPixel * 1.5f;
+        rangeRoot.SetPositionAndRotation(DisplayPosition(ship) + Vector3.up * OverlayHeight(2),
+            Quaternion.Euler(0, DisplayHeading(ship), 0));
+        float width = OverlayMetersPerPixel(rangeRoot.position) * 1.5f;
+        foreach (var line in rangeLines)
+        {
+            line.startWidth = line.endWidth = width;
+            line.startColor = line.endColor = OverlayColor(line.startColor);
+        }
     }
 
     void AddMountRanges(IEnumerable<MountRecord> mounts, double yards, Color color)
     {
-        var arcs = mounts.Where(m=>m.barrels > 0).SelectMany(m=>m.mountArcs).Select(a=>(a.startDeg,a.CoverageDeg)).Distinct();
+        var arcs = mounts.Where(m=>m.barrels > 0).SelectMany(m=>m.EffectiveArcs).Select(a=>(a.startDeg,a.CoverageDeg)).Distinct();
         foreach (var arc in arcs) AddRangeSector(yards, arc.startDeg, arc.CoverageDeg, color);
     }
 
