@@ -160,7 +160,7 @@
       "file": "RJH - Battle of the Yellow Sea.scen.xml",
       "historical": true,
       "startUtc": "1904-08-10T04:30:00Z",
-      "recommendation": "discouraged",
+      "recommendation": "neutral",
       "names": {
         "english": "RJH - Battle of the Yellow Sea",
         "japanese": "RJH - 日露黄海海戦",
@@ -229,6 +229,18 @@
       }
     },
     {
+      "file": "WWH - The Battle of Dogger Bank.scen.xml",
+      "historical": true,
+      "startUtc": "1915-01-24T07:15:00Z",
+      "recommendation": "neutral",
+      "names": {
+        "english": "WWH - The Battle of Dogger Bank",
+        "japanese": "WWH - ドッガー・バンク海戦",
+        "chineseSimplified": "WWH - 多格尔沙洲海战",
+        "chineseTraditional": "WWH - 多格爾沙洲海戰"
+      }
+    },
+    {
       "file": "WWH - Jutland - The Run to the South.scen.xml",
       "historical": true,
       "startUtc": "1916-05-31T15:30:00Z",
@@ -274,6 +286,18 @@
         "japanese": "SJS - 日清戦争における太平洋艦隊",
         "chineseSimplified": "SJS - 甲午战争中的太平洋舰队",
         "chineseTraditional": "SJS - 甲午戰爭中的太平洋艦隊"
+      }
+    },
+    {
+      "file": "WWS - Escape from Messina.scen.xml",
+      "historical": false,
+      "startUtc": "1914-08-08T11:00:00Z",
+      "recommendation": "neutral",
+      "names": {
+        "english": "WWS - Escape from Messina",
+        "japanese": "WWS - メッシーナ脱出",
+        "chineseSimplified": "WWS - 逃出墨西拿",
+        "chineseTraditional": "WWS - 逃出墨西拿"
       }
     },
     {

@@ -9680,7 +9680,7 @@
         <subStates />
         <objectId>9ab115fb-4ea2-4287-8770-d561933f29f9</objectId>
         <status>Operational</status>
-        <barrels>1</barrels>
+        <barrels>2</barrels>
         <processSeconds>0</processSeconds>
         <ammunitionType>ArmorPiercing</ammunitionType>
         <logs />
@@ -9690,7 +9690,7 @@
         <subStates />
         <objectId>986e054a-65e0-4a2a-846b-723278cf6699</objectId>
         <status>Operational</status>
-        <barrels>1</barrels>
+        <barrels>2</barrels>
         <processSeconds>0</processSeconds>
         <ammunitionType>ArmorPiercing</ammunitionType>
         <logs />
@@ -9700,7 +9700,7 @@
         <subStates />
         <objectId>f207fa26-e716-4e81-9827-75600a4ff534</objectId>
         <status>Operational</status>
-        <barrels>1</barrels>
+        <barrels>2</barrels>
         <processSeconds>0</processSeconds>
         <ammunitionType>ArmorPiercing</ammunitionType>
         <logs />
@@ -9710,7 +9710,7 @@
         <subStates />
         <objectId>a2306052-0e26-4e27-b9a8-25f70937fddd</objectId>
         <status>Operational</status>
-        <barrels>1</barrels>
+        <barrels>2</barrels>
         <processSeconds>0</processSeconds>
         <ammunitionType>ArmorPiercing</ammunitionType>
         <logs />
@@ -9720,7 +9720,7 @@
         <subStates />
         <objectId>1c855463-4ec5-4752-8ec6-ce82944a30dd</objectId>
         <status>Operational</status>
-        <barrels>1</barrels>
+        <barrels>2</barrels>
         <processSeconds>0</processSeconds>
         <ammunitionType>ArmorPiercing</ammunitionType>
         <logs />
@@ -9730,7 +9730,7 @@
         <subStates />
         <objectId>44e1bcec-10dd-4ec6-913f-2565672923b1</objectId>
         <status>Operational</status>
-        <barrels>1</barrels>
+        <barrels>2</barrels>
         <processSeconds>0</processSeconds>
         <ammunitionType>ArmorPiercing</ammunitionType>
         <logs />
@@ -10038,7 +10038,7 @@
         <subStates />
         <objectId>401b8759-3bf2-4c81-8e85-d00b06f863dd</objectId>
         <status>Operational</status>
-        <barrels>1</barrels>
+        <barrels>2</barrels>
         <processSeconds>0</processSeconds>
         <ammunitionType>ArmorPiercing</ammunitionType>
         <logs />
@@ -10048,7 +10048,7 @@
         <subStates />
         <objectId>6061376c-0108-450b-9272-5d058d466bb2</objectId>
         <status>Operational</status>
-        <barrels>1</barrels>
+        <barrels>2</barrels>
         <processSeconds>0</processSeconds>
         <ammunitionType>ArmorPiercing</ammunitionType>
         <logs />
@@ -10058,7 +10058,7 @@
         <subStates />
         <objectId>b062abd3-308b-4f71-9535-04307f95293f</objectId>
         <status>Operational</status>
-        <barrels>1</barrels>
+        <barrels>2</barrels>
         <processSeconds>0</processSeconds>
         <ammunitionType>ArmorPiercing</ammunitionType>
         <logs />
@@ -10068,7 +10068,7 @@
         <subStates />
         <objectId>12ad7f90-e18a-465e-a324-baafee258058</objectId>
         <status>Operational</status>
-        <barrels>1</barrels>
+        <barrels>2</barrels>
         <processSeconds>0</processSeconds>
         <ammunitionType>ArmorPiercing</ammunitionType>
         <logs />
@@ -10078,7 +10078,7 @@
         <subStates />
         <objectId>fe17cfc3-d5a6-49f9-8afb-0a014231f54b</objectId>
         <status>Operational</status>
-        <barrels>1</barrels>
+        <barrels>2</barrels>
         <processSeconds>0</processSeconds>
         <ammunitionType>ArmorPiercing</ammunitionType>
         <logs />
@@ -10088,7 +10088,7 @@
         <subStates />
         <objectId>6212e388-7f77-4812-93d6-d68843712b58</objectId>
         <status>Operational</status>
-        <barrels>1</barrels>
+        <barrels>2</barrels>
         <processSeconds>0</processSeconds>
         <ammunitionType>ArmorPiercing</ammunitionType>
         <logs />
@@ -10397,7 +10397,7 @@
         <subStates />
         <objectId>a59d0f1a-97e3-4c37-9839-ff5079896688</objectId>
         <status>Operational</status>
-        <barrels>1</barrels>
+        <barrels>2</barrels>
         <processSeconds>0</processSeconds>
         <ammunitionType>ArmorPiercing</ammunitionType>
         <logs />
@@ -10407,7 +10407,7 @@
         <subStates />
         <objectId>17cc6dc4-8b6f-4d3d-ac72-428783abe567</objectId>
         <status>Operational</status>
-        <barrels>1</barrels>
+        <barrels>2</barrels>
         <processSeconds>0</processSeconds>
         <ammunitionType>ArmorPiercing</ammunitionType>
         <logs />
@@ -10417,7 +10417,7 @@
         <subStates />
         <objectId>acb00641-948b-4f83-bae9-a15378766430</objectId>
         <status>Operational</status>
-        <barrels>1</barrels>
+        <barrels>2</barrels>
         <processSeconds>0</processSeconds>
         <ammunitionType>ArmorPiercing</ammunitionType>
         <logs />
@@ -10427,7 +10427,7 @@
         <subStates />
         <objectId>e02f52a4-8ec5-4eba-876b-4ad2011bbe44</objectId>
         <status>Operational</status>
-        <barrels>1</barrels>
+        <barrels>2</barrels>
         <processSeconds>0</processSeconds>
         <ammunitionType>ArmorPiercing</ammunitionType>
         <logs />
@@ -10437,7 +10437,7 @@
         <subStates />
         <objectId>ada1122f-7c0e-437c-b360-09a6825e24b1</objectId>
         <status>Operational</status>
-        <barrels>1</barrels>
+        <barrels>2</barrels>
         <processSeconds>0</processSeconds>
         <ammunitionType>ArmorPiercing</ammunitionType>
         <logs />
@@ -10447,7 +10447,7 @@
         <subStates />
         <objectId>095940ba-e4f6-4e3c-95d0-b6e3822d7406</objectId>
         <status>Operational</status>
-        <barrels>1</barrels>
+        <barrels>2</barrels>
         <processSeconds>0</processSeconds>
         <ammunitionType>ArmorPiercing</ammunitionType>
         <logs />
@@ -10756,7 +10756,7 @@
         <subStates />
         <objectId>1aa6fe8b-4021-4aa5-acac-797f6ce76e96</objectId>
         <status>Operational</status>
-        <barrels>1</barrels>
+        <barrels>2</barrels>
         <processSeconds>0</processSeconds>
         <ammunitionType>ArmorPiercing</ammunitionType>
         <logs />
@@ -10766,7 +10766,7 @@
         <subStates />
         <objectId>21a968eb-45ab-4140-bb70-8b18efacfc50</objectId>
         <status>Operational</status>
-        <barrels>1</barrels>
+        <barrels>2</barrels>
         <processSeconds>0</processSeconds>
         <ammunitionType>ArmorPiercing</ammunitionType>
         <logs />
@@ -10776,7 +10776,7 @@
         <subStates />
         <objectId>2a61c730-3b6c-4053-a7da-cee3ab1b7eb8</objectId>
         <status>Operational</status>
-        <barrels>1</barrels>
+        <barrels>2</barrels>
         <processSeconds>0</processSeconds>
         <ammunitionType>ArmorPiercing</ammunitionType>
         <logs />
@@ -10786,7 +10786,7 @@
         <subStates />
         <objectId>f11dc90a-0eac-4f03-b476-c7f86b5a170d</objectId>
         <status>Operational</status>
-        <barrels>1</barrels>
+        <barrels>2</barrels>
         <processSeconds>0</processSeconds>
         <ammunitionType>ArmorPiercing</ammunitionType>
         <logs />
@@ -10796,7 +10796,7 @@
         <subStates />
         <objectId>2db2214c-e47b-464e-90a2-f2a4d04f11a3</objectId>
         <status>Operational</status>
-        <barrels>1</barrels>
+        <barrels>2</barrels>
         <processSeconds>0</processSeconds>
         <ammunitionType>ArmorPiercing</ammunitionType>
         <logs />
@@ -10806,7 +10806,7 @@
         <subStates />
         <objectId>939ed185-29bb-4dc9-8af0-9ccd0e829e73</objectId>
         <status>Operational</status>
-        <barrels>1</barrels>
+        <barrels>2</barrels>
         <processSeconds>0</processSeconds>
         <ammunitionType>ArmorPiercing</ammunitionType>
         <logs />
@@ -15097,6 +15097,14 @@
     </doctrine>
    </ShipGroup>
   </shipGroups>
+  <leaderAppointments>
+   <LeaderAppointment>
+    <leaderObjectId>ee2d16d0-6f60-4303-9a7d-70b76d51ee17</leaderObjectId>
+    <commandObjectId>c0daabfe-7b18-450b-bd11-c24cd197fcbf</commandObjectId>
+    <post>Commander</post>
+    <shipObjectId>3bf71794-5886-47ff-bce9-89ab3a06c514</shipObjectId>
+   </LeaderAppointment>
+  </leaderAppointments>
   <scenarioState>
    <locationLabels />
    <dateTime>1904-05-27T04:30:00Z</dateTime>

@@ -1110,7 +1110,7 @@ After Lin commited suicide, Lin took command of the ship.</english>
   <objectId>d1a1333b-c9cd-44f7-acfa-e70190039282</objectId>
  </NamedShip>
  <NamedShip>
-  <shipClassObjectId>93917b3f-9a77-4307-8ed2-945de9b551c9</shipClassObjectId>
+  <shipClassObjectId>2b424ee4-6378-5617-8d75-870add6adb2b</shipClassObjectId>
   <name>
    <english>Chiyoda (1904)</english>
    <japanese>千代田 (1904)</japanese>
@@ -1139,7 +1139,7 @@ No class update from 1894 to 1904</english>
   <objectId>81fc0fc2-b4c8-4efc-9a4e-adde31586429</objectId>
  </NamedShip>
  <NamedShip>
-  <shipClassObjectId>57fcc452-53f4-4f1d-b3dd-8633a6ce391b</shipClassObjectId>
+  <shipClassObjectId>cc0866f2-5208-5462-beea-07f851c5cda8</shipClassObjectId>
   <name>
    <english>Akagi</english>
    <japanese>赤城</japanese>
@@ -1166,7 +1166,7 @@ No class update from 1894 to 1904</english>
   <objectId>cf53fae4-c151-47da-9ee0-1d540c655968</objectId>
  </NamedShip>
  <NamedShip>
-  <shipClassObjectId>57fcc452-53f4-4f1d-b3dd-8633a6ce391b</shipClassObjectId>
+  <shipClassObjectId>cc0866f2-5208-5462-beea-07f851c5cda8</shipClassObjectId>
   <name>
    <english>Akagi (1894/9/21)</english>
    <japanese>赤城 (1894/9/21)</japanese>
@@ -2717,7 +2717,7 @@ No class update from 1894 to 1904</english>
   <objectId>23cdabb1-9433-4aca-9cbc-2481ad2c79d4</objectId>
  </NamedShip>
  <NamedShip>
-  <shipClassObjectId>f499fddd-e799-4b6b-a71a-e46201c985a2</shipClassObjectId>
+  <shipClassObjectId>047450a4-6177-5f4f-809f-ce12125fa5b4</shipClassObjectId>
   <name>
    <english>Kowshing</english>
    <japanese>高陞</japanese>
@@ -2742,7 +2742,7 @@ No class update from 1894 to 1904</english>
   <objectId>29c5ff53-f29e-4e48-926f-d234e26ac0ed</objectId>
  </NamedShip>
  <NamedShip>
-  <shipClassObjectId>f499fddd-e799-4b6b-a71a-e46201c985a2</shipClassObjectId>
+  <shipClassObjectId>bc8dffd4-44d0-5b7a-85c3-6b754c7cc44b</shipClassObjectId>
   <name>
    <english>Cao Jiang</english>
    <japanese>操江</japanese>
@@ -3160,6 +3160,33 @@ Chen Yue (2015), "Records of Beiyang Navy Warships"
    <english>https://en.wikipedia.org/wiki/Japanese_cruiser_Iwate</english>
   </remark>
   <objectId>beeb025a-e601-46f0-a22f-7bf4f6e08b24</objectId>
+ </NamedShip>
+ <NamedShip>
+  <shipClassObjectId>854e32f6-6edc-44f8-8547-0cde24a982ac</shipClassObjectId>
+  <name>
+   <english>Iwate (1905/1/12)</english>
+   <japanese>磐手 (1905/1/12)</japanese>
+   <chineseSimplified>磐手 (1905/1/12)</chineseSimplified>
+   <chineseTraditional>磐手 (1905/1/12)</chineseTraditional>
+  </name>
+  <builderDesc>
+   <english>none</english>
+  </builderDesc>
+  <fateDesc>
+   <english>none</english>
+  </fateDesc>
+  <applicableYearBegin>1900</applicableYearBegin>
+  <applicableYearEnd>1900</applicableYearEnd>
+  <defaultLeaderReference>
+   <referenceObjectId>8d53b035-147c-4930-b1a6-6b5bee738708</referenceObjectId>
+  </defaultLeaderReference>
+  <crewRating>0</crewRating>
+  <speedModifier>0</speedModifier>
+  <notAvailableForFirstSinoJapaneseWar>false</notAvailableForFirstSinoJapaneseWar>
+  <remark>
+   <english>https://en.wikipedia.org/wiki/Japanese_cruiser_Iwate</english>
+  </remark>
+  <objectId>a1a27f80-64f5-4c1e-9b40-e9b89bf39a8e</objectId>
  </NamedShip>
  <NamedShip>
   <shipClassObjectId>8d189654-e874-43ef-96f7-c308ecda9ca8</shipClassObjectId>
@@ -8336,7 +8363,9 @@ https://www.dreadnoughtproject.org/tfs/index.php/H.M.S._Barfleur_(1892)</english
   </fateDesc>
   <applicableYearBegin>1900</applicableYearBegin>
   <applicableYearEnd>1900</applicableYearEnd>
-  <defaultLeaderReference />
+  <defaultLeaderReference>
+   <referenceObjectId>4bdba907-9a00-57f8-87cf-2b35a2358f15</referenceObjectId>
+  </defaultLeaderReference>
   <crewRating>0</crewRating>
   <speedModifier>0</speedModifier>
   <notAvailableForFirstSinoJapaneseWar>false</notAvailableForFirstSinoJapaneseWar>
@@ -10466,6 +10495,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <builderDesc>
    <english>Fairfield, Govan</english>
   </builderDesc>
+  <defaultLeaderReference>
+   <referenceObjectId>fad85f87-dcad-526c-8e53-eb4b3d97bc85</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -10481,6 +10513,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <builderDesc>
    <english>London &amp; Glasgow Co.</english>
   </builderDesc>
+  <defaultLeaderReference>
+   <referenceObjectId>193f48ea-abbf-59c1-9083-9073015fbe06</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -10496,6 +10531,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <builderDesc>
    <english>Fairfield Co.</english>
   </builderDesc>
+  <defaultLeaderReference>
+   <referenceObjectId>e57707ec-ad7d-5989-8b13-e5aa1dd4196c</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -10511,6 +10549,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <builderDesc>
    <english>Workman Clark, Belfast</english>
   </builderDesc>
+  <defaultLeaderReference>
+   <referenceObjectId>0ff7cfef-7dfd-53c7-93a1-e6800705b489</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -10526,6 +10567,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <builderDesc>
    <english>Blohm &amp; Voss, Hamburg</english>
   </builderDesc>
+  <defaultLeaderReference>
+   <referenceObjectId>8b413646-c4c3-57a6-8199-1ec7a0058bbb</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -10541,6 +10585,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <builderDesc>
    <english>AG Weser, Bremen</english>
   </builderDesc>
+  <defaultLeaderReference>
+   <referenceObjectId>b1ae677d-b08c-5de9-ae34-28fe5f742c58</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -10556,6 +10603,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <builderDesc>
    <english>AG Weser, Bremen</english>
   </builderDesc>
+  <defaultLeaderReference>
+   <referenceObjectId>d5e201d4-1e6d-567b-a553-0cbbd9199c99</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -10571,6 +10621,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <builderDesc>
    <english>Blohm &amp; Voss, Hamburg</english>
   </builderDesc>
+  <defaultLeaderReference>
+   <referenceObjectId>d0a832c6-6286-587c-9cb0-6a6252d0cff0</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -10586,6 +10639,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <builderDesc>
    <english>Imperial Dockyard, Kiel</english>
   </builderDesc>
+  <defaultLeaderReference>
+   <referenceObjectId>5a6337d5-61b8-5f98-9112-2b3a41ce1d6e</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -10601,6 +10657,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <builderDesc>
    <english>Beardmore</english>
   </builderDesc>
+  <defaultLeaderReference>
+   <referenceObjectId>f873271c-3acc-51d0-acea-cf33e0fcc347</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -10616,6 +10675,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <builderDesc>
    <english>Clydebank</english>
   </builderDesc>
+  <defaultLeaderReference>
+   <referenceObjectId>895d5608-e632-5351-ab7c-78f93d3c367a</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -10631,6 +10693,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <builderDesc>
    <english>Pembroke Dockyard</english>
   </builderDesc>
+  <defaultLeaderReference>
+   <referenceObjectId>f9e5728f-45e2-540f-9dfb-43ceddf191a9</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -10646,6 +10711,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <builderDesc>
    <english>Portsmouth Dockyard</english>
   </builderDesc>
+  <defaultLeaderReference>
+   <referenceObjectId>e010f5a9-4bdb-5f97-b57e-61c6a691d1b1</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -10661,6 +10729,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <builderDesc>
    <english>John Brown</english>
   </builderDesc>
+  <defaultLeaderReference>
+   <referenceObjectId>50475227-218c-517a-b93f-35e96eae3076</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -10676,7 +10747,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <builderDesc>
    <english>Devonport</english>
   </builderDesc>
-  <defaultLeaderReference><referenceObjectId>017e9781-0752-5e99-aea1-fb938f25154e</referenceObjectId></defaultLeaderReference>
+  <defaultLeaderReference>
+   <referenceObjectId>0c239d47-ec83-5331-9657-11272a942651</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -10692,6 +10765,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <builderDesc>
    <english>Vickers</english>
   </builderDesc>
+  <defaultLeaderReference>
+   <referenceObjectId>2425ee5d-ea29-5601-85f0-9c0b95850584</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -10707,6 +10783,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <builderDesc>
    <english>Palmer</english>
   </builderDesc>
+  <defaultLeaderReference>
+   <referenceObjectId>9a3ceb31-f3e8-5d67-95db-08620c05ed9e</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -10722,6 +10801,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <builderDesc>
    <english>John Brown &amp; Co.</english>
   </builderDesc>
+  <defaultLeaderReference>
+   <referenceObjectId>5eaeae55-e312-51aa-bf8e-18804b34090b</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -10737,6 +10819,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <builderDesc>
    <english>Fairfield</english>
   </builderDesc>
+  <defaultLeaderReference>
+   <referenceObjectId>5790699c-6593-55aa-9465-73011f0dc584</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -10752,6 +10837,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <builderDesc>
    <english>Devonport DY</english>
   </builderDesc>
+  <defaultLeaderReference>
+   <referenceObjectId>ec77d8ee-b787-5fc1-b242-5bae2570380b</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -10767,7 +10855,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <builderDesc>
    <english>John Brown &amp; Co.</english>
   </builderDesc>
-  <defaultLeaderReference><referenceObjectId>37fbefbd-ac61-5a34-b5d9-4b42b110ef6a</referenceObjectId></defaultLeaderReference>
+  <defaultLeaderReference>
+   <referenceObjectId>d16bbcad-b67d-5983-9d45-00edf59665de</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -10783,6 +10873,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <builderDesc>
    <english>Fairfield</english>
   </builderDesc>
+  <defaultLeaderReference>
+   <referenceObjectId>7180f8bc-73bd-51da-adef-44a43e72247f</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -10798,6 +10891,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <builderDesc>
    <english>Devonport</english>
   </builderDesc>
+  <defaultLeaderReference>
+   <referenceObjectId>94b2e288-ce0e-5ce5-ae40-8a8e4ac4e7fd</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -10813,6 +10909,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <builderDesc>
    <english>Armstrong</english>
   </builderDesc>
+  <defaultLeaderReference>
+   <referenceObjectId>11698ce6-c49c-5b71-a158-f60fc39cec3c</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -10828,7 +10927,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <builderDesc>
    <english>Beardmore</english>
   </builderDesc>
-  <defaultLeaderReference><referenceObjectId>45f74957-039b-5eac-be99-e62d53133547</referenceObjectId></defaultLeaderReference>
+  <defaultLeaderReference>
+   <referenceObjectId>45f74957-039b-5eac-be99-e62d53133547</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -10837,13 +10938,16 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
    <chineseSimplified>法厄同</chineseSimplified>
    <chineseTraditional>法厄同</chineseTraditional>
   </name>
-  <shipClassObjectId>6925d579-edb6-55e0-8a7f-cfe5aa7d0097</shipClassObjectId>
+  <shipClassObjectId>a30e36a9-7af6-5aee-8d69-19701dc1ea6c</shipClassObjectId>
   <applicableYearBegin>1915</applicableYearBegin>
   <applicableYearEnd>1916</applicableYearEnd>
   <objectId>2b9e75f8-5597-5940-acc9-00eb39257365</objectId>
   <builderDesc>
    <english>Vickers</english>
   </builderDesc>
+  <defaultLeaderReference>
+   <referenceObjectId>186b7bd4-b81e-5e53-8a6b-46aa77f387be</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -10859,6 +10963,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <builderDesc>
    <english>Beardmore</english>
   </builderDesc>
+  <defaultLeaderReference>
+   <referenceObjectId>49cf3593-9056-5d42-8f20-a1eaf484cc62</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -10874,6 +10981,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <builderDesc>
    <english>Pembroke Dockyard</english>
   </builderDesc>
+  <defaultLeaderReference>
+   <referenceObjectId>4bdba907-9a00-57f8-87cf-2b35a2358f15</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -10889,7 +10999,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <builderDesc>
    <english>John Brown</english>
   </builderDesc>
-  <defaultLeaderReference><referenceObjectId>70bf946c-1241-5bc5-8056-0a8ae509acef</referenceObjectId></defaultLeaderReference>
+  <defaultLeaderReference>
+   <referenceObjectId>70bf946c-1241-5bc5-8056-0a8ae509acef</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -10905,6 +11017,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <builderDesc>
    <english>Elswick</english>
   </builderDesc>
+  <defaultLeaderReference>
+   <referenceObjectId>e6eb0a4b-d997-5ca4-9f95-d9766d843e6b</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -10920,6 +11035,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <builderDesc>
    <english>Pembroke Dockyard</english>
   </builderDesc>
+  <defaultLeaderReference>
+   <referenceObjectId>ab99f927-c5da-528a-a802-6a990e1a4056</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -10935,6 +11053,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <builderDesc>
    <english>Beardmore</english>
   </builderDesc>
+  <defaultLeaderReference>
+   <referenceObjectId>2f4ad268-caa4-5a99-9733-f336ff02a875</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -10950,7 +11071,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <builderDesc>
    <english>Beardmore</english>
   </builderDesc>
-  <defaultLeaderReference><referenceObjectId>2802c060-9e46-500d-8010-ba0463a93d13</referenceObjectId></defaultLeaderReference>
+  <defaultLeaderReference>
+   <referenceObjectId>b23618ec-a804-5430-94bf-15d659d3ab6c</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -10966,6 +11089,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <builderDesc>
    <english>London &amp; Glasgow Co.</english>
   </builderDesc>
+  <defaultLeaderReference>
+   <referenceObjectId>f41006ea-8b7b-5927-8ae1-5bb4eac11aec</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -10981,6 +11107,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <builderDesc>
    <english>Cammell Laird</english>
   </builderDesc>
+  <defaultLeaderReference>
+   <referenceObjectId>825e924a-c42e-5c78-9f51-d8adea1d8ac1</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -10996,6 +11125,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <builderDesc>
    <english>Beardmore</english>
   </builderDesc>
+  <defaultLeaderReference>
+   <referenceObjectId>ebaf5289-2a44-5f21-86e5-4b24e6032154</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -11011,7 +11143,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <builderDesc>
    <english>Pembroke Dockyard</english>
   </builderDesc>
-  <defaultLeaderReference><referenceObjectId>e58372aa-8025-570a-905f-7e4d0b79f805</referenceObjectId></defaultLeaderReference>
+  <defaultLeaderReference>
+   <referenceObjectId>e58372aa-8025-570a-905f-7e4d0b79f805</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -11035,7 +11169,7 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
    <chineseSimplified>爱丽儿</chineseSimplified>
    <chineseTraditional>愛麗兒</chineseTraditional>
   </name>
-  <shipClassObjectId>aaf678de-7cef-5d48-9d8a-324e25cfde29</shipClassObjectId>
+  <shipClassObjectId>c4c5f54b-4bf7-5052-b0cc-fccfbff94639</shipClassObjectId>
   <applicableYearBegin>1912</applicableYearBegin>
   <applicableYearEnd>1916</applicableYearEnd>
   <objectId>cd8f06da-7654-53fa-9a9a-62c1eb879421</objectId>
@@ -11095,7 +11229,7 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
    <chineseSimplified>苍鹰</chineseSimplified>
    <chineseTraditional>蒼鷹</chineseTraditional>
   </name>
-  <shipClassObjectId>b1064a77-7248-5806-9728-500878c999ae</shipClassObjectId>
+  <shipClassObjectId>a1bd9d76-e245-5b3a-8fa1-463d617015c3</shipClassObjectId>
   <applicableYearBegin>1911</applicableYearBegin>
   <applicableYearEnd>1920</applicableYearEnd>
   <objectId>7f0fd696-3fc4-55f9-a4f6-e7ca383773be</objectId>
@@ -11125,7 +11259,7 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
    <chineseSimplified>凤头麦鸡</chineseSimplified>
    <chineseTraditional>鳳頭麥雞</chineseTraditional>
   </name>
-  <shipClassObjectId>26dc56fc-c5e0-516e-9a77-a241abc42214</shipClassObjectId>
+  <shipClassObjectId>acd1e644-2580-5b22-b4e1-2bd8760e323e</shipClassObjectId>
   <applicableYearBegin>1912</applicableYearBegin>
   <applicableYearEnd>1920</applicableYearEnd>
   <objectId>f44ca132-9e09-5cb1-9c8e-abd40db23173</objectId>
@@ -11283,7 +11417,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <builderDesc>
    <english>Hawthorn Leslie</english>
   </builderDesc>
-  <defaultLeaderReference><referenceObjectId>45e27daa-0f3e-571f-b02f-70d2a889c694</referenceObjectId></defaultLeaderReference>
+  <defaultLeaderReference>
+   <referenceObjectId>45e27daa-0f3e-571f-b02f-70d2a889c694</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -11322,7 +11458,7 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
    <chineseSimplified>内斯特</chineseSimplified>
    <chineseTraditional>內斯特</chineseTraditional>
   </name>
-  <shipClassObjectId>2bac79a1-4a36-5b1b-bbf6-89ddd74d46f6</shipClassObjectId>
+  <shipClassObjectId>5803356f-1a66-5c4d-9b99-eef02680913a</shipClassObjectId>
   <applicableYearBegin>1916</applicableYearBegin>
   <applicableYearEnd>1916</applicableYearEnd>
   <objectId>aa53e3cc-bc4d-5e07-a85a-3b8887badd13</objectId>
@@ -11337,7 +11473,7 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
    <chineseSimplified>尼卡特</chineseSimplified>
    <chineseTraditional>尼卡特</chineseTraditional>
   </name>
-  <shipClassObjectId>88c8779b-bb2b-5232-a4a9-353d3a765ea7</shipClassObjectId>
+  <shipClassObjectId>5803356f-1a66-5c4d-9b99-eef02680913a</shipClassObjectId>
   <applicableYearBegin>1916</applicableYearBegin>
   <applicableYearEnd>1920</applicableYearEnd>
   <objectId>c8966785-79cc-51ae-8adb-fb5c425f0a22</objectId>
@@ -11352,7 +11488,7 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
    <chineseSimplified>游牧民</chineseSimplified>
    <chineseTraditional>遊牧民</chineseTraditional>
   </name>
-  <shipClassObjectId>932e38f2-7220-5a39-89ad-38fce77a47c1</shipClassObjectId>
+  <shipClassObjectId>5803356f-1a66-5c4d-9b99-eef02680913a</shipClassObjectId>
   <applicableYearBegin>1916</applicableYearBegin>
   <applicableYearEnd>1916</applicableYearEnd>
   <objectId>6ae31e62-9489-5d48-ac78-3895a72a9420</objectId>
@@ -11367,7 +11503,7 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
    <chineseSimplified>顽固</chineseSimplified>
    <chineseTraditional>頑固</chineseTraditional>
   </name>
-  <shipClassObjectId>1988350c-ee31-5d70-bb5d-59a80fd27316</shipClassObjectId>
+  <shipClassObjectId>5803356f-1a66-5c4d-9b99-eef02680913a</shipClassObjectId>
   <applicableYearBegin>1916</applicableYearBegin>
   <applicableYearEnd>1920</applicableYearEnd>
   <objectId>891313eb-f867-529f-81f7-d941ae5c38f4</objectId>
@@ -11382,7 +11518,7 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
    <chineseSimplified>鹈鹕</chineseSimplified>
    <chineseTraditional>鵜鶘</chineseTraditional>
   </name>
-  <shipClassObjectId>78cac9e2-e0ed-5046-928c-1da18ff266a8</shipClassObjectId>
+  <shipClassObjectId>5803356f-1a66-5c4d-9b99-eef02680913a</shipClassObjectId>
   <applicableYearBegin>1916</applicableYearBegin>
   <applicableYearEnd>1920</applicableYearEnd>
   <objectId>701607bd-7bb5-59b0-9a44-78dfd50665d6</objectId>
@@ -11397,7 +11533,7 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
    <chineseSimplified>爆破筒</chineseSimplified>
    <chineseTraditional>爆破筒</chineseTraditional>
   </name>
-  <shipClassObjectId>b5326b3e-96fd-588f-b63c-ae492b5ebe86</shipClassObjectId>
+  <shipClassObjectId>5803356f-1a66-5c4d-9b99-eef02680913a</shipClassObjectId>
   <applicableYearBegin>1916</applicableYearBegin>
   <applicableYearEnd>1920</applicableYearEnd>
   <objectId>ac482fff-dcd7-5baf-8a20-2c4781c512ba</objectId>
@@ -11427,7 +11563,7 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
    <chineseSimplified>昂斯洛</chineseSimplified>
    <chineseTraditional>昂斯洛</chineseTraditional>
   </name>
-  <shipClassObjectId>dfc02864-5eff-5b64-9682-6e783560b8e5</shipClassObjectId>
+  <shipClassObjectId>5803356f-1a66-5c4d-9b99-eef02680913a</shipClassObjectId>
   <applicableYearBegin>1916</applicableYearBegin>
   <applicableYearEnd>1920</applicableYearEnd>
   <objectId>05916d0a-01ab-5090-8001-425f643b3761</objectId>
@@ -11464,7 +11600,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <builderDesc>
    <english>F. Schichau</english>
   </builderDesc>
-  <defaultLeaderReference><referenceObjectId>5ceb1d30-8dc3-5145-a318-2f2016c8b78f</referenceObjectId></defaultLeaderReference>
+  <defaultLeaderReference>
+   <referenceObjectId>10922b5b-f594-53e1-9ac5-a60024d98f00</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -11480,6 +11618,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <builderDesc>
    <english>Blohm &amp; Voss, Hamburg</english>
   </builderDesc>
+  <defaultLeaderReference>
+   <referenceObjectId>a8f510f0-89bd-521c-8ebe-3e913001a90d</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -11495,6 +11636,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <builderDesc>
    <english>Blohm &amp; Voss, Hamburg</english>
   </builderDesc>
+  <defaultLeaderReference>
+   <referenceObjectId>d3b092d3-422b-5c3e-8cff-effc0dc517ec</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -11510,6 +11654,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <builderDesc>
    <english>Blohm &amp; Voss, Hamburg</english>
   </builderDesc>
+  <defaultLeaderReference>
+   <referenceObjectId>8e9ca494-1fe3-5bc7-821f-d93c0f595124</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -11525,6 +11672,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <builderDesc>
    <english>Blohm &amp; Voss, Hamburg</english>
   </builderDesc>
+  <defaultLeaderReference>
+   <referenceObjectId>0c2ed4b6-92e6-5d1e-b5a5-c9c172c2b389</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -11540,7 +11690,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <builderDesc>
    <english>Imperial Dockyard, Kiel</english>
   </builderDesc>
-  <defaultLeaderReference><referenceObjectId>92d2e7b1-4df3-5ea3-b53b-79a485781669</referenceObjectId></defaultLeaderReference>
+  <defaultLeaderReference>
+   <referenceObjectId>c4567209-195b-5a44-9501-02fe13cb040d</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -11556,6 +11708,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <builderDesc>
    <english>F Schichau, Danzig</english>
   </builderDesc>
+  <defaultLeaderReference>
+   <referenceObjectId>eb145d09-caf9-5987-b08c-4613a0bb437a</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -11564,13 +11719,16 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
    <chineseSimplified>埃尔宾</chineseSimplified>
    <chineseTraditional>埃爾賓</chineseTraditional>
   </name>
-  <shipClassObjectId>cb4749f2-72ad-5498-962a-e8812365e6e8</shipClassObjectId>
+  <shipClassObjectId>5882d5f8-8f42-560c-b2c2-a96e11819afc</shipClassObjectId>
   <applicableYearBegin>1915</applicableYearBegin>
   <applicableYearEnd>1918</applicableYearEnd>
   <objectId>e0c1ce95-482a-58aa-8c61-9c399d83ec69</objectId>
   <builderDesc>
    <english>F Schichau, Danzig</english>
   </builderDesc>
+  <defaultLeaderReference>
+   <referenceObjectId>2e087306-4ad1-50c9-9019-142d94a66f5c</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -11586,7 +11744,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <builderDesc>
    <english>AG Weser, Bremen</english>
   </builderDesc>
-  <defaultLeaderReference><referenceObjectId>d434b5e9-4fb6-5287-8ec2-3ae20e1212fa</referenceObjectId></defaultLeaderReference>
+  <defaultLeaderReference>
+   <referenceObjectId>cedb7351-5508-57d1-bf36-f3eba3c86ccf</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -11595,7 +11755,7 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
    <chineseSimplified>B98</chineseSimplified>
    <chineseTraditional>B98</chineseTraditional>
   </name>
-  <shipClassObjectId>342f37e5-fe61-5d98-894f-730c75c7eef7</shipClassObjectId>
+  <shipClassObjectId>a02530c7-0137-5d6c-a820-bd315da71d3f</shipClassObjectId>
   <applicableYearBegin>1915</applicableYearBegin>
   <applicableYearEnd>1916</applicableYearEnd>
   <objectId>7dcee13a-470f-5fc4-bb1a-c70224b550ac</objectId>
@@ -11626,7 +11786,7 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
    <chineseSimplified>G102</chineseSimplified>
    <chineseTraditional>G102</chineseTraditional>
   </name>
-  <shipClassObjectId>38fbc07c-cc4f-5896-8250-0d2ad5177dfc</shipClassObjectId>
+  <shipClassObjectId>9a1c9211-2ae8-5ee5-b13a-e4e2fd4de85e</shipClassObjectId>
   <applicableYearBegin>1916</applicableYearBegin>
   <applicableYearEnd>1918</applicableYearEnd>
   <objectId>b377bbef-5baa-5cfa-ba94-e89c00d214e0</objectId>
@@ -11641,7 +11801,7 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
    <chineseSimplified>B112</chineseSimplified>
    <chineseTraditional>B112</chineseTraditional>
   </name>
-  <shipClassObjectId>8b35e00f-e938-5c44-8fe5-5ca16e738d7a</shipClassObjectId>
+  <shipClassObjectId>5cbaa9b3-a933-5c76-a916-ffeac6b8b34b</shipClassObjectId>
   <applicableYearBegin>1915</applicableYearBegin>
   <applicableYearEnd>1916</applicableYearEnd>
   <objectId>7fa98f71-13ac-5e30-93d1-fe2de81c3597</objectId>
@@ -11686,7 +11846,7 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
    <chineseSimplified>B110</chineseSimplified>
    <chineseTraditional>B110</chineseTraditional>
   </name>
-  <shipClassObjectId>4b5aed67-303f-5d23-93fb-01d8727931f4</shipClassObjectId>
+  <shipClassObjectId>5cbaa9b3-a933-5c76-a916-ffeac6b8b34b</shipClassObjectId>
   <applicableYearBegin>1915</applicableYearBegin>
   <applicableYearEnd>1916</applicableYearEnd>
   <objectId>17c992be-ce98-5313-ba76-860e2bd19b55</objectId>
@@ -11701,7 +11861,7 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
    <chineseSimplified>B111</chineseSimplified>
    <chineseTraditional>B111</chineseTraditional>
   </name>
-  <shipClassObjectId>7724ea05-3b11-5813-934e-0a75cea17ee1</shipClassObjectId>
+  <shipClassObjectId>5cbaa9b3-a933-5c76-a916-ffeac6b8b34b</shipClassObjectId>
   <applicableYearBegin>1915</applicableYearBegin>
   <applicableYearEnd>1916</applicableYearEnd>
   <objectId>4ca2c056-d9bd-5e9d-9a28-d9557c3edbc8</objectId>
@@ -11716,7 +11876,7 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
    <chineseSimplified>G103</chineseSimplified>
    <chineseTraditional>G103</chineseTraditional>
   </name>
-  <shipClassObjectId>c4282371-7b1f-5612-ab41-aa2955b52f31</shipClassObjectId>
+  <shipClassObjectId>9a1c9211-2ae8-5ee5-b13a-e4e2fd4de85e</shipClassObjectId>
   <applicableYearBegin>1916</applicableYearBegin>
   <applicableYearEnd>1918</applicableYearEnd>
   <objectId>4d0565bd-8d0d-51ce-9032-cd4551387462</objectId>
@@ -11731,7 +11891,7 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
    <chineseSimplified>G104</chineseSimplified>
    <chineseTraditional>G104</chineseTraditional>
   </name>
-  <shipClassObjectId>af927349-fa48-57a7-93e7-dff1dc94ecee</shipClassObjectId>
+  <shipClassObjectId>9a1c9211-2ae8-5ee5-b13a-e4e2fd4de85e</shipClassObjectId>
   <applicableYearBegin>1916</applicableYearBegin>
   <applicableYearEnd>1918</applicableYearEnd>
   <objectId>6d44acb4-2925-533e-b685-807ff5918feb</objectId>
@@ -11777,7 +11937,7 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
    <chineseSimplified>G87</chineseSimplified>
    <chineseTraditional>G87</chineseTraditional>
   </name>
-  <shipClassObjectId>324fc194-eeaa-5008-9188-117b34427da4</shipClassObjectId>
+  <shipClassObjectId>b7063260-1ebd-58e4-b504-c84eb79c07a8</shipClassObjectId>
   <applicableYearBegin>1916</applicableYearBegin>
   <applicableYearEnd>1917</applicableYearEnd>
   <objectId>6fd34e30-fd1a-50e7-a06f-422a72610bdc</objectId>
@@ -11823,7 +11983,7 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
    <chineseSimplified>V45</chineseSimplified>
    <chineseTraditional>V45</chineseTraditional>
   </name>
-  <shipClassObjectId>2c97a4d6-54eb-5eda-a159-0e30d6eb5ca0</shipClassObjectId>
+  <shipClassObjectId>f5e11bca-9039-5d9c-bef5-5894adace252</shipClassObjectId>
   <applicableYearBegin>1915</applicableYearBegin>
   <applicableYearEnd>1916</applicableYearEnd>
   <objectId>da96da04-c7e7-508b-b0bc-1b94f5398cd6</objectId>
@@ -11838,7 +11998,7 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
    <chineseSimplified>V46</chineseSimplified>
    <chineseTraditional>V46</chineseTraditional>
   </name>
-  <shipClassObjectId>fd53e191-69cc-5ca3-89a2-1f7ea937addf</shipClassObjectId>
+  <shipClassObjectId>f5e11bca-9039-5d9c-bef5-5894adace252</shipClassObjectId>
   <applicableYearBegin>1915</applicableYearBegin>
   <applicableYearEnd>1916</applicableYearEnd>
   <objectId>8fea79c2-d606-5735-91ff-554be596b4dc</objectId>
@@ -11883,7 +12043,7 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
    <chineseSimplified>V28</chineseSimplified>
    <chineseTraditional>V28</chineseTraditional>
   </name>
-  <shipClassObjectId>f6a174f3-483a-56f0-9d41-e9cc57526575</shipClassObjectId>
+  <shipClassObjectId>fa12ae84-4ff7-554f-bfa8-e07fd69f4e10</shipClassObjectId>
   <applicableYearBegin>1914</applicableYearBegin>
   <applicableYearEnd>1918</applicableYearEnd>
   <objectId>dedffd95-c5a2-56b4-b7c5-b1758f9a4e87</objectId>
@@ -11899,7 +12059,7 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
    <chineseSimplified>V27</chineseSimplified>
    <chineseTraditional>V27</chineseTraditional>
   </name>
-  <shipClassObjectId>e99d7068-3958-599e-8160-23d61a015d55</shipClassObjectId>
+  <shipClassObjectId>fa12ae84-4ff7-554f-bfa8-e07fd69f4e10</shipClassObjectId>
   <applicableYearBegin>1914</applicableYearBegin>
   <applicableYearEnd>1916</applicableYearEnd>
   <objectId>3fac5423-c79f-59ad-b807-173de408b078</objectId>
@@ -11944,7 +12104,7 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
    <chineseSimplified>S51</chineseSimplified>
    <chineseTraditional>S51</chineseTraditional>
   </name>
-  <shipClassObjectId>003f6c75-cd99-568a-9836-f6fce0cc1446</shipClassObjectId>
+  <shipClassObjectId>8fe27595-c48a-527f-85ce-df70ac5054af</shipClassObjectId>
   <applicableYearBegin>1915</applicableYearBegin>
   <applicableYearEnd>1918</applicableYearEnd>
   <objectId>7b75b09f-707c-5a08-8f63-3b4db7ad8205</objectId>
@@ -11959,7 +12119,7 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
    <chineseSimplified>S52</chineseSimplified>
    <chineseTraditional>S52</chineseTraditional>
   </name>
-  <shipClassObjectId>ab00eb00-08df-5a6a-a08d-200d55883eb5</shipClassObjectId>
+  <shipClassObjectId>8fe27595-c48a-527f-85ce-df70ac5054af</shipClassObjectId>
   <applicableYearBegin>1915</applicableYearBegin>
   <applicableYearEnd>1918</applicableYearEnd>
   <objectId>e5f4eb1b-a8c5-58e2-9df4-231a31516c77</objectId>
@@ -11974,7 +12134,7 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
    <chineseSimplified>V30</chineseSimplified>
    <chineseTraditional>V30</chineseTraditional>
   </name>
-  <shipClassObjectId>96795115-b6aa-5618-8beb-1f749ac8c662</shipClassObjectId>
+  <shipClassObjectId>09d0809d-6d93-5819-8414-a9ed027bc250</shipClassObjectId>
   <applicableYearBegin>1914</applicableYearBegin>
   <applicableYearEnd>1918</applicableYearEnd>
   <objectId>18e456e1-6b6f-5288-9741-68b77fd582d2</objectId>
@@ -12004,7 +12164,7 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
    <chineseSimplified>S35</chineseSimplified>
    <chineseTraditional>S35</chineseTraditional>
   </name>
-  <shipClassObjectId>11e9d44d-ba0c-58e5-a17a-c940469de439</shipClassObjectId>
+  <shipClassObjectId>9be09464-2c52-5ebd-bc91-76bdef63b6b0</shipClassObjectId>
   <applicableYearBegin>1914</applicableYearBegin>
   <applicableYearEnd>1916</applicableYearEnd>
   <objectId>43231733-803c-553d-89f0-82834dc4e83a</objectId>
@@ -12041,6 +12201,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <builderDesc>
    <english>AG Vulcan, Stettin</english>
   </builderDesc>
+  <defaultLeaderReference>
+   <referenceObjectId>429401a0-ac6b-55cb-82fb-46e1eecf79eb</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -12071,7 +12234,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <builderDesc>
    <english>Portsmouth DY</english>
   </builderDesc>
-  <defaultLeaderReference><referenceObjectId>33d3a6e0-eb6a-5ac4-a294-853391f6dc72</referenceObjectId></defaultLeaderReference>
+  <defaultLeaderReference>
+   <referenceObjectId>4d66ceba-6427-53d1-bed8-f71c70c5121a</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -12087,6 +12252,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <builderDesc>
    <english>Scott</english>
   </builderDesc>
+  <defaultLeaderReference>
+   <referenceObjectId>ddd35702-64bb-5cb5-97f8-9f5bdeae3df3</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -12102,6 +12270,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <builderDesc>
    <english>Devonport</english>
   </builderDesc>
+  <defaultLeaderReference>
+   <referenceObjectId>fcd7d6a9-df4c-518d-8110-8919f2c92197</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -12117,6 +12288,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <builderDesc>
    <english>Vickers</english>
   </builderDesc>
+  <defaultLeaderReference>
+   <referenceObjectId>b862868c-dc68-5742-931e-7f777a810714</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -12132,7 +12306,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <builderDesc>
    <english>Portsmouth DY</english>
   </builderDesc>
-  <defaultLeaderReference><referenceObjectId>94224e94-de57-526d-9e26-8631a3331d8c</referenceObjectId></defaultLeaderReference>
+  <defaultLeaderReference>
+   <referenceObjectId>2dce0e08-be22-5262-b669-05ee8375de2b</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -12148,6 +12324,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <builderDesc>
    <english>Armstrong</english>
   </builderDesc>
+  <defaultLeaderReference>
+   <referenceObjectId>c53f682a-3ab5-5e4d-8b79-2929fdf259f9</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -12163,6 +12342,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <builderDesc>
    <english>Beardmore</english>
   </builderDesc>
+  <defaultLeaderReference>
+   <referenceObjectId>09306998-983a-50b7-a1da-7aa9e1a6748a</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -12178,6 +12360,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <builderDesc>
    <english>Thames</english>
   </builderDesc>
+  <defaultLeaderReference>
+   <referenceObjectId>62b68841-c56a-5330-9009-df08e80c5e3b</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -12193,7 +12378,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <builderDesc>
    <english>Portsmouth DY</english>
   </builderDesc>
-  <defaultLeaderReference><referenceObjectId>8855438c-0e11-4c35-848c-677e189e3a53</referenceObjectId></defaultLeaderReference>
+  <defaultLeaderReference>
+   <referenceObjectId>f35e127b-8cbf-5427-8ef8-e24935efb244</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -12202,13 +12389,16 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
    <chineseSimplified>皇家橡树</chineseSimplified>
    <chineseTraditional>皇家橡樹</chineseTraditional>
   </name>
-  <shipClassObjectId>60967ed7-3965-558a-8f93-d6662e4615aa</shipClassObjectId>
+  <shipClassObjectId>887115cc-6fd8-5543-928e-e8ee997d1259</shipClassObjectId>
   <applicableYearBegin>1916</applicableYearBegin>
   <applicableYearEnd>1916</applicableYearEnd>
   <objectId>4e9f3c7b-99f1-5510-b61f-09882788a3fb</objectId>
   <builderDesc>
    <english>Devonport</english>
   </builderDesc>
+  <defaultLeaderReference>
+   <referenceObjectId>444dfacb-87e6-53e3-82e1-136a8b80af77</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -12217,14 +12407,16 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
    <chineseSimplified>壮丽</chineseSimplified>
    <chineseTraditional>壯麗</chineseTraditional>
   </name>
-  <shipClassObjectId>bd2ecb52-e226-5f21-9ca0-2c9284381366</shipClassObjectId>
+  <shipClassObjectId>0f92e557-0160-50b1-91d5-647d42d9f889</shipClassObjectId>
   <applicableYearBegin>1916</applicableYearBegin>
   <applicableYearEnd>1916</applicableYearEnd>
   <objectId>b3073454-0869-5835-9941-3793ad73615e</objectId>
   <builderDesc>
    <english>Armstrong</english>
   </builderDesc>
-  <defaultLeaderReference><referenceObjectId>062a8b88-d4a6-51ff-911e-f987c0b1866b</referenceObjectId></defaultLeaderReference>
+  <defaultLeaderReference>
+   <referenceObjectId>1e1cdf98-ea9f-5f1f-aaaf-77132c50194f</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -12240,6 +12432,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <builderDesc>
    <english>Armstrong</english>
   </builderDesc>
+  <defaultLeaderReference>
+   <referenceObjectId>258d3b2b-6032-5afb-9e21-9a71ee911e4b</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -12248,14 +12443,16 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
    <chineseSimplified>本鲍</chineseSimplified>
    <chineseTraditional>本鮑</chineseTraditional>
   </name>
-  <shipClassObjectId>02813f0b-2710-5825-860a-502e623d0612</shipClassObjectId>
+  <shipClassObjectId>203bd8bf-33a5-5426-a186-31f248c0f1f4</shipClassObjectId>
   <applicableYearBegin>1916</applicableYearBegin>
   <applicableYearEnd>1916</applicableYearEnd>
   <objectId>4905b458-66b6-5a68-893e-b6e2aa51e42b</objectId>
   <builderDesc>
    <english>Beardmore</english>
   </builderDesc>
-  <defaultLeaderReference><referenceObjectId>819c8f80-c43a-5cc0-93d8-8f44fa9ea3ae</referenceObjectId></defaultLeaderReference>
+  <defaultLeaderReference>
+   <referenceObjectId>5d739d14-8edb-5784-ae02-fa74d7c916f7</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -12271,6 +12468,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <builderDesc>
    <english>Portsmouth</english>
   </builderDesc>
+  <defaultLeaderReference>
+   <referenceObjectId>5f6b37ec-2a97-58a0-9d93-1c44d2895e90</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -12286,6 +12486,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <builderDesc>
    <english>Devonport</english>
   </builderDesc>
+  <defaultLeaderReference>
+   <referenceObjectId>8a6aa8a7-2822-584c-ab18-0a6e40206906</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -12301,6 +12504,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <builderDesc>
    <english>Vickers</english>
   </builderDesc>
+  <defaultLeaderReference>
+   <referenceObjectId>93cbda52-71a2-5f28-b677-04076c3072e9</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -12316,7 +12522,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <builderDesc>
    <english>Scott</english>
   </builderDesc>
-  <defaultLeaderReference><referenceObjectId>464b9b55-d142-5032-880c-3452f06ba817</referenceObjectId></defaultLeaderReference>
+  <defaultLeaderReference>
+   <referenceObjectId>84541d48-60b8-54b1-9aa1-98b079646ffa</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -12332,6 +12540,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <builderDesc>
    <english>Devonport</english>
   </builderDesc>
+  <defaultLeaderReference>
+   <referenceObjectId>3f85c349-52e0-57b9-84af-ebd884298fce</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -12347,6 +12558,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <builderDesc>
    <english>Portsmouth DY</english>
   </builderDesc>
+  <defaultLeaderReference>
+   <referenceObjectId>ef623870-4116-571a-bb9a-6c1d20c6d7d0</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -12362,6 +12576,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <builderDesc>
    <english>Portsmouth DY</english>
   </builderDesc>
+  <defaultLeaderReference>
+   <referenceObjectId>d5d508b2-2fe3-5c2e-ae7b-1b16e43db253</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -12377,7 +12594,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <builderDesc>
    <english>Devonport</english>
   </builderDesc>
-  <defaultLeaderReference><referenceObjectId>82e7ee0d-010e-527e-8d5a-bb80fb3a32cd</referenceObjectId></defaultLeaderReference>
+  <defaultLeaderReference>
+   <referenceObjectId>16599bce-59da-5ba5-9c19-0227a6802302</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -12393,6 +12612,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <builderDesc>
    <english>Vickers</english>
   </builderDesc>
+  <defaultLeaderReference>
+   <referenceObjectId>88fcbe5c-63f4-5e1f-a981-446b3278ccaf</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -12401,13 +12623,16 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
    <chineseSimplified>大力神</chineseSimplified>
    <chineseTraditional>大力神</chineseTraditional>
   </name>
-  <shipClassObjectId>81906cd0-7ab6-5448-9e27-6a056a3e9a6f</shipClassObjectId>
+  <shipClassObjectId>0115602c-225b-591b-aa08-4dca33c6c181</shipClassObjectId>
   <applicableYearBegin>1916</applicableYearBegin>
   <applicableYearEnd>1916</applicableYearEnd>
   <objectId>9dd5a872-8b75-54c5-9bf2-acc89d38ce6d</objectId>
   <builderDesc>
    <english>Palmer</english>
   </builderDesc>
+  <defaultLeaderReference>
+   <referenceObjectId>19bf6bf5-44e4-5f3d-a90e-30e61d8e7046</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -12423,6 +12648,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <builderDesc>
    <english>Armstrong</english>
   </builderDesc>
+  <defaultLeaderReference>
+   <referenceObjectId>bbf75daf-f999-5d58-9f7a-9bde71884d0b</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -12438,7 +12666,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <builderDesc>
    <english>Armstrong/Elswick</english>
   </builderDesc>
-  <defaultLeaderReference><referenceObjectId>b4661a01-787c-5072-8dbf-85621952bffe</referenceObjectId></defaultLeaderReference>
+  <defaultLeaderReference>
+   <referenceObjectId>4c9671b3-213d-5e7b-9676-176f88d5d1d7</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -12454,6 +12684,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <builderDesc>
    <english>Clydebank</english>
   </builderDesc>
+  <defaultLeaderReference>
+   <referenceObjectId>6c7f0d24-4ab2-51eb-b9e8-b75869e5abc3</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -12469,6 +12702,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <builderDesc>
    <english>Fairfield</english>
   </builderDesc>
+  <defaultLeaderReference>
+   <referenceObjectId>af40797c-7793-5c2b-9a2d-86d8fd1093c2</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -12484,7 +12720,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <builderDesc>
    <english>Pembroke Dockyard</english>
   </builderDesc>
-  <defaultLeaderReference><referenceObjectId>88bf28ef-f7f5-5c7c-8814-93a944d5d352</referenceObjectId></defaultLeaderReference>
+  <defaultLeaderReference>
+   <referenceObjectId>f36265bb-b3d7-5f7c-894d-9837f0666016</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -12500,6 +12738,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <builderDesc>
    <english>Pembroke Dockyard</english>
   </builderDesc>
+  <defaultLeaderReference>
+   <referenceObjectId>7893ac9e-5c2d-5962-9a15-fc7895992b7b</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -12515,6 +12756,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <builderDesc>
    <english>Pembroke Dockyard</english>
   </builderDesc>
+  <defaultLeaderReference>
+   <referenceObjectId>4e845b5c-708a-56be-8c0e-08c289f9785a</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -12530,7 +12774,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <builderDesc>
    <english>Devonport Dockyard</english>
   </builderDesc>
-  <defaultLeaderReference><referenceObjectId>400e1ff3-c18e-5739-849c-e056869feb85</referenceObjectId></defaultLeaderReference>
+  <defaultLeaderReference>
+   <referenceObjectId>117dc4c9-b188-5d0b-9b03-09e31ea3d345</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -12546,6 +12792,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <builderDesc>
    <english>Chatham Dockyard</english>
   </builderDesc>
+  <defaultLeaderReference>
+   <referenceObjectId>69d6ece3-33c5-52e3-98c0-b2b904c38924</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -12554,13 +12803,16 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
    <chineseSimplified>科克伦</chineseSimplified>
    <chineseTraditional>科克倫</chineseTraditional>
   </name>
-  <shipClassObjectId>16e15aa2-f345-52ad-92ce-e6b283ea0e10</shipClassObjectId>
+  <shipClassObjectId>351780b4-7cea-5eb3-9d8f-10b67105dec3</shipClassObjectId>
   <applicableYearBegin>1916</applicableYearBegin>
   <applicableYearEnd>1916</applicableYearEnd>
   <objectId>b033d334-1899-5b17-857b-6df587fc1696</objectId>
   <builderDesc>
    <english>Fairfield, Govan</english>
   </builderDesc>
+  <defaultLeaderReference>
+   <referenceObjectId>601bd1b3-e2dd-5a25-8da5-41bdfb58609b</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -12576,6 +12828,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <builderDesc>
    <english>Armstrong, Elswick</english>
   </builderDesc>
+  <defaultLeaderReference>
+   <referenceObjectId>9b3137ad-9631-53ec-bc36-88db0607e2bc</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -12591,7 +12846,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <builderDesc>
    <english>Chatham Dockyard</english>
   </builderDesc>
-  <defaultLeaderReference><referenceObjectId>c7fbb895-52d5-5fa2-96e3-19b79581696b</referenceObjectId></defaultLeaderReference>
+  <defaultLeaderReference>
+   <referenceObjectId>c7fbb895-52d5-5fa2-96e3-19b79581696b</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -12607,6 +12864,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <builderDesc>
    <english>Cammell Laird</english>
   </builderDesc>
+  <defaultLeaderReference>
+   <referenceObjectId>8f6d70a5-a205-546d-8b7e-e90ff04e98b5</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -12622,6 +12882,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <builderDesc>
    <english>Cammell Laird</english>
   </builderDesc>
+  <defaultLeaderReference>
+   <referenceObjectId>38cb50c1-1762-5bc3-83a6-6769c3951b56</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -12630,13 +12893,16 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
    <chineseSimplified>科墨斯</chineseSimplified>
    <chineseTraditional>科墨斯</chineseTraditional>
   </name>
-  <shipClassObjectId>9389e387-9122-5c54-a003-af133d0b1f53</shipClassObjectId>
+  <shipClassObjectId>b7861ad2-8cf5-5778-b0ab-9200334f2254</shipClassObjectId>
   <applicableYearBegin>1916</applicableYearBegin>
   <applicableYearEnd>1916</applicableYearEnd>
   <objectId>329e06ab-6a3b-5241-bec8-79796504d46c</objectId>
   <builderDesc>
    <english>Swan Hunter</english>
   </builderDesc>
+  <defaultLeaderReference>
+   <referenceObjectId>b76a3089-82ba-54f2-86ba-8d45638895b0</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -12645,13 +12911,16 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
    <chineseSimplified>保皇党人</chineseSimplified>
    <chineseTraditional>保皇黨人</chineseTraditional>
   </name>
-  <shipClassObjectId>c862cf32-006d-58cb-9956-607c48909394</shipClassObjectId>
+  <shipClassObjectId>a30e36a9-7af6-5aee-8d69-19701dc1ea6c</shipClassObjectId>
   <applicableYearBegin>1916</applicableYearBegin>
   <applicableYearEnd>1916</applicableYearEnd>
   <objectId>dd7ee9ad-2450-5930-a78e-955937f6f456</objectId>
   <builderDesc>
    <english>Beardmore</english>
   </builderDesc>
+  <defaultLeaderReference>
+   <referenceObjectId>73709867-d6e1-5fea-b7e8-2275bf8e3419</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -12667,6 +12936,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <builderDesc>
    <english>Pembroke Dockyard</english>
   </builderDesc>
+  <defaultLeaderReference>
+   <referenceObjectId>f0e9c748-8c1e-5cc4-8c96-8213f1484b2d</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -12682,6 +12954,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <builderDesc>
    <english>Pembroke Dockyard</english>
   </builderDesc>
+  <defaultLeaderReference>
+   <referenceObjectId>78d80cee-d132-5060-9c7c-35070f44f400</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -12697,6 +12972,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <builderDesc>
    <english>Pembroke Dockyard</english>
   </builderDesc>
+  <defaultLeaderReference>
+   <referenceObjectId>7d11c1a0-74d9-58da-8a72-4607778b8db6</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -12712,6 +12990,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <builderDesc>
    <english>Pembroke Dockyard</english>
   </builderDesc>
+  <defaultLeaderReference>
+   <referenceObjectId>f25b8b6f-dc03-5a5c-8ee6-9ad0ab1210cd</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -12727,6 +13008,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <builderDesc>
    <english>John Brown</english>
   </builderDesc>
+  <defaultLeaderReference>
+   <referenceObjectId>7f4be498-f01e-5fb5-92dc-c04701de65ae</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -12742,6 +13026,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <builderDesc>
    <english>Cammell Laird</english>
   </builderDesc>
+  <defaultLeaderReference>
+   <referenceObjectId>389db357-9643-55b7-b30e-6a430e80ff97</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -12766,7 +13053,7 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
    <chineseSimplified>布罗克</chineseSimplified>
    <chineseTraditional>布羅克</chineseTraditional>
   </name>
-  <shipClassObjectId>1a91635e-d24d-5c17-8398-bfe1a6b1fad6</shipClassObjectId>
+  <shipClassObjectId>fd375604-c84e-5689-ab26-e1f21dbc7a50</shipClassObjectId>
   <applicableYearBegin>1916</applicableYearBegin>
   <applicableYearEnd>1916</applicableYearEnd>
   <objectId>3242de0a-e3a7-5faf-93e2-7aebca5b10b6</objectId>
@@ -12781,7 +13068,7 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
    <chineseSimplified>阿卡忒斯</chineseSimplified>
    <chineseTraditional>阿卡忒斯</chineseTraditional>
   </name>
-  <shipClassObjectId>08eb9d78-24eb-5ad9-8f9d-3aa465cdd1e4</shipClassObjectId>
+  <shipClassObjectId>19da9e1b-b36e-598b-b70e-8feff87bc138</shipClassObjectId>
   <applicableYearBegin>1916</applicableYearBegin>
   <applicableYearEnd>1916</applicableYearEnd>
   <objectId>e9d59f4d-1e7c-513a-851c-f6d00595109a</objectId>
@@ -12796,7 +13083,7 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
    <chineseSimplified>伏击</chineseSimplified>
    <chineseTraditional>伏擊</chineseTraditional>
   </name>
-  <shipClassObjectId>ab5b862a-3f44-5e99-ad92-14ec1e62ab88</shipClassObjectId>
+  <shipClassObjectId>19da9e1b-b36e-598b-b70e-8feff87bc138</shipClassObjectId>
   <applicableYearBegin>1916</applicableYearBegin>
   <applicableYearEnd>1916</applicableYearEnd>
   <objectId>bf71b518-aca5-5fec-8615-86080bcf7a4d</objectId>
@@ -12826,7 +13113,7 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
    <chineseSimplified>猫头鹰</chineseSimplified>
    <chineseTraditional>貓頭鷹</chineseTraditional>
   </name>
-  <shipClassObjectId>70df2d57-52ec-5728-81b1-2dee74630bf8</shipClassObjectId>
+  <shipClassObjectId>b292634b-08d1-5e0f-bbea-995307c738e1</shipClassObjectId>
   <applicableYearBegin>1916</applicableYearBegin>
   <applicableYearEnd>1916</applicableYearEnd>
   <objectId>490b9abb-0ac0-50fb-beaf-ef872ec494d6</objectId>
@@ -12841,7 +13128,7 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
    <chineseSimplified>鼠海豚</chineseSimplified>
    <chineseTraditional>鼠海豚</chineseTraditional>
   </name>
-  <shipClassObjectId>b653fb6f-8f73-53dd-880b-79bee8bf0baa</shipClassObjectId>
+  <shipClassObjectId>b292634b-08d1-5e0f-bbea-995307c738e1</shipClassObjectId>
   <applicableYearBegin>1916</applicableYearBegin>
   <applicableYearEnd>1916</applicableYearEnd>
   <objectId>ba9d95be-c63a-5f19-b350-831f71cd8023</objectId>
@@ -12856,7 +13143,7 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
    <chineseSimplified>雀鹰</chineseSimplified>
    <chineseTraditional>雀鷹</chineseTraditional>
   </name>
-  <shipClassObjectId>22b4fea7-0443-58b8-bce7-e110e1c547a0</shipClassObjectId>
+  <shipClassObjectId>b292634b-08d1-5e0f-bbea-995307c738e1</shipClassObjectId>
   <applicableYearBegin>1916</applicableYearBegin>
   <applicableYearEnd>1916</applicableYearEnd>
   <objectId>5be7e429-7224-588c-ad3f-ddb2b89e9c8e</objectId>
@@ -12871,7 +13158,7 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
    <chineseSimplified>喷火</chineseSimplified>
    <chineseTraditional>噴火</chineseTraditional>
   </name>
-  <shipClassObjectId>00787394-a4b9-53b3-9b9e-421c556e16f0</shipClassObjectId>
+  <shipClassObjectId>b292634b-08d1-5e0f-bbea-995307c738e1</shipClassObjectId>
   <applicableYearBegin>1916</applicableYearBegin>
   <applicableYearEnd>1916</applicableYearEnd>
   <objectId>acd8032f-7a1c-5903-8649-9c58b3e469ad</objectId>
@@ -12886,7 +13173,7 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
    <chineseSimplified>团结</chineseSimplified>
    <chineseTraditional>團結</chineseTraditional>
   </name>
-  <shipClassObjectId>af08c030-c4d6-5d1b-a823-8206743e595f</shipClassObjectId>
+  <shipClassObjectId>b292634b-08d1-5e0f-bbea-995307c738e1</shipClassObjectId>
   <applicableYearBegin>1916</applicableYearBegin>
   <applicableYearEnd>1916</applicableYearEnd>
   <objectId>9a7d46bb-d52d-5d67-b6e7-099e590ac707</objectId>
@@ -12901,7 +13188,7 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
    <chineseSimplified>竞赛</chineseSimplified>
    <chineseTraditional>競賽</chineseTraditional>
   </name>
-  <shipClassObjectId>a08fa289-95ce-5a6f-a2f1-425701c22b1d</shipClassObjectId>
+  <shipClassObjectId>b292634b-08d1-5e0f-bbea-995307c738e1</shipClassObjectId>
   <applicableYearBegin>1916</applicableYearBegin>
   <applicableYearEnd>1916</applicableYearEnd>
   <objectId>e728db43-aeec-51a9-99ef-618ebcb83834</objectId>
@@ -12916,7 +13203,7 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
    <chineseSimplified>幸运</chineseSimplified>
    <chineseTraditional>幸運</chineseTraditional>
   </name>
-  <shipClassObjectId>ddc9b021-4c57-52d9-b12d-9f9e049f0d69</shipClassObjectId>
+  <shipClassObjectId>b292634b-08d1-5e0f-bbea-995307c738e1</shipClassObjectId>
   <applicableYearBegin>1916</applicableYearBegin>
   <applicableYearEnd>1916</applicableYearEnd>
   <objectId>50f6e7e3-355b-5abb-ac83-2f5b714a8af3</objectId>
@@ -12931,7 +13218,7 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
    <chineseSimplified>花环</chineseSimplified>
    <chineseTraditional>花環</chineseTraditional>
   </name>
-  <shipClassObjectId>5dbd67a3-5736-5b21-8b45-7eeec5dbf84a</shipClassObjectId>
+  <shipClassObjectId>b292634b-08d1-5e0f-bbea-995307c738e1</shipClassObjectId>
   <applicableYearBegin>1916</applicableYearBegin>
   <applicableYearEnd>1916</applicableYearEnd>
   <objectId>43abef11-784d-56fb-a181-3a5aea24640f</objectId>
@@ -12961,7 +13248,7 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
    <chineseSimplified>蠓</chineseSimplified>
    <chineseTraditional>蠓</chineseTraditional>
   </name>
-  <shipClassObjectId>aa89c016-5c96-5322-8330-903f5370a4db</shipClassObjectId>
+  <shipClassObjectId>b292634b-08d1-5e0f-bbea-995307c738e1</shipClassObjectId>
   <applicableYearBegin>1916</applicableYearBegin>
   <applicableYearEnd>1916</applicableYearEnd>
   <objectId>7d95538b-135f-5485-b6cb-6589bfc3b99a</objectId>
@@ -12976,7 +13263,7 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
    <chineseSimplified>奥菲莉娅</chineseSimplified>
    <chineseTraditional>奧菲莉婭</chineseTraditional>
   </name>
-  <shipClassObjectId>6f38fee1-a460-5aed-824b-d7aecb0ca4b7</shipClassObjectId>
+  <shipClassObjectId>287a1e86-740c-52d2-a2c5-9849ae8b14fc</shipClassObjectId>
   <applicableYearBegin>1916</applicableYearBegin>
   <applicableYearEnd>1916</applicableYearEnd>
   <objectId>0f00036c-8570-5f07-aaa4-e84266a547a5</objectId>
@@ -12991,7 +13278,7 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
    <chineseSimplified>克里斯托弗</chineseSimplified>
    <chineseTraditional>克里斯托弗</chineseTraditional>
   </name>
-  <shipClassObjectId>94e0b56c-7ffb-5a52-b4ae-df5fe633e6b6</shipClassObjectId>
+  <shipClassObjectId>b292634b-08d1-5e0f-bbea-995307c738e1</shipClassObjectId>
   <applicableYearBegin>1916</applicableYearBegin>
   <applicableYearEnd>1916</applicableYearEnd>
   <objectId>0a7e165b-be69-537d-9477-ec1830addc88</objectId>
@@ -13043,7 +13330,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <builderDesc>
    <english>Cammell Laird</english>
   </builderDesc>
-  <defaultLeaderReference><referenceObjectId>23b1baf0-ac46-51c2-a00c-509791a332fa</referenceObjectId></defaultLeaderReference>
+  <defaultLeaderReference>
+   <referenceObjectId>23b1baf0-ac46-51c2-a00c-509791a332fa</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -13082,7 +13371,7 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
    <chineseSimplified>任务</chineseSimplified>
    <chineseTraditional>任務</chineseTraditional>
   </name>
-  <shipClassObjectId>c54731d9-5872-5209-b7e5-65cbaf5a3378</shipClassObjectId>
+  <shipClassObjectId>f5b3b227-185e-5751-9c37-f5e58cbfbdcd</shipClassObjectId>
   <applicableYearBegin>1916</applicableYearBegin>
   <applicableYearEnd>1916</applicableYearEnd>
   <objectId>24e1982d-0c04-532c-be7d-8b4d0ee59fe0</objectId>
@@ -13097,7 +13386,7 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
    <chineseSimplified>曼纳斯</chineseSimplified>
    <chineseTraditional>曼納斯</chineseTraditional>
   </name>
-  <shipClassObjectId>9cc67ee0-e18c-5f02-82eb-1ef4ee989c15</shipClassObjectId>
+  <shipClassObjectId>f5b3b227-185e-5751-9c37-f5e58cbfbdcd</shipClassObjectId>
   <applicableYearBegin>1916</applicableYearBegin>
   <applicableYearEnd>1916</applicableYearEnd>
   <objectId>7d605a1f-0851-563a-9299-178e618b3cd8</objectId>
@@ -13112,7 +13401,7 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
    <chineseSimplified>马恩</chineseSimplified>
    <chineseTraditional>馬恩</chineseTraditional>
   </name>
-  <shipClassObjectId>0fcbe52e-5f3f-5bcb-ad36-078e62c116cc</shipClassObjectId>
+  <shipClassObjectId>f5b3b227-185e-5751-9c37-f5e58cbfbdcd</shipClassObjectId>
   <applicableYearBegin>1916</applicableYearBegin>
   <applicableYearEnd>1916</applicableYearEnd>
   <objectId>bfaaec70-4eca-5f49-b9ae-09411eca17ca</objectId>
@@ -13127,7 +13416,7 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
    <chineseSimplified>尚武</chineseSimplified>
    <chineseTraditional>尚武</chineseTraditional>
   </name>
-  <shipClassObjectId>ba1d3538-6023-5b2f-aa21-069fd3154678</shipClassObjectId>
+  <shipClassObjectId>f5b3b227-185e-5751-9c37-f5e58cbfbdcd</shipClassObjectId>
   <applicableYearBegin>1916</applicableYearBegin>
   <applicableYearEnd>1916</applicableYearEnd>
   <objectId>0193148d-069d-5780-8673-aa4197f26f35</objectId>
@@ -13157,7 +13446,7 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
    <chineseSimplified>米尔布鲁克</chineseSimplified>
    <chineseTraditional>米爾布魯克</chineseTraditional>
   </name>
-  <shipClassObjectId>34ad3288-3096-517a-a957-cae22019b696</shipClassObjectId>
+  <shipClassObjectId>7c8ce543-cfa6-5037-9ce1-aa464049e94b</shipClassObjectId>
   <applicableYearBegin>1916</applicableYearBegin>
   <applicableYearEnd>1916</applicableYearEnd>
   <objectId>a95ae182-524a-5a6c-b732-53839d2762d8</objectId>
@@ -13187,7 +13476,7 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
    <chineseSimplified>蒙斯</chineseSimplified>
    <chineseTraditional>蒙斯</chineseTraditional>
   </name>
-  <shipClassObjectId>bdc32ceb-75a7-55c5-8937-9e94c660b038</shipClassObjectId>
+  <shipClassObjectId>f5b3b227-185e-5751-9c37-f5e58cbfbdcd</shipClassObjectId>
   <applicableYearBegin>1916</applicableYearBegin>
   <applicableYearEnd>1916</applicableYearEnd>
   <objectId>7f87cb8e-546d-58c1-b560-d2b504141e05</objectId>
@@ -13217,7 +13506,7 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
    <chineseSimplified>晨星</chineseSimplified>
    <chineseTraditional>晨星</chineseTraditional>
   </name>
-  <shipClassObjectId>6f4ab97a-3f17-5306-95a5-0097587777fc</shipClassObjectId>
+  <shipClassObjectId>50705087-c676-58a2-bbdd-c85732fa4951</shipClassObjectId>
   <applicableYearBegin>1916</applicableYearBegin>
   <applicableYearEnd>1916</applicableYearEnd>
   <objectId>d9820784-0412-56ce-991d-b1601fc38dfc</objectId>
@@ -13247,7 +13536,7 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
    <chineseSimplified>神秘</chineseSimplified>
    <chineseTraditional>神祕</chineseTraditional>
   </name>
-  <shipClassObjectId>2d1c21f0-8a68-5abd-87aa-de10574b8f13</shipClassObjectId>
+  <shipClassObjectId>f5b3b227-185e-5751-9c37-f5e58cbfbdcd</shipClassObjectId>
   <applicableYearBegin>1916</applicableYearBegin>
   <applicableYearEnd>1916</applicableYearEnd>
   <objectId>b019b5c5-c74f-5dbb-829f-a5d5a28b3570</objectId>
@@ -13262,7 +13551,7 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
    <chineseSimplified>奥索里</chineseSimplified>
    <chineseTraditional>奧索裏</chineseTraditional>
   </name>
-  <shipClassObjectId>b6fcda74-306e-533b-96b1-d3bbcaf2138f</shipClassObjectId>
+  <shipClassObjectId>287a1e86-740c-52d2-a2c5-9849ae8b14fc</shipClassObjectId>
   <applicableYearBegin>1916</applicableYearBegin>
   <applicableYearEnd>1916</applicableYearEnd>
   <objectId>d555083c-a49f-5228-aa75-c8ad66e58783</objectId>
@@ -13323,7 +13612,7 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
    <chineseSimplified>奇迹</chineseSimplified>
    <chineseTraditional>奇蹟</chineseTraditional>
   </name>
-  <shipClassObjectId>e0a287cf-9ab7-5270-ae9c-a50ac9b93716</shipClassObjectId>
+  <shipClassObjectId>31ec6b2c-f8db-56d5-8f26-a1d6b4bec711</shipClassObjectId>
   <applicableYearBegin>1916</applicableYearBegin>
   <applicableYearEnd>1916</applicableYearEnd>
   <objectId>2c0ce66f-63fa-5ba4-94a0-1afeeae77a6a</objectId>
@@ -13338,7 +13627,7 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
    <chineseSimplified>玛丽玫瑰</chineseSimplified>
    <chineseTraditional>瑪麗玫瑰</chineseTraditional>
   </name>
-  <shipClassObjectId>600168bc-909b-56c5-9ab4-727955e28480</shipClassObjectId>
+  <shipClassObjectId>31ec6b2c-f8db-56d5-8f26-a1d6b4bec711</shipClassObjectId>
   <applicableYearBegin>1916</applicableYearBegin>
   <applicableYearEnd>1916</applicableYearEnd>
   <objectId>22f79853-4b85-58f6-bcda-054fb2169699</objectId>
@@ -13353,7 +13642,7 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
    <chineseSimplified>威胁</chineseSimplified>
    <chineseTraditional>威脅</chineseTraditional>
   </name>
-  <shipClassObjectId>23de72ec-792f-54fd-b614-3a9a938bf0f7</shipClassObjectId>
+  <shipClassObjectId>31ec6b2c-f8db-56d5-8f26-a1d6b4bec711</shipClassObjectId>
   <applicableYearBegin>1916</applicableYearBegin>
   <applicableYearEnd>1916</applicableYearEnd>
   <objectId>3fadfad0-88df-51dd-99f2-e678563ca439</objectId>
@@ -13368,7 +13657,7 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
    <chineseSimplified>警觉</chineseSimplified>
    <chineseTraditional>警覺</chineseTraditional>
   </name>
-  <shipClassObjectId>8c332004-5ca8-5cd2-b2cf-e49aa14bb7f2</shipClassObjectId>
+  <shipClassObjectId>f5b3b227-185e-5751-9c37-f5e58cbfbdcd</shipClassObjectId>
   <applicableYearBegin>1916</applicableYearBegin>
   <applicableYearEnd>1916</applicableYearEnd>
   <objectId>e1315ac8-0d14-5270-9f1f-915555524851</objectId>
@@ -13383,7 +13672,7 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
    <chineseSimplified>恶作剧</chineseSimplified>
    <chineseTraditional>惡作劇</chineseTraditional>
   </name>
-  <shipClassObjectId>19093cf6-4aa7-534f-92bf-077ab9af64a3</shipClassObjectId>
+  <shipClassObjectId>31ec6b2c-f8db-56d5-8f26-a1d6b4bec711</shipClassObjectId>
   <applicableYearBegin>1916</applicableYearBegin>
   <applicableYearEnd>1916</applicableYearEnd>
   <objectId>d005ea07-5491-5b79-a05c-90c3f5a74e15</objectId>
@@ -13398,7 +13687,7 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
    <chineseSimplified>芒斯特</chineseSimplified>
    <chineseTraditional>芒斯特</chineseTraditional>
   </name>
-  <shipClassObjectId>eb185fb6-1c04-514d-8bf3-359d4d675c85</shipClassObjectId>
+  <shipClassObjectId>532423ff-1090-55a0-8a68-b133baa40bc3</shipClassObjectId>
   <applicableYearBegin>1916</applicableYearBegin>
   <applicableYearEnd>1916</applicableYearEnd>
   <objectId>f92adc61-f6e2-5af0-b89d-429028924e49</objectId>
@@ -13428,7 +13717,7 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
    <chineseSimplified>高贵</chineseSimplified>
    <chineseTraditional>高貴</chineseTraditional>
   </name>
-  <shipClassObjectId>5253a563-b251-5fa4-a609-526fcb87ca10</shipClassObjectId>
+  <shipClassObjectId>287a1e86-740c-52d2-a2c5-9849ae8b14fc</shipClassObjectId>
   <applicableYearBegin>1916</applicableYearBegin>
   <applicableYearEnd>1916</applicableYearEnd>
   <objectId>dbf28973-5804-51c3-a1ba-9e7dd435764b</objectId>
@@ -13443,7 +13732,7 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
    <chineseSimplified>无双</chineseSimplified>
    <chineseTraditional>無雙</chineseTraditional>
   </name>
-  <shipClassObjectId>1dd7bf5c-3611-5c72-98d7-1a15ff290dee</shipClassObjectId>
+  <shipClassObjectId>31ec6b2c-f8db-56d5-8f26-a1d6b4bec711</shipClassObjectId>
   <applicableYearBegin>1916</applicableYearBegin>
   <applicableYearEnd>1916</applicableYearEnd>
   <objectId>248ac4ea-3651-5b01-b0a5-efced4023893</objectId>
@@ -13458,7 +13747,7 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
    <chineseSimplified>顺从</chineseSimplified>
    <chineseTraditional>順從</chineseTraditional>
   </name>
-  <shipClassObjectId>60b418fb-ec4c-5bc7-b86f-1b82f4142575</shipClassObjectId>
+  <shipClassObjectId>287a1e86-740c-52d2-a2c5-9849ae8b14fc</shipClassObjectId>
   <applicableYearBegin>1916</applicableYearBegin>
   <applicableYearEnd>1916</applicableYearEnd>
   <objectId>cfe758a3-d2c3-55ff-9c00-f9acc0c7e2c7</objectId>
@@ -13473,7 +13762,7 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
    <chineseSimplified>猛攻</chineseSimplified>
    <chineseTraditional>猛攻</chineseTraditional>
   </name>
-  <shipClassObjectId>adb262ed-57af-5187-ad95-e401736befed</shipClassObjectId>
+  <shipClassObjectId>287a1e86-740c-52d2-a2c5-9849ae8b14fc</shipClassObjectId>
   <applicableYearBegin>1916</applicableYearBegin>
   <applicableYearEnd>1916</applicableYearEnd>
   <objectId>2b0a2b5c-a00f-59bb-a9eb-6f1b2c0087d3</objectId>
@@ -13488,7 +13777,7 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
    <chineseSimplified>蛋白石</chineseSimplified>
    <chineseTraditional>蛋白石</chineseTraditional>
   </name>
-  <shipClassObjectId>91ef20df-49d8-574e-b5b1-352a6f093ce3</shipClassObjectId>
+  <shipClassObjectId>287a1e86-740c-52d2-a2c5-9849ae8b14fc</shipClassObjectId>
   <applicableYearBegin>1916</applicableYearBegin>
   <applicableYearEnd>1916</applicableYearEnd>
   <objectId>0532521c-f810-55b4-8b67-367c4fa6a6ef</objectId>
@@ -13540,7 +13829,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <builderDesc>
    <english>Imperial Dockyard, Wilhelmshaven</english>
   </builderDesc>
-  <defaultLeaderReference><referenceObjectId>0a368f7b-3e1c-5206-bdec-f6456a09387f</referenceObjectId></defaultLeaderReference>
+  <defaultLeaderReference>
+   <referenceObjectId>b305d68e-c43e-551e-b4c7-09385dbadb2d</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -13556,6 +13847,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <builderDesc>
    <english>AG Vulcan, Hamburg</english>
   </builderDesc>
+  <defaultLeaderReference>
+   <referenceObjectId>6927b51b-4808-57fb-bfa3-7c8223b45a9f</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -13564,13 +13858,16 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
    <chineseSimplified>藩侯</chineseSimplified>
    <chineseTraditional>藩侯</chineseTraditional>
   </name>
-  <shipClassObjectId>255279bc-e76a-576a-bcc0-b8c78c2774cc</shipClassObjectId>
+  <shipClassObjectId>23de1ea0-af81-5d15-b556-000f05621d37</shipClassObjectId>
   <applicableYearBegin>1916</applicableYearBegin>
   <applicableYearEnd>1916</applicableYearEnd>
   <objectId>ea4068fb-1cce-59da-afba-79ad96e99c67</objectId>
   <builderDesc>
    <english>AG Weser, Bremen</english>
   </builderDesc>
+  <defaultLeaderReference>
+   <referenceObjectId>14b60fca-32c4-517f-81ec-5c0166b975fb</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -13586,7 +13883,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <builderDesc>
    <english>Kiel Navy Yard</english>
   </builderDesc>
-  <defaultLeaderReference><referenceObjectId>4a8302a0-38d3-526a-83ad-bfbda201021c</referenceObjectId></defaultLeaderReference>
+  <defaultLeaderReference>
+   <referenceObjectId>1c191b40-cd38-559d-8209-e93053a842e9</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -13602,6 +13901,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <builderDesc>
    <english>Germaniawerft, Kiel</english>
   </builderDesc>
+  <defaultLeaderReference>
+   <referenceObjectId>9c2d240b-76ef-5cde-97ac-6ff5b846c441</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -13610,13 +13912,16 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
    <chineseSimplified>皇后</chineseSimplified>
    <chineseTraditional>皇后</chineseTraditional>
   </name>
-  <shipClassObjectId>aaa70aea-41d5-52c7-aeed-f67f30a4cacc</shipClassObjectId>
+  <shipClassObjectId>bb56f5e4-2657-580d-9665-f31451154ffb</shipClassObjectId>
   <applicableYearBegin>1916</applicableYearBegin>
   <applicableYearEnd>1916</applicableYearEnd>
   <objectId>e9fda7ee-8fcd-5808-b7b0-e53a7519dc57</objectId>
   <builderDesc>
    <english>Howaldtswerke, Kiel</english>
   </builderDesc>
+  <defaultLeaderReference>
+   <referenceObjectId>1d3596bf-feb6-599a-b478-5f20ed13c727</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -13625,14 +13930,16 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
    <chineseSimplified>腓特烈大帝</chineseSimplified>
    <chineseTraditional>腓特烈大帝</chineseTraditional>
   </name>
-  <shipClassObjectId>11feadbb-9e5a-5a68-9709-850011057b0a</shipClassObjectId>
+  <shipClassObjectId>bb56f5e4-2657-580d-9665-f31451154ffb</shipClassObjectId>
   <applicableYearBegin>1916</applicableYearBegin>
   <applicableYearEnd>1916</applicableYearEnd>
   <objectId>82bde13c-720d-5cbb-ad6e-b6f58308a9fc</objectId>
   <builderDesc>
    <english>Vulcan, Hamburg</english>
   </builderDesc>
-  <defaultLeaderReference><referenceObjectId>7cbd9c60-6bcd-5b38-b516-5c117fa285fe</referenceObjectId></defaultLeaderReference>
+  <defaultLeaderReference>
+   <referenceObjectId>a9e77568-6e7f-5fe7-9288-100d4b56b985</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -13641,14 +13948,16 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
    <chineseSimplified>东弗里斯兰</chineseSimplified>
    <chineseTraditional>東弗里斯蘭</chineseTraditional>
   </name>
-  <shipClassObjectId>d5e98f07-d93d-5ebe-b649-0921a8501042</shipClassObjectId>
+  <shipClassObjectId>d4974850-1c40-5dca-ad1c-7473a1175a01</shipClassObjectId>
   <applicableYearBegin>1916</applicableYearBegin>
   <applicableYearEnd>1916</applicableYearEnd>
   <objectId>0e6870c2-64e6-5ee6-aa9f-125f1bc73f26</objectId>
   <builderDesc>
    <english>Imperial Dockyard, Wilhelmshaven</english>
   </builderDesc>
-  <defaultLeaderReference><referenceObjectId>ec9a7d8f-159b-544d-b30a-9ff73a2550cc</referenceObjectId></defaultLeaderReference>
+  <defaultLeaderReference>
+   <referenceObjectId>74a87eac-a104-567a-b60b-6ab32f82393d</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -13657,13 +13966,16 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
    <chineseSimplified>图林根</chineseSimplified>
    <chineseTraditional>圖林根</chineseTraditional>
   </name>
-  <shipClassObjectId>caf1caae-8538-578b-8975-3b0c51747f9e</shipClassObjectId>
+  <shipClassObjectId>d4974850-1c40-5dca-ad1c-7473a1175a01</shipClassObjectId>
   <applicableYearBegin>1916</applicableYearBegin>
   <applicableYearEnd>1916</applicableYearEnd>
   <objectId>a2f82b54-ef1a-56cc-9d22-048553df6044</objectId>
   <builderDesc>
    <english>AG Weser, Bremen</english>
   </builderDesc>
+  <defaultLeaderReference>
+   <referenceObjectId>7afac560-33cb-5efa-a322-e27f9e0b3550</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -13679,6 +13991,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <builderDesc>
    <english>Howaldtswerke, Kiel</english>
   </builderDesc>
+  <defaultLeaderReference>
+   <referenceObjectId>200ff46a-24e9-5780-9e4a-8bcc9ce90ff9</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -13687,13 +14002,16 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
    <chineseSimplified>奥尔登堡</chineseSimplified>
    <chineseTraditional>奧爾登堡</chineseTraditional>
   </name>
-  <shipClassObjectId>ad47fe07-b187-581e-a830-b85e489c40cb</shipClassObjectId>
+  <shipClassObjectId>d4974850-1c40-5dca-ad1c-7473a1175a01</shipClassObjectId>
   <applicableYearBegin>1916</applicableYearBegin>
   <applicableYearEnd>1916</applicableYearEnd>
   <objectId>aa914364-1523-5cfc-894e-c5ffd5b1cf40</objectId>
   <builderDesc>
    <english>F Schichau, Danzig</english>
   </builderDesc>
+  <defaultLeaderReference>
+   <referenceObjectId>25eca29b-be5c-526e-80b1-f2071e157bd8</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -13709,7 +14027,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <builderDesc>
    <english>Germania Dockyard, Kiel</english>
   </builderDesc>
-  <defaultLeaderReference><referenceObjectId>576b4c0f-0ba2-565e-a9e1-1d8926e6b2b1</referenceObjectId></defaultLeaderReference>
+  <defaultLeaderReference>
+   <referenceObjectId>ff893781-ae42-5984-bef8-e712c859eafe</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -13725,6 +14045,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <builderDesc>
    <english>AG Vulcan, Stettin</english>
   </builderDesc>
+  <defaultLeaderReference>
+   <referenceObjectId>4c5539e6-6dbb-5950-afbe-67084076bc57</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -13740,6 +14063,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <builderDesc>
    <english>Imperial Dockyard, Wilhelmshaven</english>
   </builderDesc>
+  <defaultLeaderReference>
+   <referenceObjectId>32b98275-7ce4-58f9-bddb-3a5e3360eadc</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -13755,7 +14081,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <builderDesc>
    <english>Germania Dockyard, Kiel</english>
   </builderDesc>
-  <defaultLeaderReference><referenceObjectId>afacca95-7248-53f0-b07d-6af4f6b03f83</referenceObjectId></defaultLeaderReference>
+  <defaultLeaderReference>
+   <referenceObjectId>358983c2-ad35-5ae4-b7de-a4dfcbf2060c</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -13771,6 +14099,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <builderDesc>
    <english>AG Vulcan, Stettin</english>
   </builderDesc>
+  <defaultLeaderReference>
+   <referenceObjectId>b456f46c-4683-5565-93ee-939f4f566ddc</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -13786,6 +14117,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <builderDesc>
    <english>Germania Dockyard, Kiel</english>
   </builderDesc>
+  <defaultLeaderReference>
+   <referenceObjectId>03f7c37f-98f9-565c-8ef2-d6ac02a79beb</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -13801,7 +14135,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <builderDesc>
    <english>Imperial Dockyard, Wilhelmshaven</english>
   </builderDesc>
-  <defaultLeaderReference><referenceObjectId>1530b8ea-66b3-5314-8eea-d533f200d775</referenceObjectId></defaultLeaderReference>
+  <defaultLeaderReference>
+   <referenceObjectId>192d5ed8-a5ba-5420-8413-4c6da0769c45</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -13810,13 +14146,16 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
    <chineseSimplified>西里西亚</chineseSimplified>
    <chineseTraditional>西里西亞</chineseTraditional>
   </name>
-  <shipClassObjectId>9bbe77cc-d729-502a-9b2e-cad199607d83</shipClassObjectId>
+  <shipClassObjectId>4ea646fc-c633-5c01-85ab-b0c1ddf637b0</shipClassObjectId>
   <applicableYearBegin>1916</applicableYearBegin>
   <applicableYearEnd>1916</applicableYearEnd>
   <objectId>dfd401c3-8c16-5753-ab29-8dbb0b98c5dd</objectId>
   <builderDesc>
    <english>F Schichau, Danzig</english>
   </builderDesc>
+  <defaultLeaderReference>
+   <referenceObjectId>f7ec0877-cda5-56f0-8335-7ff318e6ccb9</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -13832,6 +14171,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <builderDesc>
    <english>Germania Dockyard, Kiel</english>
   </builderDesc>
+  <defaultLeaderReference>
+   <referenceObjectId>3aad6830-bc54-58cc-bff4-3258ee0a5620</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -13847,7 +14189,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <builderDesc>
    <english>AG Vulcan, Stettin</english>
   </builderDesc>
-  <defaultLeaderReference><referenceObjectId>8db01415-befb-514f-a8ee-572e24d9110c</referenceObjectId></defaultLeaderReference>
+  <defaultLeaderReference>
+   <referenceObjectId>8e4e35fb-7de5-5f8a-8daa-7c46608a331d</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -13863,6 +14207,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <builderDesc>
    <english>Imperial Dockyard, Danzig</english>
   </builderDesc>
+  <defaultLeaderReference>
+   <referenceObjectId>d73c920c-b6a4-5b86-aa32-6d7910b76f12</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -13878,6 +14225,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <builderDesc>
    <english>AG Vulcan, Stettin</english>
   </builderDesc>
+  <defaultLeaderReference>
+   <referenceObjectId>41f2a7f8-88f3-516d-89ff-31faecf81d59</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -13893,7 +14243,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <builderDesc>
    <english>Howaldtswerke, Kiel</english>
   </builderDesc>
-  <defaultLeaderReference><referenceObjectId>23e66432-0d1f-5dbd-bf46-545f09455b43</referenceObjectId></defaultLeaderReference>
+  <defaultLeaderReference>
+   <referenceObjectId>71360681-52c1-55ac-bb0f-0cd138b37b97</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -13902,7 +14254,7 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
    <chineseSimplified>G39</chineseSimplified>
    <chineseTraditional>G39</chineseTraditional>
   </name>
-  <shipClassObjectId>38aa13db-4884-51fd-92a1-9f0223870834</shipClassObjectId>
+  <shipClassObjectId>1e446028-5a74-5b6f-92f6-99a5ac2a85ee</shipClassObjectId>
   <applicableYearBegin>1916</applicableYearBegin>
   <applicableYearEnd>1916</applicableYearEnd>
   <objectId>79e7c024-5185-56f3-8918-75f04fee22b7</objectId>
@@ -13918,7 +14270,7 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
    <chineseSimplified>G40</chineseSimplified>
    <chineseTraditional>G40</chineseTraditional>
   </name>
-  <shipClassObjectId>c4d07b4a-1ab3-5d11-8eec-ebb36fd2dbdc</shipClassObjectId>
+  <shipClassObjectId>1e446028-5a74-5b6f-92f6-99a5ac2a85ee</shipClassObjectId>
   <applicableYearBegin>1916</applicableYearBegin>
   <applicableYearEnd>1916</applicableYearEnd>
   <objectId>dd5714c7-866c-58fd-bace-70054518bbed</objectId>
@@ -13994,7 +14346,7 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
    <chineseSimplified>V73</chineseSimplified>
    <chineseTraditional>V73</chineseTraditional>
   </name>
-  <shipClassObjectId>aa59e7a0-1f15-5206-b1c6-cb4cecbbbe87</shipClassObjectId>
+  <shipClassObjectId>39d50cc1-8bad-5207-bbd5-dd500c27a2a2</shipClassObjectId>
   <applicableYearBegin>1916</applicableYearBegin>
   <applicableYearEnd>1916</applicableYearEnd>
   <objectId>3d9ec8a9-0d07-53ae-8d78-5a694c4f3fe4</objectId>
@@ -14069,7 +14421,7 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
    <chineseSimplified>G11</chineseSimplified>
    <chineseTraditional>G11</chineseTraditional>
   </name>
-  <shipClassObjectId>9b4cf73c-631e-52d5-aa7f-d0621bdaab6f</shipClassObjectId>
+  <shipClassObjectId>f10387bc-0e8a-58d0-90cd-214f9449f9d2</shipClassObjectId>
   <applicableYearBegin>1916</applicableYearBegin>
   <applicableYearEnd>1916</applicableYearEnd>
   <objectId>855be94f-b888-5d38-ba6c-92390c65d8e9</objectId>
@@ -14085,7 +14437,7 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
    <chineseSimplified>V2</chineseSimplified>
    <chineseTraditional>V2</chineseTraditional>
   </name>
-  <shipClassObjectId>0dca4336-bc3f-51f1-80ca-4a3e9bf88e36</shipClassObjectId>
+  <shipClassObjectId>53584757-a3a0-55c6-8efd-39418f64cb22</shipClassObjectId>
   <applicableYearBegin>1916</applicableYearBegin>
   <applicableYearEnd>1916</applicableYearEnd>
   <objectId>1d4db713-ce00-5ad3-8525-d5524eefe0d6</objectId>
@@ -14115,7 +14467,7 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
    <chineseSimplified>V6</chineseSimplified>
    <chineseTraditional>V6</chineseTraditional>
   </name>
-  <shipClassObjectId>4bd5c0d8-dae7-5458-bf78-0cb3d08f7d05</shipClassObjectId>
+  <shipClassObjectId>324902ab-7c53-54e5-8285-5e2a981e567c</shipClassObjectId>
   <applicableYearBegin>1916</applicableYearBegin>
   <applicableYearEnd>1916</applicableYearEnd>
   <objectId>f9d96bfc-62da-562e-ae67-6f91ab2055ba</objectId>
@@ -14160,7 +14512,7 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
    <chineseSimplified>G8</chineseSimplified>
    <chineseTraditional>G8</chineseTraditional>
   </name>
-  <shipClassObjectId>15016b38-8071-5112-a309-135743d4124e</shipClassObjectId>
+  <shipClassObjectId>f10387bc-0e8a-58d0-90cd-214f9449f9d2</shipClassObjectId>
   <applicableYearBegin>1916</applicableYearBegin>
   <applicableYearEnd>1916</applicableYearEnd>
   <objectId>e63dae5e-1eab-5200-b4ba-cc0e4ddee55c</objectId>
@@ -14190,7 +14542,7 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
    <chineseSimplified>V5</chineseSimplified>
    <chineseTraditional>V5</chineseTraditional>
   </name>
-  <shipClassObjectId>6734980f-8906-5444-9139-20774f8a1934</shipClassObjectId>
+  <shipClassObjectId>324902ab-7c53-54e5-8285-5e2a981e567c</shipClassObjectId>
   <applicableYearBegin>1916</applicableYearBegin>
   <applicableYearEnd>1916</applicableYearEnd>
   <objectId>a689cc69-f25c-50f2-810c-03f27c3d143e</objectId>
@@ -14205,7 +14557,7 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
    <chineseSimplified>G9</chineseSimplified>
    <chineseTraditional>G9</chineseTraditional>
   </name>
-  <shipClassObjectId>34b4dc2c-2cb9-5d29-8c07-9aff269377fc</shipClassObjectId>
+  <shipClassObjectId>f10387bc-0e8a-58d0-90cd-214f9449f9d2</shipClassObjectId>
   <applicableYearBegin>1916</applicableYearBegin>
   <applicableYearEnd>1916</applicableYearEnd>
   <objectId>6a4abf37-248e-554a-ab89-9d8c2c04e817</objectId>
@@ -14235,7 +14587,7 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
    <chineseSimplified>S24</chineseSimplified>
    <chineseTraditional>S24</chineseTraditional>
   </name>
-  <shipClassObjectId>990a2986-d7dc-5b73-a7ab-8b2a9168acc9</shipClassObjectId>
+  <shipClassObjectId>60b97b95-2e7b-5558-83ad-8ea3ece623bc</shipClassObjectId>
   <applicableYearBegin>1916</applicableYearBegin>
   <applicableYearEnd>1916</applicableYearEnd>
   <objectId>bce4c77b-52c2-5802-b4bf-2fd32b8feca8</objectId>
@@ -14266,7 +14618,7 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
    <chineseSimplified>S17</chineseSimplified>
    <chineseTraditional>S17</chineseTraditional>
   </name>
-  <shipClassObjectId>dabf79a3-6bb5-554f-b7ec-dc938f107a87</shipClassObjectId>
+  <shipClassObjectId>5299cf12-4a7b-58c7-a7f8-a1dfe8dfb0e0</shipClassObjectId>
   <applicableYearBegin>1916</applicableYearBegin>
   <applicableYearEnd>1916</applicableYearEnd>
   <objectId>240dda37-3674-5298-bc2b-e0576720d8db</objectId>
@@ -14281,7 +14633,7 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
    <chineseSimplified>S20</chineseSimplified>
    <chineseTraditional>S20</chineseTraditional>
   </name>
-  <shipClassObjectId>00d79932-cfc8-5fda-b974-2845c313a5b9</shipClassObjectId>
+  <shipClassObjectId>1f83887e-ce39-54fa-b477-87dc6e30c250</shipClassObjectId>
   <applicableYearBegin>1916</applicableYearBegin>
   <applicableYearEnd>1916</applicableYearEnd>
   <objectId>206450f2-0f84-58c4-9351-c0d558a64c6e</objectId>
@@ -14326,7 +14678,7 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
    <chineseSimplified>S19</chineseSimplified>
    <chineseTraditional>S19</chineseTraditional>
   </name>
-  <shipClassObjectId>9fa5e053-9ae4-5822-9a97-d31845180b1f</shipClassObjectId>
+  <shipClassObjectId>60b97b95-2e7b-5558-83ad-8ea3ece623bc</shipClassObjectId>
   <applicableYearBegin>1916</applicableYearBegin>
   <applicableYearEnd>1916</applicableYearEnd>
   <objectId>9b53d7e0-f6bd-506e-87d6-ca21cf01dc2e</objectId>
@@ -14341,7 +14693,7 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
    <chineseSimplified>S23</chineseSimplified>
    <chineseTraditional>S23</chineseTraditional>
   </name>
-  <shipClassObjectId>1bcd40a5-7f49-5fdd-b034-9f116ac7180f</shipClassObjectId>
+  <shipClassObjectId>60b97b95-2e7b-5558-83ad-8ea3ece623bc</shipClassObjectId>
   <applicableYearBegin>1916</applicableYearBegin>
   <applicableYearEnd>1916</applicableYearEnd>
   <objectId>8e0a072d-86cd-52c4-8a52-7ad43a3c059a</objectId>
@@ -14378,6 +14730,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <builderDesc>
    <english>Thames Iron Works</english>
   </builderDesc>
+  <defaultLeaderReference>
+   <referenceObjectId>c606208c-38cc-5c29-9874-ab72c77e65a0</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -14386,7 +14741,7 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
    <chineseSimplified>涅索斯</chineseSimplified>
    <chineseTraditional>涅索斯</chineseTraditional>
   </name>
-  <shipClassObjectId>132a2594-d93e-5c81-92a0-f5a7f86aac9e</shipClassObjectId>
+  <shipClassObjectId>f5b3b227-185e-5751-9c37-f5e58cbfbdcd</shipClassObjectId>
   <applicableYearBegin>1916</applicableYearBegin>
   <applicableYearEnd>1916</applicableYearEnd>
   <objectId>d9c837d8-c4f9-503f-94fd-df70c6d234f5</objectId>
@@ -14408,6 +14763,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <builderDesc>
    <english>Germania Dockyard, Kiel</english>
   </builderDesc>
+  <defaultLeaderReference>
+   <referenceObjectId>f22ca5b7-909a-5871-882f-93d4b8453f95</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -14416,13 +14774,16 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
    <chineseSimplified>威斯特法伦</chineseSimplified>
    <chineseTraditional>威斯特法倫</chineseTraditional>
   </name>
-  <shipClassObjectId>10159149-240e-5c34-8d2a-886aa413de71</shipClassObjectId>
+  <shipClassObjectId>e2f85605-700e-55fc-8c5a-5ee25ab3a76f</shipClassObjectId>
   <applicableYearBegin>1916</applicableYearBegin>
   <applicableYearEnd>1916</applicableYearEnd>
   <objectId>7b7e4e16-9f5e-53fb-9036-e957e7bffc32</objectId>
   <builderDesc>
    <english>AG Weser, Bremen</english>
   </builderDesc>
+  <defaultLeaderReference>
+   <referenceObjectId>4cb0342a-d859-5b7e-96b0-6f4e211faee8</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -14438,6 +14799,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <builderDesc>
    <english>AG Weser, Bremen</english>
   </builderDesc>
+  <defaultLeaderReference>
+   <referenceObjectId>d9852e30-f430-5e12-8c73-55e7679a798f</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <name>
@@ -14453,6 +14817,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <builderDesc>
    <english>AG Weser, Bremen</english>
   </builderDesc>
+  <defaultLeaderReference>
+   <referenceObjectId>a879a84a-e849-5545-8b15-430a848cf444</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <objectId>b1478789-6345-5119-befa-325057dc06bc</objectId>
@@ -14465,6 +14832,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <shipClassObjectId>fb78f349-7016-55fc-b690-5a1bb70c1902</shipClassObjectId>
   <applicableYearBegin>1895</applicableYearBegin>
   <applicableYearEnd>1900</applicableYearEnd>
+  <defaultLeaderReference>
+   <referenceObjectId>487c9fcd-0119-5b71-be5f-28668c880b67</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <objectId>2850e175-7213-586b-9a5a-bff2ad53097a</objectId>
@@ -14477,6 +14847,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <shipClassObjectId>d5452366-6c55-5d92-937b-3110ef83456c</shipClassObjectId>
   <applicableYearBegin>1890</applicableYearBegin>
   <applicableYearEnd>1900</applicableYearEnd>
+  <defaultLeaderReference>
+   <referenceObjectId>335fc81f-8943-58d4-9f68-5bf05252f3f8</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <objectId>80e1123d-c552-5e5c-b734-0ce9efaa6cc8</objectId>
@@ -14489,6 +14862,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <shipClassObjectId>977015c4-26a6-53b1-a0a6-acd1a8549cae</shipClassObjectId>
   <applicableYearBegin>1894</applicableYearBegin>
   <applicableYearEnd>1899</applicableYearEnd>
+  <defaultLeaderReference>
+   <referenceObjectId>eceef951-f547-5543-aade-562b872ce428</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <objectId>8c6e8731-7185-5dc8-9b1e-37e0d278f019</objectId>
@@ -14501,6 +14877,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <shipClassObjectId>2b94fcbc-ecb3-5b9e-9d27-e391e34e7e22</shipClassObjectId>
   <applicableYearBegin>1886</applicableYearBegin>
   <applicableYearEnd>1907</applicableYearEnd>
+  <defaultLeaderReference>
+   <referenceObjectId>da29051e-fdd8-5827-b27b-51ba92b93a76</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <objectId>2053e56d-0d9e-55b1-8fed-8b25da6a8815</objectId>
@@ -14537,6 +14916,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <shipClassObjectId>12461019-70b1-5fe3-bd7d-25c5edff787a</shipClassObjectId>
   <applicableYearBegin>1890</applicableYearBegin>
   <applicableYearEnd>1898</applicableYearEnd>
+  <defaultLeaderReference>
+   <referenceObjectId>e9b49b2f-fe49-5d22-ae2a-093c52f91ea0</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <objectId>833254af-e6f6-5f32-a8dd-65ae50c2b2e9</objectId>
@@ -14549,6 +14931,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <shipClassObjectId>746a959b-bd2d-55b1-a18a-96e1bf4764f9</shipClassObjectId>
   <applicableYearBegin>1898</applicableYearBegin>
   <applicableYearEnd>1898</applicableYearEnd>
+  <defaultLeaderReference>
+   <referenceObjectId>0c6d8a84-99ae-535f-864c-e89dbc82c363</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <objectId>ab56b648-f89f-5c3c-96a6-f03e41591156</objectId>
@@ -14561,6 +14946,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <shipClassObjectId>08741230-a763-5133-978b-7222a407908d</shipClassObjectId>
   <applicableYearBegin>1881</applicableYearBegin>
   <applicableYearEnd>1898</applicableYearEnd>
+  <defaultLeaderReference>
+   <referenceObjectId>ca76db05-7095-5163-b822-6eda6df9ca24</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <objectId>475e8b8f-b6b1-5ac7-8274-40ea86e0c193</objectId>
@@ -14573,6 +14961,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <shipClassObjectId>1775a612-433d-53b5-9d76-26c915aa03de</shipClassObjectId>
   <applicableYearBegin>1889</applicableYearBegin>
   <applicableYearEnd>1898</applicableYearEnd>
+  <defaultLeaderReference>
+   <referenceObjectId>bfe196b9-e81e-583f-8a41-8ef8dbd0037d</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <objectId>ac502793-2a22-5e52-aadd-9c6728b92eb5</objectId>
@@ -14585,6 +14976,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <shipClassObjectId>ea381e87-e329-574e-a8f8-a3b606fb916d</shipClassObjectId>
   <applicableYearBegin>1889</applicableYearBegin>
   <applicableYearEnd>1898</applicableYearEnd>
+  <defaultLeaderReference>
+   <referenceObjectId>e81bfdaf-2ccb-512f-898a-af486196e350</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <objectId>81455570-aafb-530f-9113-34db8dcbba36</objectId>
@@ -14597,6 +14991,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <shipClassObjectId>50ed054a-fbc5-5f0e-bf56-a130192f5531</shipClassObjectId>
   <applicableYearBegin>1887</applicableYearBegin>
   <applicableYearEnd>1898</applicableYearEnd>
+  <defaultLeaderReference>
+   <referenceObjectId>5671e133-a0ae-59b6-98f5-b829dd80fc82</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <objectId>a71faea3-c6c3-580f-803c-36c18125b344</objectId>
@@ -14609,6 +15006,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <shipClassObjectId>3b55201b-2032-5b62-b0f2-a8708ec731cf</shipClassObjectId>
   <applicableYearBegin>1887</applicableYearBegin>
   <applicableYearEnd>1898</applicableYearEnd>
+  <defaultLeaderReference>
+   <referenceObjectId>3c1e7a94-4776-59a4-af73-5c4b857bd4aa</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <objectId>3eb1894a-0c6d-52fc-b655-442a92aad29e</objectId>
@@ -14633,6 +15033,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <shipClassObjectId>2558e0f1-381e-5c85-a1bf-6afb0b162e02</shipClassObjectId>
   <applicableYearBegin>1895</applicableYearBegin>
   <applicableYearEnd>1902</applicableYearEnd>
+  <defaultLeaderReference>
+   <referenceObjectId>6600aecb-6e3a-5037-9d22-cb1b2cf64755</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <objectId>1a02a5e0-5be4-5824-8890-87a1a4c513b3</objectId>
@@ -14645,6 +15048,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <shipClassObjectId>94d13860-c1ae-5146-abbf-d7d82a39fb54</shipClassObjectId>
   <applicableYearBegin>1896</applicableYearBegin>
   <applicableYearEnd>1903</applicableYearEnd>
+  <defaultLeaderReference>
+   <referenceObjectId>66e25582-c147-5c81-a0ad-e8247574af24</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <objectId>0e637cf4-222a-5487-81d4-f6be05f0c281</objectId>
@@ -14657,6 +15063,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <shipClassObjectId>7bb82a23-776d-5e93-ad69-edcfe87d64ca</shipClassObjectId>
   <applicableYearBegin>1897</applicableYearBegin>
   <applicableYearEnd>1906</applicableYearEnd>
+  <defaultLeaderReference>
+   <referenceObjectId>6f88a84e-91c3-5493-8c92-926a4990f22c</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <objectId>c744c88f-8389-54bb-8636-efe81d9d1ba9</objectId>
@@ -14669,6 +15078,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <shipClassObjectId>0533ce96-4158-5480-8437-5d94aa709c44</shipClassObjectId>
   <applicableYearBegin>1895</applicableYearBegin>
   <applicableYearEnd>1906</applicableYearEnd>
+  <defaultLeaderReference>
+   <referenceObjectId>5bd7ded0-62ac-5a80-a781-f3c60197409a</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <objectId>c32504d8-f157-5c92-bc22-6d1e7ec8f4b2</objectId>
@@ -14681,6 +15093,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <shipClassObjectId>50ac6ca9-b896-5313-8875-d7bc95a008bf</shipClassObjectId>
   <applicableYearBegin>1896</applicableYearBegin>
   <applicableYearEnd>1905</applicableYearEnd>
+  <defaultLeaderReference>
+   <referenceObjectId>6acb7abe-e259-5e18-aa11-dc30fdae199f</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <objectId>71024cd1-754d-5b15-97ec-b254901d1301</objectId>
@@ -14717,6 +15132,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <shipClassObjectId>6c0f5a59-482e-5994-9533-a02c2ad57ab2</shipClassObjectId>
   <applicableYearBegin>1893</applicableYearBegin>
   <applicableYearEnd>1898</applicableYearEnd>
+  <defaultLeaderReference>
+   <referenceObjectId>a09e45c2-bba6-5908-8146-c89b4106595a</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <objectId>fc83f23d-38e1-5710-91f3-8659ab96bcb6</objectId>
@@ -14729,6 +15147,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <shipClassObjectId>f56ee06a-ddc7-5c93-8a44-5e3a9c996382</shipClassObjectId>
   <applicableYearBegin>1893</applicableYearBegin>
   <applicableYearEnd>1898</applicableYearEnd>
+  <defaultLeaderReference>
+   <referenceObjectId>06c6ef92-2a23-51f2-a4d9-d63584856982</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <objectId>3bb7a88d-403d-5332-9b48-e21f0dfb1efa</objectId>
@@ -14741,6 +15162,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <shipClassObjectId>e50a7b34-76a7-5617-8e49-df6710cec1df</shipClassObjectId>
   <applicableYearBegin>1893</applicableYearBegin>
   <applicableYearEnd>1898</applicableYearEnd>
+  <defaultLeaderReference>
+   <referenceObjectId>b43b824c-4ab2-51d7-8ab6-10e43945b004</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <objectId>2c54b14a-4b9c-5d65-baa2-6423016e9e8a</objectId>
@@ -14753,6 +15177,9 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <shipClassObjectId>7ffd5e78-fed9-5c51-8aa1-8daf8dad749d</shipClassObjectId>
   <applicableYearBegin>1897</applicableYearBegin>
   <applicableYearEnd>1898</applicableYearEnd>
+  <defaultLeaderReference>
+   <referenceObjectId>897167d6-fbd0-521c-980a-f6583454211c</referenceObjectId>
+  </defaultLeaderReference>
  </NamedShip>
  <NamedShip>
   <objectId>32728f7d-24bc-58b1-942f-84cff3d2d4fb</objectId>
@@ -14777,5 +15204,2018 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
   <shipClassObjectId>a318d385-b482-5222-8d97-8a3c98c3c961</shipClassObjectId>
   <applicableYearBegin>1897</applicableYearBegin>
   <applicableYearEnd>1898</applicableYearEnd>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Lion</english>
+   <japanese>ライオン</japanese>
+   <chineseSimplified>狮</chineseSimplified>
+   <chineseTraditional>獅</chineseTraditional>
+  </name>
+  <objectId>ce1028e4-c364-5eb3-92c3-d0f826099dfe</objectId>
+  <shipClassObjectId>eaad931d-de5a-5449-99c9-be5987a74118</shipClassObjectId>
+  <applicableYearBegin>1912</applicableYearBegin>
+  <applicableYearEnd>1915</applicableYearEnd>
+  <defaultLeaderReference>
+   <referenceObjectId>0c239d47-ec83-5331-9657-11272a942651</referenceObjectId>
+  </defaultLeaderReference>
+  <builderDesc>
+   <english>Devonport</english>
+  </builderDesc>
+  <remark>
+   <english>https://en.wikipedia.org/wiki/HMS_Lion_(1910)</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Princess Royal</english>
+   <japanese>プリンセス・ロイヤル</japanese>
+   <chineseSimplified>长公主</chineseSimplified>
+   <chineseTraditional>長公主</chineseTraditional>
+  </name>
+  <objectId>966b405a-d9de-57cd-b30d-371b7f734fbe</objectId>
+  <shipClassObjectId>84f232de-e9ad-5a9a-bc12-bffcba605add</shipClassObjectId>
+  <applicableYearBegin>1912</applicableYearBegin>
+  <applicableYearEnd>1915</applicableYearEnd>
+  <defaultLeaderReference>
+   <referenceObjectId>62c4d24c-db0d-54b7-9d77-c66039b3a689</referenceObjectId>
+  </defaultLeaderReference>
+  <builderDesc>
+   <english>Vickers</english>
+  </builderDesc>
+  <remark>
+   <english>https://en.wikipedia.org/wiki/HMS_Princess_Royal_(1911)</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>New Zealand</english>
+   <japanese>ニュージーランド</japanese>
+   <chineseSimplified>新西兰</chineseSimplified>
+   <chineseTraditional>紐西蘭</chineseTraditional>
+  </name>
+  <objectId>f562fa42-187c-5b46-86cb-7aa785e20d5d</objectId>
+  <shipClassObjectId>ac9dd110-8940-507a-85cb-6b4f2d08a4ae</shipClassObjectId>
+  <applicableYearBegin>1912</applicableYearBegin>
+  <applicableYearEnd>1915</applicableYearEnd>
+  <defaultLeaderReference>
+   <referenceObjectId>06d34026-8c6f-5f68-b9d0-5cd71228fc53</referenceObjectId>
+  </defaultLeaderReference>
+  <builderDesc>
+   <english>Fairfield</english>
+  </builderDesc>
+  <remark>
+   <english>https://en.wikipedia.org/wiki/HMS_New_Zealand_(1911)</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Indomitable</english>
+   <japanese>インドミタブル</japanese>
+   <chineseSimplified>不挠</chineseSimplified>
+   <chineseTraditional>不撓</chineseTraditional>
+  </name>
+  <objectId>208bb0e0-00b2-55d7-af0d-b69cfc71ace9</objectId>
+  <shipClassObjectId>9f20778a-1e58-5a6f-bf60-da382823f601</shipClassObjectId>
+  <applicableYearBegin>1908</applicableYearBegin>
+  <applicableYearEnd>1915</applicableYearEnd>
+  <defaultLeaderReference>
+   <referenceObjectId>af40797c-7793-5c2b-9a2d-86d8fd1093c2</referenceObjectId>
+  </defaultLeaderReference>
+  <builderDesc>
+   <english>Fairfield</english>
+  </builderDesc>
+  <remark>
+   <english>https://en.wikipedia.org/wiki/HMS_Indomitable_(1907)</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Southampton</english>
+   <japanese>サウサンプトン</japanese>
+   <chineseSimplified>南安普敦</chineseSimplified>
+   <chineseTraditional>南安普敦</chineseTraditional>
+  </name>
+  <objectId>04fce434-9038-5fb3-a9d9-9b6af61e8216</objectId>
+  <shipClassObjectId>6a3ac29f-68a2-5fe5-9cbc-33ee994c5562</shipClassObjectId>
+  <applicableYearBegin>1912</applicableYearBegin>
+  <applicableYearEnd>1915</applicableYearEnd>
+  <defaultLeaderReference>
+   <referenceObjectId>70bf946c-1241-5bc5-8056-0a8ae509acef</referenceObjectId>
+  </defaultLeaderReference>
+  <builderDesc>
+   <english>John Brown</english>
+  </builderDesc>
+  <remark>
+   <english>https://en.wikipedia.org/wiki/HMS_Southampton_(1912)</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Birmingham</english>
+   <japanese>バーミンガム</japanese>
+   <chineseSimplified>伯明翰</chineseSimplified>
+   <chineseTraditional>伯明翰</chineseTraditional>
+  </name>
+  <objectId>dbb63b72-c30d-54ce-9a12-4750a97fbf51</objectId>
+  <shipClassObjectId>69e427dc-f16c-5c36-8607-582f7e22a46b</shipClassObjectId>
+  <applicableYearBegin>1914</applicableYearBegin>
+  <applicableYearEnd>1915</applicableYearEnd>
+  <defaultLeaderReference>
+   <referenceObjectId>e6eb0a4b-d997-5ca4-9f95-d9766d843e6b</referenceObjectId>
+  </defaultLeaderReference>
+  <builderDesc>
+   <english>Elswick</english>
+  </builderDesc>
+  <remark>
+   <english>https://en.wikipedia.org/wiki/HMS_Birmingham_(1913)</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Nottingham</english>
+   <japanese>ノッティンガム</japanese>
+   <chineseSimplified>诺丁汉</chineseSimplified>
+   <chineseTraditional>諾丁漢</chineseTraditional>
+  </name>
+  <objectId>d84dca8e-ca9e-5346-83d7-ebb6ead99e18</objectId>
+  <shipClassObjectId>69e427dc-f16c-5c36-8607-582f7e22a46b</shipClassObjectId>
+  <applicableYearBegin>1914</applicableYearBegin>
+  <applicableYearEnd>1915</applicableYearEnd>
+  <defaultLeaderReference>
+   <referenceObjectId>ab99f927-c5da-528a-a802-6a990e1a4056</referenceObjectId>
+  </defaultLeaderReference>
+  <builderDesc>
+   <english>Pembroke Dockyard</english>
+  </builderDesc>
+  <remark>
+   <english>https://en.wikipedia.org/wiki/HMS_Nottingham_(1913)</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Lowestoft</english>
+   <japanese>ローストフト</japanese>
+   <chineseSimplified>洛斯托夫特</chineseSimplified>
+   <chineseTraditional>洛斯托夫特</chineseTraditional>
+  </name>
+  <objectId>5f90e597-3678-5fba-b3f3-d1556586e173</objectId>
+  <shipClassObjectId>78d0d999-cd5c-5760-9832-b875e38a8484</shipClassObjectId>
+  <applicableYearBegin>1914</applicableYearBegin>
+  <applicableYearEnd>1915</applicableYearEnd>
+  <defaultLeaderReference>
+   <referenceObjectId>ab246e72-c391-5d47-b0cd-68843e0722c1</referenceObjectId>
+  </defaultLeaderReference>
+  <builderDesc>
+   <english>Chatham Dockyard</english>
+  </builderDesc>
+  <remark>
+   <english>https://en.wikipedia.org/wiki/HMS_Lowestoft_(1913)</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Arethusa</english>
+   <japanese>アリシューザ</japanese>
+   <chineseSimplified>林仙</chineseSimplified>
+   <chineseTraditional>林仙</chineseTraditional>
+  </name>
+  <objectId>3e23d8c3-428e-5f69-b092-6bc755477249</objectId>
+  <shipClassObjectId>269d4e2e-e1e7-5441-9026-f0803b03cd98</shipClassObjectId>
+  <applicableYearBegin>1914</applicableYearBegin>
+  <applicableYearEnd>1915</applicableYearEnd>
+  <defaultLeaderReference>
+   <referenceObjectId>c8c21561-aaa4-5084-adc7-5374fde0753b</referenceObjectId>
+  </defaultLeaderReference>
+  <builderDesc>
+   <english>Chatham Dockyard</english>
+  </builderDesc>
+  <remark>
+   <english>https://en.wikipedia.org/wiki/HMS_Arethusa_(1913)</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Meteor</english>
+   <japanese>ミーティア</japanese>
+   <chineseSimplified>流星</chineseSimplified>
+   <chineseTraditional>流星</chineseTraditional>
+  </name>
+  <objectId>5424edda-b08c-5edc-b94d-6d81876e0601</objectId>
+  <shipClassObjectId>4c9ebd80-a78b-5fb7-bce5-e7623cf58cac</shipClassObjectId>
+  <applicableYearBegin>1914</applicableYearBegin>
+  <applicableYearEnd>1919</applicableYearEnd>
+  <builderDesc>
+   <english>Thornycroft</english>
+  </builderDesc>
+  <remark>
+   <english>https://en.wikipedia.org/wiki/HMS_Meteor_(1914)</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Milne</english>
+   <japanese>ミルン</japanese>
+   <chineseSimplified>米尔恩</chineseSimplified>
+   <chineseTraditional>米爾恩</chineseTraditional>
+  </name>
+  <objectId>f1745a7a-857a-5d63-bf60-733d4fbaeaf3</objectId>
+  <shipClassObjectId>43e8758d-a31a-5351-be2f-83fdd24b40b2</shipClassObjectId>
+  <applicableYearBegin>1915</applicableYearBegin>
+  <applicableYearEnd>1919</applicableYearEnd>
+  <builderDesc>
+   <english>John Brown</english>
+  </builderDesc>
+  <remark>
+   <english>https://en.wikipedia.org/wiki/HMS_Milne_(1914)</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Minos</english>
+   <japanese>マイノス</japanese>
+   <chineseSimplified>米诺斯</chineseSimplified>
+   <chineseTraditional>米諾斯</chineseTraditional>
+  </name>
+  <objectId>03bd513c-f68c-5b79-a433-898a129e3d13</objectId>
+  <shipClassObjectId>2fb6eed7-013d-514b-9c7e-a4ae9396ea78</shipClassObjectId>
+  <applicableYearBegin>1914</applicableYearBegin>
+  <applicableYearEnd>1919</applicableYearEnd>
+  <builderDesc>
+   <english>Yarrow</english>
+  </builderDesc>
+  <remark>
+   <english>https://en.wikipedia.org/wiki/HMS_Minos_(1914)</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Mastiff</english>
+   <japanese>マスティフ</japanese>
+   <chineseSimplified>獒犬</chineseSimplified>
+   <chineseTraditional>獒犬</chineseTraditional>
+  </name>
+  <objectId>5f90695b-7b1f-5176-a727-cf6dd119b2f3</objectId>
+  <shipClassObjectId>e2348379-0146-55a1-bc46-3abdf9f727d0</shipClassObjectId>
+  <applicableYearBegin>1915</applicableYearBegin>
+  <applicableYearEnd>1919</applicableYearEnd>
+  <builderDesc>
+   <english>Thornycroft</english>
+  </builderDesc>
+  <remark>
+   <english>https://en.wikipedia.org/wiki/HMS_Mastiff_(1914)</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Mentor</english>
+   <japanese>メンター</japanese>
+   <chineseSimplified>门托尔</chineseSimplified>
+   <chineseTraditional>門托爾</chineseTraditional>
+  </name>
+  <objectId>8fe87709-12f2-5c08-9f4c-172ba6c259d8</objectId>
+  <shipClassObjectId>17d9bde0-c6a3-5f07-9e8a-83f5ce181390</shipClassObjectId>
+  <applicableYearBegin>1914</applicableYearBegin>
+  <applicableYearEnd>1919</applicableYearEnd>
+  <builderDesc>
+   <english>Hawthorn Leslie</english>
+  </builderDesc>
+  <remark>
+   <english>https://en.wikipedia.org/wiki/HMS_Mentor_(1914)</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Undaunted</english>
+   <japanese>アンドーンテッド</japanese>
+   <chineseSimplified>无畏</chineseSimplified>
+   <chineseTraditional>無畏</chineseTraditional>
+  </name>
+  <objectId>4983c8bb-dbcf-5d07-9ff6-2b480abe132b</objectId>
+  <shipClassObjectId>269d4e2e-e1e7-5441-9026-f0803b03cd98</shipClassObjectId>
+  <applicableYearBegin>1914</applicableYearBegin>
+  <applicableYearEnd>1915</applicableYearEnd>
+  <defaultLeaderReference>
+   <referenceObjectId>c30f4fc3-89f6-56ae-92c6-ae5bce9105f8</referenceObjectId>
+  </defaultLeaderReference>
+  <builderDesc>
+   <english>Fairfield</english>
+  </builderDesc>
+  <remark>
+   <english>https://en.wikipedia.org/wiki/HMS_Undaunted_(1914)</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Lookout</english>
+   <japanese>ルックアウト</japanese>
+   <chineseSimplified>瞭望</chineseSimplified>
+   <chineseTraditional>瞭望</chineseTraditional>
+  </name>
+  <objectId>b6b08a1b-9681-5b05-9582-dc5d4488c495</objectId>
+  <shipClassObjectId>2fab7c2b-8dc1-5c46-930d-92ddf15ca1f3</shipClassObjectId>
+  <applicableYearBegin>1914</applicableYearBegin>
+  <applicableYearEnd>1919</applicableYearEnd>
+  <builderDesc>
+   <english>Thornycroft</english>
+  </builderDesc>
+  <remark>
+   <english>https://en.wikipedia.org/wiki/HMS_Lookout_(1914)</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Lysander</english>
+   <japanese>ライサンダー</japanese>
+   <chineseSimplified>吕山德</chineseSimplified>
+   <chineseTraditional>呂山德</chineseTraditional>
+  </name>
+  <objectId>9c665c61-6fbc-5c57-bc8c-d73ba81ebc96</objectId>
+  <shipClassObjectId>2fab7c2b-8dc1-5c46-930d-92ddf15ca1f3</shipClassObjectId>
+  <applicableYearBegin>1914</applicableYearBegin>
+  <applicableYearEnd>1919</applicableYearEnd>
+  <builderDesc>
+   <english>Swan Hunter</english>
+  </builderDesc>
+  <remark>
+   <english>https://en.wikipedia.org/wiki/HMS_Lysander_(1913)</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Laertes</english>
+   <japanese>レアーティーズ</japanese>
+   <chineseSimplified>拉厄耳忒斯</chineseSimplified>
+   <chineseTraditional>拉厄耳忒斯</chineseTraditional>
+  </name>
+  <objectId>b2341163-f253-55e0-b5b9-3a9150cf9237</objectId>
+  <shipClassObjectId>f7c0366e-cfe1-5a1b-bea7-3b8838a3d6b3</shipClassObjectId>
+  <applicableYearBegin>1913</applicableYearBegin>
+  <applicableYearEnd>1919</applicableYearEnd>
+  <defaultLeaderReference>
+   <referenceObjectId>811376fc-0875-556e-a584-c99c3f23e341</referenceObjectId>
+  </defaultLeaderReference>
+  <builderDesc>
+   <english>Swan Hunter</english>
+  </builderDesc>
+  <remark>
+   <english>https://en.wikipedia.org/wiki/HMS_Laertes_(1913)</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Lucifer</english>
+   <japanese>ルシファー</japanese>
+   <chineseSimplified>路西法</chineseSimplified>
+   <chineseTraditional>路西法</chineseTraditional>
+  </name>
+  <objectId>ee32384b-96b2-5db9-a434-355032b151d3</objectId>
+  <shipClassObjectId>2fab7c2b-8dc1-5c46-930d-92ddf15ca1f3</shipClassObjectId>
+  <applicableYearBegin>1914</applicableYearBegin>
+  <applicableYearEnd>1919</applicableYearEnd>
+  <builderDesc>
+   <english>Palmers</english>
+  </builderDesc>
+  <remark>
+   <english>https://en.wikipedia.org/wiki/HMS_Lucifer_(1913)</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Laforey</english>
+   <japanese>ラフォーレイ</japanese>
+   <chineseSimplified>拉福雷</chineseSimplified>
+   <chineseTraditional>拉福雷</chineseTraditional>
+  </name>
+  <objectId>e03562b9-d14f-57f9-a80f-9a4813a77c04</objectId>
+  <shipClassObjectId>f7c0366e-cfe1-5a1b-bea7-3b8838a3d6b3</shipClassObjectId>
+  <applicableYearBegin>1913</applicableYearBegin>
+  <applicableYearEnd>1919</applicableYearEnd>
+  <builderDesc>
+   <english>Fairfield</english>
+  </builderDesc>
+  <remark>
+   <english>https://en.wikipedia.org/wiki/HMS_Laforey_(1913)</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Lawford</english>
+   <japanese>ローフォード</japanese>
+   <chineseSimplified>劳福德</chineseSimplified>
+   <chineseTraditional>勞福德</chineseTraditional>
+  </name>
+  <objectId>0957ed88-e1a4-556a-9a41-1f7d1fa673f4</objectId>
+  <shipClassObjectId>cf5016fc-5b25-59b3-b9f4-977c9b12f11e</shipClassObjectId>
+  <applicableYearBegin>1915</applicableYearBegin>
+  <applicableYearEnd>1919</applicableYearEnd>
+  <builderDesc>
+   <english>Fairfield</english>
+  </builderDesc>
+  <remark>
+   <english>https://en.wikipedia.org/wiki/HMS_Lawford_(1913)</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Louis</english>
+   <japanese>ルイス</japanese>
+   <chineseSimplified>路易斯</chineseSimplified>
+   <chineseTraditional>路易斯</chineseTraditional>
+  </name>
+  <objectId>a7ae2764-dbd1-57f8-aeb5-e45ca452b49d</objectId>
+  <shipClassObjectId>d9c43028-6f19-563d-ad42-411a624d7800</shipClassObjectId>
+  <applicableYearBegin>1914</applicableYearBegin>
+  <applicableYearEnd>1919</applicableYearEnd>
+  <builderDesc>
+   <english>Fairfield</english>
+  </builderDesc>
+  <remark>
+   <english>https://en.wikipedia.org/wiki/HMS_Louis_(1913)</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Lydiard</english>
+   <japanese>リディアード</japanese>
+   <chineseSimplified>利迪亚德</chineseSimplified>
+   <chineseTraditional>利迪亞德</chineseTraditional>
+  </name>
+  <objectId>0fb95582-535e-5249-b819-13f897a7227f</objectId>
+  <shipClassObjectId>d3ff9241-e248-5deb-8004-909d59d8d3ad</shipClassObjectId>
+  <applicableYearBegin>1914</applicableYearBegin>
+  <applicableYearEnd>1919</applicableYearEnd>
+  <builderDesc>
+   <english>Fairfield</english>
+  </builderDesc>
+  <remark>
+   <english>https://en.wikipedia.org/wiki/HMS_Lydiard_(1914)</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Legion</english>
+   <japanese>リージョン</japanese>
+   <chineseSimplified>军团</chineseSimplified>
+   <chineseTraditional>軍團</chineseTraditional>
+  </name>
+  <objectId>a107d57b-06a6-58b0-9fcb-e83942a803c3</objectId>
+  <shipClassObjectId>2fab7c2b-8dc1-5c46-930d-92ddf15ca1f3</shipClassObjectId>
+  <applicableYearBegin>1914</applicableYearBegin>
+  <applicableYearEnd>1919</applicableYearEnd>
+  <builderDesc>
+   <english>Denney</english>
+  </builderDesc>
+  <remark>
+   <english>https://en.wikipedia.org/wiki/HMS_Legion_(1914)</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Lark</english>
+   <japanese>ラーク</japanese>
+   <chineseSimplified>云雀</chineseSimplified>
+   <chineseTraditional>雲雀</chineseTraditional>
+  </name>
+  <objectId>9d7d7bfb-908e-5564-a0cf-399e63c018f4</objectId>
+  <shipClassObjectId>fbcbd26f-b849-53fe-9125-e1db4e8a88dc</shipClassObjectId>
+  <applicableYearBegin>1914</applicableYearBegin>
+  <applicableYearEnd>1919</applicableYearEnd>
+  <builderDesc>
+   <english>Yarrow</english>
+  </builderDesc>
+  <remark>
+   <english>https://en.wikipedia.org/wiki/HMS_Lark_(1913)</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Miranda</english>
+   <japanese>ミランダ</japanese>
+   <chineseSimplified>米兰达</chineseSimplified>
+   <chineseTraditional>米蘭達</chineseTraditional>
+  </name>
+  <objectId>1db15db2-709e-58a5-be60-f0a022cd333b</objectId>
+  <shipClassObjectId>2fb6eed7-013d-514b-9c7e-a4ae9396ea78</shipClassObjectId>
+  <applicableYearBegin>1914</applicableYearBegin>
+  <applicableYearEnd>1919</applicableYearEnd>
+  <defaultLeaderReference>
+   <referenceObjectId>bac0724d-19ed-5984-a28f-0f3b13521b24</referenceObjectId>
+  </defaultLeaderReference>
+  <builderDesc>
+   <english>Yarrow</english>
+  </builderDesc>
+  <remark>
+   <english>https://en.wikipedia.org/wiki/HMS_Miranda_(1914)</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Aurora</english>
+   <japanese>オーロラ</japanese>
+   <chineseSimplified>曙光</chineseSimplified>
+   <chineseTraditional>曙光</chineseTraditional>
+  </name>
+  <objectId>42d33182-a3b9-5b82-96f1-3d813e50be65</objectId>
+  <shipClassObjectId>5db6795e-2178-5796-a559-f40f082b3429</shipClassObjectId>
+  <applicableYearBegin>1914</applicableYearBegin>
+  <applicableYearEnd>1915</applicableYearEnd>
+  <defaultLeaderReference>
+   <referenceObjectId>28a704fd-1d6a-5574-9aa7-a98e8dc18742</referenceObjectId>
+  </defaultLeaderReference>
+  <builderDesc>
+   <english>Devonport Dockyard</english>
+  </builderDesc>
+  <remark>
+   <english>https://en.wikipedia.org/wiki/HMS_Aurora_(1913)</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Ferret</english>
+   <japanese>フェレット</japanese>
+   <chineseSimplified>雪貂</chineseSimplified>
+   <chineseTraditional>雪貂</chineseTraditional>
+  </name>
+  <objectId>d8a3a359-917d-5771-bb3b-c3eed755c969</objectId>
+  <shipClassObjectId>f00414a3-4159-5b08-9614-cf7d47ee4640</shipClassObjectId>
+  <applicableYearBegin>1911</applicableYearBegin>
+  <applicableYearEnd>1916</applicableYearEnd>
+  <builderDesc>
+   <english>J S White</english>
+  </builderDesc>
+  <remark>
+   <english>https://en.wikipedia.org/wiki/HMS_Ferret_(1911)</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Forester</english>
+   <japanese>フォレスター</japanese>
+   <chineseSimplified>林务员</chineseSimplified>
+   <chineseTraditional>林務員</chineseTraditional>
+  </name>
+  <objectId>a1ad8514-9384-536e-9bfb-76bb12e4fef0</objectId>
+  <shipClassObjectId>f00414a3-4159-5b08-9614-cf7d47ee4640</shipClassObjectId>
+  <applicableYearBegin>1911</applicableYearBegin>
+  <applicableYearEnd>1920</applicableYearEnd>
+  <builderDesc>
+   <english>J S White</english>
+  </builderDesc>
+  <remark>
+   <english>https://en.wikipedia.org/wiki/HMS_Forester_(1911)</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Druid</english>
+   <japanese>ドルイド</japanese>
+   <chineseSimplified>德鲁伊</chineseSimplified>
+   <chineseTraditional>德魯伊</chineseTraditional>
+  </name>
+  <objectId>2ec4a0f4-0272-5eec-bd9d-751612ce8352</objectId>
+  <shipClassObjectId>6467c46f-710f-5131-b34d-c3aa8452ab5c</shipClassObjectId>
+  <applicableYearBegin>1912</applicableYearBegin>
+  <applicableYearEnd>1920</applicableYearEnd>
+  <builderDesc>
+   <english>Denney</english>
+  </builderDesc>
+  <remark>
+   <english>https://en.wikipedia.org/wiki/HMS_Druid_(1911)</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Hornet</english>
+   <japanese>ホーネット</japanese>
+   <chineseSimplified>大黄蜂</chineseSimplified>
+   <chineseTraditional>大黃蜂</chineseTraditional>
+  </name>
+  <objectId>3fe346ca-0cc8-5f68-84d9-f5cd622cd418</objectId>
+  <shipClassObjectId>6467c46f-710f-5131-b34d-c3aa8452ab5c</shipClassObjectId>
+  <applicableYearBegin>1912</applicableYearBegin>
+  <applicableYearEnd>1920</applicableYearEnd>
+  <builderDesc>
+   <english>John Brown</english>
+  </builderDesc>
+  <remark>
+   <english>https://en.wikipedia.org/wiki/HMS_Hornet_(1911)</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Tigress</english>
+   <japanese>タイグレス</japanese>
+   <chineseSimplified>雌虎</chineseSimplified>
+   <chineseTraditional>雌虎</chineseTraditional>
+  </name>
+  <objectId>73012470-793b-55b9-bf2b-d9e23f961564</objectId>
+  <shipClassObjectId>6467c46f-710f-5131-b34d-c3aa8452ab5c</shipClassObjectId>
+  <applicableYearBegin>1912</applicableYearBegin>
+  <applicableYearEnd>1920</applicableYearEnd>
+  <builderDesc>
+   <english>Hawthorn Leslie</english>
+  </builderDesc>
+  <remark>
+   <english>https://en.wikipedia.org/wiki/HMS_Tigress_(1911)</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Sandfly</english>
+   <japanese>サンドフライ</japanese>
+   <chineseSimplified>白蛉</chineseSimplified>
+   <chineseTraditional>白蛉</chineseTraditional>
+  </name>
+  <objectId>3f7cb338-9424-5d95-b7a4-d967b6d74056</objectId>
+  <shipClassObjectId>6467c46f-710f-5131-b34d-c3aa8452ab5c</shipClassObjectId>
+  <applicableYearBegin>1912</applicableYearBegin>
+  <applicableYearEnd>1916</applicableYearEnd>
+  <builderDesc>
+   <english>Swan Hunter</english>
+  </builderDesc>
+  <remark>
+   <english>https://en.wikipedia.org/wiki/HMS_Sandfly_(1911)</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Jackal</english>
+   <japanese>ジャッカル</japanese>
+   <chineseSimplified>胡狼</chineseSimplified>
+   <chineseTraditional>胡狼</chineseTraditional>
+  </name>
+  <objectId>850121f7-db49-5d1c-9bd9-7ebd3639ff9a</objectId>
+  <shipClassObjectId>6467c46f-710f-5131-b34d-c3aa8452ab5c</shipClassObjectId>
+  <applicableYearBegin>1912</applicableYearBegin>
+  <applicableYearEnd>1920</applicableYearEnd>
+  <defaultLeaderReference>
+   <referenceObjectId>5d4a604a-25f9-5501-8761-d6daf7685465</referenceObjectId>
+  </defaultLeaderReference>
+  <builderDesc>
+   <english>Hawthorn Leslie</english>
+  </builderDesc>
+  <remark>
+   <english>https://en.wikipedia.org/wiki/HMS_Jackal_(1911)</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Phoenix</english>
+   <japanese>フェニックス</japanese>
+   <chineseSimplified>凤凰</chineseSimplified>
+   <chineseTraditional>鳳凰</chineseTraditional>
+  </name>
+  <objectId>2a0a4cf1-169e-5bd8-8ab0-058c07337e6d</objectId>
+  <shipClassObjectId>42bd2374-f1f5-5524-b5d6-dd883814c429</shipClassObjectId>
+  <applicableYearBegin>1913</applicableYearBegin>
+  <applicableYearEnd>1918</applicableYearEnd>
+  <builderDesc>
+   <english>Vickers</english>
+  </builderDesc>
+  <remark>
+   <english>https://en.wikipedia.org/wiki/HMS_Phoenix_(1911)</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Seydlitz</english>
+   <japanese>ザイドリッツ</japanese>
+   <chineseSimplified>塞德利茨</chineseSimplified>
+   <chineseTraditional>塞德利茨</chineseTraditional>
+  </name>
+  <objectId>abc953a1-488e-5a39-ad8f-db26e09cdfcb</objectId>
+  <shipClassObjectId>ef5d6f95-1e50-5b38-a527-603c9ab9daf1</shipClassObjectId>
+  <applicableYearBegin>1913</applicableYearBegin>
+  <applicableYearEnd>1915</applicableYearEnd>
+  <defaultLeaderReference>
+   <referenceObjectId>d3b092d3-422b-5c3e-8cff-effc0dc517ec</referenceObjectId>
+  </defaultLeaderReference>
+  <builderDesc>
+   <english>Blohm &amp; Voss, Hamburg</english>
+  </builderDesc>
+  <remark>
+   <english>https://en.wikipedia.org/wiki/SMS_Seydlitz</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Moltke</english>
+   <japanese>モルトケ</japanese>
+   <chineseSimplified>毛奇</chineseSimplified>
+   <chineseTraditional>毛奇</chineseTraditional>
+  </name>
+  <objectId>0a44fd6a-fc93-5606-acfd-bdd7da5747fa</objectId>
+  <shipClassObjectId>505c4344-8479-5ecf-adaa-47d6c91c30ea</shipClassObjectId>
+  <applicableYearBegin>1912</applicableYearBegin>
+  <applicableYearEnd>1915</applicableYearEnd>
+  <defaultLeaderReference>
+   <referenceObjectId>ad7ace80-3b79-593d-b254-9ca066138a85</referenceObjectId>
+  </defaultLeaderReference>
+  <builderDesc>
+   <english>Blohm &amp; Voss, Hamburg</english>
+  </builderDesc>
+  <remark>
+   <english>https://en.wikipedia.org/wiki/SMS_Moltke</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Derfflinger</english>
+   <japanese>デアフリンガー</japanese>
+   <chineseSimplified>德夫林格尔</chineseSimplified>
+   <chineseTraditional>德夫林格爾</chineseTraditional>
+  </name>
+  <objectId>89d19701-40e0-57e3-877d-e8aef3b98345</objectId>
+  <shipClassObjectId>109f7ef7-a920-5b7c-9423-0b7107d067db</shipClassObjectId>
+  <applicableYearBegin>1914</applicableYearBegin>
+  <applicableYearEnd>1916</applicableYearEnd>
+  <defaultLeaderReference>
+   <referenceObjectId>8db01415-befb-514f-a8ee-572e24d9110c</referenceObjectId>
+  </defaultLeaderReference>
+  <builderDesc>
+   <english>Blohm &amp; Voss, Hamburg</english>
+  </builderDesc>
+  <remark>
+   <english>https://en.wikipedia.org/wiki/SMS_Derfflinger</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Blücher</english>
+   <japanese>ブリュッヒャー</japanese>
+   <chineseSimplified>布吕歇尔</chineseSimplified>
+   <chineseTraditional>布呂歇爾</chineseTraditional>
+  </name>
+  <objectId>73488e67-3f12-5a0f-ad4f-2c37c5e74575</objectId>
+  <shipClassObjectId>ca583c8d-942d-5a33-a8c2-c832308de4c8</shipClassObjectId>
+  <applicableYearBegin>1913</applicableYearBegin>
+  <applicableYearEnd>1915</applicableYearEnd>
+  <defaultLeaderReference>
+   <referenceObjectId>7a8fcf46-072f-5a98-8931-ab44efa83b36</referenceObjectId>
+  </defaultLeaderReference>
+  <builderDesc>
+   <english>Imperial Dockyard, Kiel</english>
+  </builderDesc>
+  <remark>
+   <english>https://en.wikipedia.org/wiki/SMS_Bl%C3%BCcher</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Kolberg</english>
+   <japanese>コルベルク</japanese>
+   <chineseSimplified>科尔贝格</chineseSimplified>
+   <chineseTraditional>科爾貝格</chineseTraditional>
+  </name>
+  <objectId>5f5a092d-05eb-5e77-8236-631755a50092</objectId>
+  <shipClassObjectId>6e7c22a4-3150-564e-acd8-d4b9c3d2aab2</shipClassObjectId>
+  <applicableYearBegin>1910</applicableYearBegin>
+  <applicableYearEnd>1916</applicableYearEnd>
+  <defaultLeaderReference>
+   <referenceObjectId>2a658238-472d-5a35-bca9-551ce237b428</referenceObjectId>
+  </defaultLeaderReference>
+  <builderDesc>
+   <english>F Schichau, Danzig</english>
+  </builderDesc>
+  <remark>
+   <english>https://en.wikipedia.org/wiki/SMS_Kolberg</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Stralsund</english>
+   <japanese>シュトラールズント</japanese>
+   <chineseSimplified>施特拉尔松德</chineseSimplified>
+   <chineseTraditional>施特拉爾松德</chineseTraditional>
+  </name>
+  <objectId>ceb49882-70d7-5979-9d28-5a4eae0c2444</objectId>
+  <shipClassObjectId>08feb44c-5a6b-5fed-9f44-10ba34e88de8</shipClassObjectId>
+  <applicableYearBegin>1912</applicableYearBegin>
+  <applicableYearEnd>1916</applicableYearEnd>
+  <defaultLeaderReference>
+   <referenceObjectId>10922b5b-f594-53e1-9ac5-a60024d98f00</referenceObjectId>
+  </defaultLeaderReference>
+  <builderDesc>
+   <english>AG Weser, Bremen</english>
+  </builderDesc>
+  <remark>
+   <english>https://en.wikipedia.org/wiki/SMS_Stralsund</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Graudenz</english>
+   <japanese>グラウデンツ</japanese>
+   <chineseSimplified>格劳登茨</chineseSimplified>
+   <chineseTraditional>格勞登茨</chineseTraditional>
+  </name>
+  <objectId>f06e8ccd-5e08-561d-ac2b-bad3c35c8b9b</objectId>
+  <shipClassObjectId>8f3b1908-9580-5268-8d38-9999be694530</shipClassObjectId>
+  <applicableYearBegin>1914</applicableYearBegin>
+  <applicableYearEnd>1916</applicableYearEnd>
+  <defaultLeaderReference>
+   <referenceObjectId>df871aff-555a-53d2-9da1-e5dce8f7ad47</referenceObjectId>
+  </defaultLeaderReference>
+  <builderDesc>
+   <english>Imperial Dockyard, Kiel</english>
+  </builderDesc>
+  <remark>
+   <english>https://en.wikipedia.org/wiki/SMS_Graudenz</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Rostock</english>
+   <japanese>ロストック</japanese>
+   <chineseSimplified>罗斯托克</chineseSimplified>
+   <chineseTraditional>羅斯托克</chineseTraditional>
+  </name>
+  <objectId>47eb17b6-a852-5c95-a647-44eb16b72e4a</objectId>
+  <shipClassObjectId>46cc6f62-ae44-56f3-8fc3-01a720d9448b</shipClassObjectId>
+  <applicableYearBegin>1914</applicableYearBegin>
+  <applicableYearEnd>1916</applicableYearEnd>
+  <defaultLeaderReference>
+   <referenceObjectId>a8f510f0-89bd-521c-8ebe-3e913001a90d</referenceObjectId>
+  </defaultLeaderReference>
+  <builderDesc>
+   <english>Howaldtswerke, Kiel</english>
+  </builderDesc>
+  <remark>
+   <english>https://en.wikipedia.org/wiki/SMS_Rostock</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>G12</english>
+   <japanese>G12</japanese>
+   <chineseSimplified>G12</chineseSimplified>
+   <chineseTraditional>G12</chineseTraditional>
+  </name>
+  <objectId>c3f364ce-092d-505a-a675-a063135cdc0b</objectId>
+  <shipClassObjectId>d919ef27-98e8-528d-ac5e-fe7e861aef59</shipClassObjectId>
+  <applicableYearBegin>1912</applicableYearBegin>
+  <applicableYearEnd>1915</applicableYearEnd>
+  <builderDesc>
+   <english>Germania Dockyard, Kiel</english>
+  </builderDesc>
+  <remark>
+   <english>https://en.wikipedia.org/wiki/SMS_G12</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>V4</english>
+   <japanese>V4</japanese>
+   <chineseSimplified>V4</chineseSimplified>
+   <chineseTraditional>V4</chineseTraditional>
+  </name>
+  <objectId>1f0381ee-c382-503f-981e-5622ab7a098b</objectId>
+  <shipClassObjectId>be8c62f6-bc24-52ac-9fd4-9b78a9e7d102</shipClassObjectId>
+  <applicableYearBegin>1912</applicableYearBegin>
+  <applicableYearEnd>1916</applicableYearEnd>
+  <builderDesc>
+   <english>AG Vulcan, Stettin</english>
+  </builderDesc>
+  <remark>
+   <english>https://en.wikipedia.org/wiki/SMS_V4</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>V5</english>
+   <japanese>V5</japanese>
+   <chineseSimplified>V5</chineseSimplified>
+   <chineseTraditional>V5</chineseTraditional>
+  </name>
+  <objectId>a2d9aa98-58e2-5552-b458-13c076cf77a3</objectId>
+  <shipClassObjectId>7490d5c8-868a-5ef6-9b62-f9291a6b2d91</shipClassObjectId>
+  <applicableYearBegin>1913</applicableYearBegin>
+  <applicableYearEnd>1916</applicableYearEnd>
+  <builderDesc>
+   <english>AG Vulcan, Stettin</english>
+  </builderDesc>
+  <remark>
+   <english>https://en.wikipedia.org/wiki/SMS_V5_(1913)</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>S178</english>
+   <japanese>S178</japanese>
+   <chineseSimplified>S178</chineseSimplified>
+   <chineseTraditional>S178</chineseTraditional>
+  </name>
+  <objectId>dd08e504-b363-56c1-a1c0-a8f1e8a06520</objectId>
+  <shipClassObjectId>9c6732ae-700a-50ea-9134-7aaf9d9e3713</shipClassObjectId>
+  <applicableYearBegin>1910</applicableYearBegin>
+  <applicableYearEnd>1916</applicableYearEnd>
+  <builderDesc>
+   <english>F Schichau, Elbing</english>
+  </builderDesc>
+  <remark>
+   <english>https://en.wikipedia.org/wiki/SMS_S178</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>V181</english>
+   <japanese>V181</japanese>
+   <chineseSimplified>V181</chineseSimplified>
+   <chineseTraditional>V181</chineseTraditional>
+  </name>
+  <objectId>d3400b5d-4b5d-5c93-98d4-4c95f7cc49cc</objectId>
+  <shipClassObjectId>a878cfaa-9c14-5053-bbc3-c33101358893</shipClassObjectId>
+  <applicableYearBegin>1910</applicableYearBegin>
+  <applicableYearEnd>1916</applicableYearEnd>
+  <builderDesc>
+   <english>AG Vulcan, Stettin</english>
+  </builderDesc>
+  <remark>
+   <english>https://en.wikipedia.org/wiki/SMS_V181</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>V182</english>
+   <japanese>V182</japanese>
+   <chineseSimplified>V182</chineseSimplified>
+   <chineseTraditional>V182</chineseTraditional>
+  </name>
+  <objectId>a35a5bf8-6b11-5c6f-a3d9-de96be95d075</objectId>
+  <shipClassObjectId>a878cfaa-9c14-5053-bbc3-c33101358893</shipClassObjectId>
+  <applicableYearBegin>1910</applicableYearBegin>
+  <applicableYearEnd>1916</applicableYearEnd>
+  <builderDesc>
+   <english>AG Vulcan, Stettin</english>
+  </builderDesc>
+  <remark>
+   <english>https://en.wikipedia.org/wiki/SMS_V182</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>V185</english>
+   <japanese>V185</japanese>
+   <chineseSimplified>V185</chineseSimplified>
+   <chineseTraditional>V185</chineseTraditional>
+  </name>
+  <objectId>65740150-9b3d-53a3-9bda-93a5f0b52e5e</objectId>
+  <shipClassObjectId>a878cfaa-9c14-5053-bbc3-c33101358893</shipClassObjectId>
+  <applicableYearBegin>1910</applicableYearBegin>
+  <applicableYearEnd>1916</applicableYearEnd>
+  <builderDesc>
+   <english>AG Vulcan, Stettin</english>
+  </builderDesc>
+  <remark>
+   <english>https://en.wikipedia.org/wiki/SMS_V185</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>S33</english>
+   <japanese>S33</japanese>
+   <chineseSimplified>S33</chineseSimplified>
+   <chineseTraditional>S33</chineseTraditional>
+  </name>
+  <objectId>95873de8-a691-5dc3-a4bb-410159772aac</objectId>
+  <shipClassObjectId>9c78898b-09b1-5d1c-8750-c9932ddb510e</shipClassObjectId>
+  <applicableYearBegin>1914</applicableYearBegin>
+  <applicableYearEnd>1918</applicableYearEnd>
+  <builderDesc>
+   <english>F Schichau, Elbing</english>
+  </builderDesc>
+  <remark>
+   <english>https://en.wikipedia.org/wiki/SMS_S33</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Defence</english>
+   <japanese>ディフェンス</japanese>
+   <chineseSimplified>防御</chineseSimplified>
+   <chineseTraditional>防禦</chineseTraditional>
+  </name>
+  <objectId>b76d3773-7ef2-5783-a73f-4380431ebf32</objectId>
+  <shipClassObjectId>fe548094-496e-5e5f-86e7-e372238669b2</shipClassObjectId>
+  <applicableYearBegin>1909</applicableYearBegin>
+  <applicableYearEnd>1916</applicableYearEnd>
+  <defaultLeaderReference>
+   <referenceObjectId>f665d37d-a1f7-539f-9ab5-6a023348108c</referenceObjectId>
+  </defaultLeaderReference>
+  <builderDesc>
+   <english>Pembroke Dockyard</english>
+  </builderDesc>
+  <remark>
+   <english>https://en.wikipedia.org/wiki/HMS_Defence_(1907)</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Black Prince</english>
+   <japanese>ブラック・プリンス</japanese>
+   <chineseSimplified>黑太子</chineseSimplified>
+   <chineseTraditional>黑太子</chineseTraditional>
+  </name>
+  <objectId>28ffaea5-e0d7-53cd-85dd-4663d27f258e</objectId>
+  <shipClassObjectId>4553c0a8-ca91-5afb-bfef-10a1b1838fe7</shipClassObjectId>
+  <applicableYearBegin>1911</applicableYearBegin>
+  <applicableYearEnd>1915</applicableYearEnd>
+  <defaultLeaderReference>
+   <referenceObjectId>da2ba7a1-7639-54b6-bde5-61e0f00feb91</referenceObjectId>
+  </defaultLeaderReference>
+  <builderDesc>
+   <english>Thames Iron Works</english>
+  </builderDesc>
+  <remark>
+   <english>https://en.wikipedia.org/wiki/HMS_Black_Prince_(1904)</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Duke of Edinburgh</english>
+   <japanese>デューク・オブ・エジンバラ</japanese>
+   <chineseSimplified>爱丁堡公爵</chineseSimplified>
+   <chineseTraditional>愛丁堡公爵</chineseTraditional>
+  </name>
+  <objectId>40753729-fa9d-586d-9d80-ee559521938b</objectId>
+  <shipClassObjectId>4553c0a8-ca91-5afb-bfef-10a1b1838fe7</shipClassObjectId>
+  <applicableYearBegin>1911</applicableYearBegin>
+  <applicableYearEnd>1915</applicableYearEnd>
+  <defaultLeaderReference>
+   <referenceObjectId>4e845b5c-708a-56be-8c0e-08c289f9785a</referenceObjectId>
+  </defaultLeaderReference>
+  <builderDesc>
+   <english>Pembroke Dockyard</english>
+  </builderDesc>
+  <remark>
+   <english>https://en.wikipedia.org/wiki/HMS_Duke_of_Edinburgh</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Warrior</english>
+   <japanese>ウォーリア</japanese>
+   <chineseSimplified>勇士</chineseSimplified>
+   <chineseTraditional>勇士</chineseTraditional>
+  </name>
+  <objectId>5ccaed3c-9eaf-5eeb-a893-a81095229b44</objectId>
+  <shipClassObjectId>351780b4-7cea-5eb3-9d8f-10b67105dec3</shipClassObjectId>
+  <applicableYearBegin>1914</applicableYearBegin>
+  <applicableYearEnd>1916</applicableYearEnd>
+  <defaultLeaderReference>
+   <referenceObjectId>c53f682a-3ab5-5e4d-8b79-2929fdf259f9</referenceObjectId>
+  </defaultLeaderReference>
+  <builderDesc>
+   <english>Pembroke Dockyard</english>
+  </builderDesc>
+  <remark>
+   <english>https://en.wikipedia.org/wiki/HMS_Warrior_(1905)</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Indefatigable</english>
+   <japanese>インディファティガブル</japanese>
+   <chineseSimplified>不倦</chineseSimplified>
+   <chineseTraditional>不倦</chineseTraditional>
+  </name>
+  <objectId>2e16d311-3a74-58c1-b13b-000faf9ad655</objectId>
+  <shipClassObjectId>e973fd99-595b-5f86-b3d1-a177b2054289</shipClassObjectId>
+  <applicableYearBegin>1911</applicableYearBegin>
+  <applicableYearEnd>1915</applicableYearEnd>
+  <defaultLeaderReference>
+   <referenceObjectId>ec77d8ee-b787-5fc1-b242-5bae2570380b</referenceObjectId>
+  </defaultLeaderReference>
+  <builderDesc>
+   <english>Devonport DY</english>
+  </builderDesc>
+  <remark>
+   <english>https://en.wikipedia.org/wiki/HMS_Indefatigable_(1909)</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Goeben</english>
+   <japanese>ゲーベン</japanese>
+   <chineseSimplified>格本</chineseSimplified>
+   <chineseTraditional>格本</chineseTraditional>
+  </name>
+  <objectId>fa2fdc4d-d955-56cf-9fea-80f3049a3a97</objectId>
+  <shipClassObjectId>31ec6bca-ede4-5abd-b306-a473f6fb3cbb</shipClassObjectId>
+  <applicableYearBegin>1912</applicableYearBegin>
+  <applicableYearEnd>1917</applicableYearEnd>
+  <defaultLeaderReference>
+   <referenceObjectId>9196d6c0-4212-57e7-834d-30d8b3be119b</referenceObjectId>
+  </defaultLeaderReference>
+  <builderDesc>
+   <english>Blohm &amp; Voss, Hamburg</english>
+  </builderDesc>
+  <remark>
+   <english>https://en.wikipedia.org/wiki/SMS_Goeben</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Breslau</english>
+   <japanese>ブレスラウ</japanese>
+   <chineseSimplified>布雷斯劳</chineseSimplified>
+   <chineseTraditional>佈雷斯勞</chineseTraditional>
+  </name>
+  <objectId>cde5f7d1-2c5c-57af-a284-69a79fe55114</objectId>
+  <shipClassObjectId>f1eb2d73-9a51-5934-b42c-1af877026c24</shipClassObjectId>
+  <applicableYearBegin>1912</applicableYearBegin>
+  <applicableYearEnd>1915</applicableYearEnd>
+  <defaultLeaderReference>
+   <referenceObjectId>217f1e2a-eeed-526a-b8a9-ea6ad85c4f30</referenceObjectId>
+  </defaultLeaderReference>
+  <builderDesc>
+   <english>AG Vulcan, Stettin</english>
+  </builderDesc>
+  <remark>
+   <english>https://en.wikipedia.org/wiki/SMS_Breslau</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Majestic</english>
+   <japanese>マジェスティック</japanese>
+   <chineseSimplified>威严</chineseSimplified>
+   <chineseTraditional>威嚴</chineseTraditional>
+  </name>
+  <objectId>e767f0ff-f9dd-594c-8c72-6e6727ae3bb1</objectId>
+  <shipClassObjectId>70b389e3-6290-5090-8e4d-d2f28fbd9ee5</shipClassObjectId>
+  <applicableYearBegin>1895</applicableYearBegin>
+  <applicableYearEnd>1907</applicableYearEnd>
+  <builderDesc>
+   <english>Portsmouth</english>
+  </builderDesc>
+  <remark>
+   <english>https://en.wikipedia.org/wiki/HMS_Majestic_(1895)</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Canopus</english>
+   <japanese>カノーパス</japanese>
+   <chineseSimplified>老人星</chineseSimplified>
+   <chineseTraditional>老人星</chineseTraditional>
+  </name>
+  <objectId>42820e70-705e-58b7-95e2-bbf5a2e577ae</objectId>
+  <shipClassObjectId>d5d51b09-034e-5d1d-86c2-9a7e1e74f05f</shipClassObjectId>
+  <applicableYearBegin>1912</applicableYearBegin>
+  <applicableYearEnd>1916</applicableYearEnd>
+  <builderDesc>
+   <english>Portsmouth DY</english>
+  </builderDesc>
+  <remark>
+   <english>https://en.wikipedia.org/wiki/HMS_Canopus_(1897)</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Lord Nelson</english>
+   <japanese>ロード・ネルソン</japanese>
+   <chineseSimplified>纳尔逊勋爵</chineseSimplified>
+   <chineseTraditional>納爾遜勳爵</chineseTraditional>
+  </name>
+  <objectId>1a92e2f7-c597-5a5b-9ef2-a709b727c2a1</objectId>
+  <shipClassObjectId>16ea49ea-7440-5d28-8975-408f1ff09c5e</shipClassObjectId>
+  <applicableYearBegin>1908</applicableYearBegin>
+  <applicableYearEnd>1916</applicableYearEnd>
+  <builderDesc>
+   <english>Palmer, Jarrow</english>
+  </builderDesc>
+  <remark>
+   <english>https://en.wikipedia.org/wiki/HMS_Lord_Nelson_(1906)</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>King Edward VII</english>
+   <japanese>キング・エドワード7世</japanese>
+   <chineseSimplified>爱德华七世</chineseSimplified>
+   <chineseTraditional>愛德華七世</chineseTraditional>
+  </name>
+  <objectId>546930fb-3caa-5db9-9923-2e2475a91500</objectId>
+  <shipClassObjectId>259aa6a7-c2d9-5d21-bf9a-3d77e45724d6</shipClassObjectId>
+  <applicableYearBegin>1908</applicableYearBegin>
+  <applicableYearEnd>1915</applicableYearEnd>
+  <builderDesc>
+   <english>Devonport Dockyard</english>
+  </builderDesc>
+  <remark>
+   <english>https://en.wikipedia.org/wiki/HMS_King_Edward_VII</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Renown</english>
+   <japanese>レナウン</japanese>
+   <chineseSimplified>声望</chineseSimplified>
+   <chineseTraditional>聲望</chineseTraditional>
+  </name>
+  <objectId>e5ede940-8079-53dd-b89b-9817e0262df2</objectId>
+  <shipClassObjectId>e051b3d9-12b7-5923-8fde-492b66836156</shipClassObjectId>
+  <applicableYearBegin>1916</applicableYearBegin>
+  <applicableYearEnd>1919</applicableYearEnd>
+  <builderDesc>
+   <english>Fairfield Co.</english>
+  </builderDesc>
+  <remark>
+   <english>https://en.wikipedia.org/wiki/HMS_Renown_(1916)</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Brandenburg</english>
+   <japanese>ブランデンブルク</japanese>
+   <chineseSimplified>勃兰登堡</chineseSimplified>
+   <chineseTraditional>勃蘭登堡</chineseTraditional>
+  </name>
+  <objectId>681a9d7d-2637-55fd-b1ec-f1d4abaf5bac</objectId>
+  <shipClassObjectId>500d95cc-e87b-528d-bf4c-f7e1229876a8</shipClassObjectId>
+  <applicableYearBegin>1893</applicableYearBegin>
+  <applicableYearEnd>1903</applicableYearEnd>
+  <builderDesc>
+   <english>A G Vulcan, Stettin</english>
+  </builderDesc>
+  <remark>
+   <english>https://en.wikipedia.org/wiki/SMS_Brandenburg</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Kaiser Friedrich III</english>
+   <japanese>カイザー・フリードリヒ3世</japanese>
+   <chineseSimplified>德皇腓特烈三世</chineseSimplified>
+   <chineseTraditional>德皇腓特烈三世</chineseTraditional>
+  </name>
+  <objectId>a8c2bad6-6155-5786-acda-fc1733ac81b7</objectId>
+  <shipClassObjectId>3154e714-88e5-5050-b4c6-6242bb0909a6</shipClassObjectId>
+  <applicableYearBegin>1898</applicableYearBegin>
+  <applicableYearEnd>1908</applicableYearEnd>
+  <builderDesc>
+   <english>Imperial Dockyard, Wilhelmshaven</english>
+  </builderDesc>
+  <remark>
+   <english>https://en.wikipedia.org/wiki/SMS_Kaiser_Friedrich_III</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Wittelsbach</english>
+   <japanese>ヴィッテルスバッハ</japanese>
+   <chineseSimplified>维特尔斯巴赫</chineseSimplified>
+   <chineseTraditional>維特爾斯巴赫</chineseTraditional>
+  </name>
+  <objectId>b8246adf-32d5-528b-a81a-4697633bc92b</objectId>
+  <shipClassObjectId>b5710202-0959-50e3-b717-7bb1068b1ca8</shipClassObjectId>
+  <applicableYearBegin>1902</applicableYearBegin>
+  <applicableYearEnd>1912</applicableYearEnd>
+  <builderDesc>
+   <english>Imperial Dockyard, Wilhelmshaven</english>
+  </builderDesc>
+  <remark>
+   <english>https://en.wikipedia.org/wiki/SMS_Wittelsbach</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Bayern</english>
+   <japanese>バイエルン</japanese>
+   <chineseSimplified>巴伐利亚</chineseSimplified>
+   <chineseTraditional>巴伐利亞</chineseTraditional>
+  </name>
+  <objectId>7f163911-1f71-599a-b64a-53cba6085b57</objectId>
+  <shipClassObjectId>487e4b29-ce1b-5092-be10-458236c364c7</shipClassObjectId>
+  <applicableYearBegin>1916</applicableYearBegin>
+  <applicableYearEnd>1917</applicableYearEnd>
+  <builderDesc>
+   <english>Howaldtswerke, Kiel</english>
+  </builderDesc>
+  <remark>
+   <english>https://en.wikipedia.org/wiki/SMS_Bayern</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>New York (ACR-2)</english>
+   <japanese>ニューヨーク（ACR-2）</japanese>
+   <chineseSimplified>纽约（ACR-2）</chineseSimplified>
+   <chineseTraditional>紐約（ACR-2）</chineseTraditional>
+  </name>
+  <objectId>dee49d5e-3a1e-5eca-94bc-6fc58a67d65d</objectId>
+  <shipClassObjectId>d1637d52-bded-5159-9646-989e789f3395</shipClassObjectId>
+  <applicableYearBegin>1893</applicableYearBegin>
+  <applicableYearEnd>1905</applicableYearEnd>
+  <builderDesc>
+   <english>Cramp</english>
+  </builderDesc>
+  <remark>
+   <english>https://en.wikipedia.org/wiki/USS_New_York_(ACR-2)</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>South Carolina</english>
+   <japanese>サウスカロライナ</japanese>
+   <chineseSimplified>南卡罗莱纳</chineseSimplified>
+   <chineseTraditional>南卡羅萊納</chineseTraditional>
+  </name>
+  <objectId>f2cb3b87-483a-5592-9ae5-e82097b806f7</objectId>
+  <shipClassObjectId>9637fe4a-16b2-5cd5-801a-1e85cf287687</shipClassObjectId>
+  <applicableYearBegin>1910</applicableYearBegin>
+  <applicableYearEnd>1914</applicableYearEnd>
+  <builderDesc>
+   <english>Cramp</english>
+  </builderDesc>
+  <remark>
+   <english>https://en.wikipedia.org/wiki/USS_South_Carolina_(BB-26)</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>New York (BB-34)</english>
+   <japanese>ニューヨーク（BB-34）</japanese>
+   <chineseSimplified>纽约（BB-34）</chineseSimplified>
+   <chineseTraditional>紐約（BB-34）</chineseTraditional>
+  </name>
+  <objectId>d9f41b2d-4353-5bdc-8f34-7b7feddb5384</objectId>
+  <shipClassObjectId>479df7b5-0f0b-5a42-942c-4b5606e3c087</shipClassObjectId>
+  <applicableYearBegin>1914</applicableYearBegin>
+  <applicableYearEnd>1917</applicableYearEnd>
+  <builderDesc>
+   <english>New York Navy Yard</english>
+  </builderDesc>
+  <remark>
+   <english>https://en.wikipedia.org/wiki/USS_New_York_(BB-34)</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Nevada</english>
+   <japanese>ネバダ</japanese>
+   <chineseSimplified>内华达</chineseSimplified>
+   <chineseTraditional>內華達</chineseTraditional>
+  </name>
+  <objectId>ce4bee48-2faa-562e-9fee-375d5acd1cbf</objectId>
+  <shipClassObjectId>e0cd8588-585c-549b-8c17-5182a26c0a90</shipClassObjectId>
+  <applicableYearBegin>1916</applicableYearBegin>
+  <applicableYearEnd>1917</applicableYearEnd>
+  <builderDesc>
+   <english>Fore River</english>
+  </builderDesc>
+  <remark>
+   <english>https://en.wikipedia.org/wiki/USS_Nevada_(BB-36)</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Connecticut</english>
+   <japanese>コネチカット</japanese>
+   <chineseSimplified>康涅狄格</chineseSimplified>
+   <chineseTraditional>康涅狄格</chineseTraditional>
+  </name>
+  <objectId>7a09d924-65dd-5f0e-8e64-ec92c7ec6e12</objectId>
+  <shipClassObjectId>61ae50e4-9878-56bc-ae71-6242d7c5d7cf</shipClassObjectId>
+  <applicableYearBegin>1906</applicableYearBegin>
+  <applicableYearEnd>1914</applicableYearEnd>
+  <builderDesc>
+   <english>New York Navy Yard</english>
+  </builderDesc>
+  <remark>
+   <english>https://en.wikipedia.org/wiki/USS_Connecticut_(BB-18)</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Wickes</english>
+   <japanese>ウィックス</japanese>
+   <chineseSimplified>维克斯</chineseSimplified>
+   <chineseTraditional>維克斯</chineseTraditional>
+  </name>
+  <objectId>9550e6a5-b599-51a7-9d6e-6e4bd7519dac</objectId>
+  <shipClassObjectId>d58571ea-e85b-5570-8532-cfe2839160ae</shipClassObjectId>
+  <applicableYearBegin>1918</applicableYearBegin>
+  <applicableYearEnd>1940</applicableYearEnd>
+  <builderDesc>
+   <english>Bath</english>
+  </builderDesc>
+  <remark>
+   <english>https://en.wikipedia.org/wiki/USS_Wickes_(DD-75)</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Fusō (1915)</english>
+   <japanese>扶桑（1915）</japanese>
+   <chineseSimplified>扶桑（1915）</chineseSimplified>
+   <chineseTraditional>扶桑（1915）</chineseTraditional>
+  </name>
+  <objectId>5164d7c7-7d42-5f68-a5f8-e0182da3b741</objectId>
+  <shipClassObjectId>d770e40d-acd2-55c5-b401-f44b8ffc2575</shipClassObjectId>
+  <applicableYearBegin>1915</applicableYearBegin>
+  <applicableYearEnd>1922</applicableYearEnd>
+  <builderDesc>
+   <english>Kure Navy Yard</english>
+  </builderDesc>
+  <remark>
+   <english>https://en.wikipedia.org/wiki/Japanese_battleship_Fus%C5%8D</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Satsuma</english>
+   <japanese>薩摩</japanese>
+   <chineseSimplified>萨摩</chineseSimplified>
+   <chineseTraditional>薩摩</chineseTraditional>
+  </name>
+  <objectId>0bfc33a7-e854-5124-8524-ce0f2b929c44</objectId>
+  <shipClassObjectId>82eeb2c5-4298-5e6c-9947-3853756c4a14</shipClassObjectId>
+  <applicableYearBegin>1910</applicableYearBegin>
+  <applicableYearEnd>1915</applicableYearEnd>
+  <builderDesc>
+   <english>Yokosuka Navy Yard</english>
+  </builderDesc>
+  <remark>
+   <english>https://en.wikipedia.org/wiki/Japanese_battleship_Satsuma</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Kawachi</english>
+   <japanese>河内</japanese>
+   <chineseSimplified>河内</chineseSimplified>
+   <chineseTraditional>河內</chineseTraditional>
+  </name>
+  <objectId>17979bf6-c9e3-5a85-a6c9-f6d7b8a25bcf</objectId>
+  <shipClassObjectId>cd17e9bc-d42a-51c0-b5a4-efa6c1b59052</shipClassObjectId>
+  <applicableYearBegin>1912</applicableYearBegin>
+  <applicableYearEnd>1918</applicableYearEnd>
+  <builderDesc>
+   <english>Kure Navy Yard</english>
+  </builderDesc>
+  <remark>
+   <english>https://en.wikipedia.org/wiki/Japanese_battleship_Kawachi</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Chikuma</english>
+   <japanese>筑摩</japanese>
+   <chineseSimplified>筑摩</chineseSimplified>
+   <chineseTraditional>築摩</chineseTraditional>
+  </name>
+  <objectId>ca589fc1-b54f-54c8-aac5-bcf0cc9e00ef</objectId>
+  <shipClassObjectId>f6e2a01e-630d-5d58-b6b4-ad78f1a93619</shipClassObjectId>
+  <applicableYearBegin>1912</applicableYearBegin>
+  <applicableYearEnd>1923</applicableYearEnd>
+  <builderDesc>
+   <english>Sasebo Naval Yard Navy Yard</english>
+  </builderDesc>
+  <remark>
+   <english>https://en.wikipedia.org/wiki/Japanese_cruiser_Chikuma_(1911)</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Umikaze</english>
+   <japanese>海風</japanese>
+   <chineseSimplified>海风</chineseSimplified>
+   <chineseTraditional>海風</chineseTraditional>
+  </name>
+  <objectId>1be7d429-6cbf-5551-91c7-c98a6316966e</objectId>
+  <shipClassObjectId>e6734801-d053-5f83-b53d-931457b40c1b</shipClassObjectId>
+  <applicableYearBegin>1911</applicableYearBegin>
+  <applicableYearEnd>1928</applicableYearEnd>
+  <builderDesc>
+   <english>Maizuru Navy Yard</english>
+  </builderDesc>
+  <remark>
+   <english>https://en.wikipedia.org/wiki/Umikaze-class_destroyer</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Bouvet</english>
+   <japanese>ブーヴェ</japanese>
+   <chineseSimplified>布韦</chineseSimplified>
+   <chineseTraditional>布韋</chineseTraditional>
+  </name>
+  <objectId>89d6d309-e9cc-50b3-b391-207c86d98ee9</objectId>
+  <shipClassObjectId>89a4c740-225d-57cb-82ef-1a0b7beb7731</shipClassObjectId>
+  <applicableYearBegin>1907</applicableYearBegin>
+  <applicableYearEnd>1915</applicableYearEnd>
+  <builderDesc>
+   <english>Lorient</english>
+  </builderDesc>
+  <remark>
+   <english>https://en.wikipedia.org/wiki/French_battleship_Bouvet</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Charlemagne</english>
+   <japanese>シャルルマーニュ</japanese>
+   <chineseSimplified>查理曼</chineseSimplified>
+   <chineseTraditional>查理曼</chineseTraditional>
+  </name>
+  <objectId>fc1df6e8-2cbf-5626-b44e-6ff81de63f69</objectId>
+  <shipClassObjectId>1a991172-6cb9-51ce-80d3-535d6e72f472</shipClassObjectId>
+  <applicableYearBegin>1899</applicableYearBegin>
+  <applicableYearEnd>1909</applicableYearEnd>
+  <builderDesc>
+   <english>Brest</english>
+  </builderDesc>
+  <remark>
+   <english>https://en.wikipedia.org/wiki/French_battleship_Charlemagne</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Danton</english>
+   <japanese>ダントン</japanese>
+   <chineseSimplified>丹东</chineseSimplified>
+   <chineseTraditional>丹東</chineseTraditional>
+  </name>
+  <objectId>e98dd79a-5eba-5966-8128-a9af19f18350</objectId>
+  <shipClassObjectId>3c1c71b5-7aa1-52d4-b364-472b631d96c5</shipClassObjectId>
+  <applicableYearBegin>1911</applicableYearBegin>
+  <applicableYearEnd>1917</applicableYearEnd>
+  <builderDesc>
+   <english>Arsenal de Brest</english>
+  </builderDesc>
+  <remark>
+   <english>https://en.wikipedia.org/wiki/French_battleship_Danton</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Courbet</english>
+   <japanese>クールベ</japanese>
+   <chineseSimplified>孤拔</chineseSimplified>
+   <chineseTraditional>孤拔</chineseTraditional>
+  </name>
+  <objectId>963b55c5-0649-55c3-ab24-484ba5adda89</objectId>
+  <shipClassObjectId>5a446931-cf45-580e-9a7e-3440be969ade</shipClassObjectId>
+  <applicableYearBegin>1913</applicableYearBegin>
+  <applicableYearEnd>1917</applicableYearEnd>
+  <builderDesc>
+   <english>Arsenal de Brest</english>
+  </builderDesc>
+  <remark>
+   <english>https://en.wikipedia.org/wiki/French_battleship_Courbet</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Bretagne</english>
+   <japanese>ブルターニュ</japanese>
+   <chineseSimplified>布列塔尼</chineseSimplified>
+   <chineseTraditional>布列塔尼</chineseTraditional>
+  </name>
+  <objectId>7e2734eb-a8be-5bd1-8c46-7be14f76b070</objectId>
+  <shipClassObjectId>d2ee9b3d-e998-5d4e-a9d9-0945deab3ec8</shipClassObjectId>
+  <applicableYearBegin>1916</applicableYearBegin>
+  <applicableYearEnd>1919</applicableYearEnd>
+  <builderDesc>
+   <english>Arsenal de Brest</english>
+  </builderDesc>
+  <remark>
+   <english>https://en.wikipedia.org/wiki/French_battleship_Bretagne</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Léon Gambetta</english>
+   <japanese>レオン・ガンベッタ</japanese>
+   <chineseSimplified>莱昂·甘必大</chineseSimplified>
+   <chineseTraditional>萊昂·甘必大</chineseTraditional>
+  </name>
+  <objectId>e0a54910-b374-5302-a41e-73ede8854f7b</objectId>
+  <shipClassObjectId>690d3828-62b4-5a9b-bde9-3b2f37c90bf5</shipClassObjectId>
+  <applicableYearBegin>1913</applicableYearBegin>
+  <applicableYearEnd>1915</applicableYearEnd>
+  <builderDesc>
+   <english>Brest DY</english>
+  </builderDesc>
+  <remark>
+   <english>https://en.wikipedia.org/wiki/French_cruiser_L%C3%A9on_Gambetta</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Bouclier</english>
+   <japanese>ブークリエ</japanese>
+   <chineseSimplified>盾牌</chineseSimplified>
+   <chineseTraditional>盾牌</chineseTraditional>
+  </name>
+  <objectId>4d9aaa69-74f2-54e6-b770-4e0af93bb154</objectId>
+  <shipClassObjectId>fe36a228-cb96-5716-a959-90de1a5a0fea</shipClassObjectId>
+  <applicableYearBegin>1915</applicableYearBegin>
+  <applicableYearEnd>1918</applicableYearEnd>
+  <builderDesc>
+   <english>Normand</english>
+  </builderDesc>
+  <remark>
+   <english>https://en.wikipedia.org/wiki/French_destroyer_Bouclier</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Evstafi</english>
+   <japanese>エフスターフィイ</japanese>
+   <chineseSimplified>叶夫斯塔菲</chineseSimplified>
+   <chineseTraditional>葉夫斯塔菲</chineseTraditional>
+  </name>
+  <objectId>e5ae5542-5457-57d4-a0de-0519cff3aab4</objectId>
+  <shipClassObjectId>64caa920-5487-5691-bcd1-1025fc5b1b91</shipClassObjectId>
+  <applicableYearBegin>1914</applicableYearBegin>
+  <applicableYearEnd>1916</applicableYearEnd>
+  <builderDesc>
+   <english>Naval Yard, Nicolaiev</english>
+  </builderDesc>
+  <remark>
+   <english>https://en.wikipedia.org/wiki/Russian_battleship_Evstafi</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Gangut</english>
+   <japanese>ガングート</japanese>
+   <chineseSimplified>甘古特</chineseSimplified>
+   <chineseTraditional>甘古特</chineseTraditional>
+  </name>
+  <objectId>61020122-f0b9-5647-ac5e-0b7a91598482</objectId>
+  <shipClassObjectId>0fdee09b-6f2c-5b1b-b84e-ac280269acd6</shipClassObjectId>
+  <applicableYearBegin>1914</applicableYearBegin>
+  <applicableYearEnd>1918</applicableYearEnd>
+  <builderDesc>
+   <english>Admiralty Yard, St. Petersburg</english>
+  </builderDesc>
+  <remark>
+   <english>https://en.wikipedia.org/wiki/Russian_battleship_Gangut</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Imperatritsa Mariya</english>
+   <japanese>インペラトリッツァ・マリーヤ</japanese>
+   <chineseSimplified>玛丽亚皇后</chineseSimplified>
+   <chineseTraditional>瑪麗亞皇后</chineseTraditional>
+  </name>
+  <objectId>e975222d-2f5f-5807-ad90-3c01e26c3fa3</objectId>
+  <shipClassObjectId>7c48e5c3-d033-5217-887d-38bb8de8d762</shipClassObjectId>
+  <applicableYearBegin>1915</applicableYearBegin>
+  <applicableYearEnd>1916</applicableYearEnd>
+  <builderDesc>
+   <english>Russud Yard, Nicolaiev</english>
+  </builderDesc>
+  <remark>
+   <english>https://en.wikipedia.org/wiki/Russian_battleship_Imperatritsa_Mariya</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Rurik (II)</english>
+   <japanese>リューリク（II）</japanese>
+   <chineseSimplified>留里克（II）</chineseSimplified>
+   <chineseTraditional>留裡克（II）</chineseTraditional>
+  </name>
+  <objectId>2db13157-5fb2-59e7-a022-af3856e393f3</objectId>
+  <shipClassObjectId>eef12071-3b6d-5b07-8875-2504de48224d</shipClassObjectId>
+  <applicableYearBegin>1908</applicableYearBegin>
+  <applicableYearEnd>1914</applicableYearEnd>
+  <builderDesc>
+   <english>Vickers &amp; Sons, Barrow</english>
+  </builderDesc>
+  <remark>
+   <english>https://en.wikipedia.org/wiki/Russian_cruiser_Rurik_(1906)</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Radetzky</english>
+   <japanese>ラデツキー</japanese>
+   <chineseSimplified>拉德茨基</chineseSimplified>
+   <chineseTraditional>拉德茨基</chineseTraditional>
+  </name>
+  <objectId>5bd98f50-548a-5d26-9760-983f135a41e9</objectId>
+  <shipClassObjectId>9b6aa67d-f399-59ea-bf17-973eac9d90c9</shipClassObjectId>
+  <applicableYearBegin>1911</applicableYearBegin>
+  <applicableYearEnd>1915</applicableYearEnd>
+  <builderDesc>
+   <english>STT</english>
+  </builderDesc>
+  <remark>
+   <english>https://en.wikipedia.org/wiki/SMS_Radetzky</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Tegetthoff</english>
+   <japanese>テゲトフ</japanese>
+   <chineseSimplified>特格特霍夫</chineseSimplified>
+   <chineseTraditional>特格特霍夫</chineseTraditional>
+  </name>
+  <objectId>ce5b8268-9f4e-5608-a504-579df8fdc0cf</objectId>
+  <shipClassObjectId>1ced3f8a-df28-5bac-9d5e-5f89ced611af</shipClassObjectId>
+  <applicableYearBegin>1913</applicableYearBegin>
+  <applicableYearEnd>1915</applicableYearEnd>
+  <builderDesc>
+   <english>STT</english>
+  </builderDesc>
+  <remark>
+   <english>https://en.wikipedia.org/wiki/SMS_Tegetthoff_(1912)</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Novara</english>
+   <japanese>ノファラ</japanese>
+   <chineseSimplified>诺瓦拉</chineseSimplified>
+   <chineseTraditional>諾瓦拉</chineseTraditional>
+  </name>
+  <objectId>2acf36a9-6f8e-54fb-aa71-2fa8d7523fbd</objectId>
+  <shipClassObjectId>df5b7776-2547-5ad8-8024-fa32fadab774</shipClassObjectId>
+  <applicableYearBegin>1915</applicableYearBegin>
+  <applicableYearEnd>1918</applicableYearEnd>
+  <builderDesc>
+   <english>Danubius, Fiume</english>
+  </builderDesc>
+  <remark>
+   <english>https://en.wikipedia.org/wiki/SMS_Novara_(1913)</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Tátra</english>
+   <japanese>タトラ</japanese>
+   <chineseSimplified>塔特拉</chineseSimplified>
+   <chineseTraditional>塔特拉</chineseTraditional>
+  </name>
+  <objectId>66ea742d-2027-5858-9a34-072e58b6399a</objectId>
+  <shipClassObjectId>ada447b6-204c-5028-9481-18c6c685e74d</shipClassObjectId>
+  <applicableYearBegin>1913</applicableYearBegin>
+  <applicableYearEnd>1917</applicableYearEnd>
+  <builderDesc>
+   <english>Danubius, Porto Re</english>
+  </builderDesc>
+  <remark>
+   <english>https://en.wikipedia.org/wiki/SMS_T%C3%A1tra</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Habsburg</english>
+   <japanese>ハプスブルク</japanese>
+   <chineseSimplified>哈布斯堡</chineseSimplified>
+   <chineseTraditional>哈布斯堡</chineseTraditional>
+  </name>
+  <objectId>fc9a6587-54bf-523d-b877-a849aac1f545</objectId>
+  <shipClassObjectId>952c3c99-39a3-5d74-908d-6d8c1a46f45d</shipClassObjectId>
+  <applicableYearBegin>1903</applicableYearBegin>
+  <applicableYearEnd>1911</applicableYearEnd>
+  <builderDesc>
+   <english>STT</english>
+  </builderDesc>
+  <remark>
+   <english>https://en.wikipedia.org/wiki/SMS_Habsburg</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Sankt Georg</english>
+   <japanese>ザンクト・ゲオルク</japanese>
+   <chineseSimplified>圣乔治</chineseSimplified>
+   <chineseTraditional>聖喬治</chineseTraditional>
+  </name>
+  <objectId>2fb1d236-ff30-5c65-b9db-4a2ed70faec1</objectId>
+  <shipClassObjectId>517fcfc9-b9d1-5472-93d6-c10aac9354ef</shipClassObjectId>
+  <applicableYearBegin>1905</applicableYearBegin>
+  <applicableYearEnd>1915</applicableYearEnd>
+  <builderDesc>
+   <english>STT</english>
+  </builderDesc>
+  <remark>
+   <english>https://en.wikipedia.org/wiki/SMS_Sankt_Georg</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Huszár</english>
+   <japanese>フサール</japanese>
+   <chineseSimplified>骠骑兵</chineseSimplified>
+   <chineseTraditional>驃騎兵</chineseTraditional>
+  </name>
+  <objectId>cd8d7438-8bf5-5e3c-bf22-dc9d9fd179f2</objectId>
+  <shipClassObjectId>758d912f-52c3-5f61-91a7-84c27936f6b2</shipClassObjectId>
+  <applicableYearBegin>1905</applicableYearBegin>
+  <applicableYearEnd>1908</applicableYearEnd>
+  <builderDesc>
+   <english>Yarrow, Poplar</english>
+  </builderDesc>
+  <remark>
+   <english>https://en.wikipedia.org/wiki/SMS_Husz%C3%A1r_(1905)</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Regina Elena</english>
+   <japanese>レジーナ・エレナ</japanese>
+   <chineseSimplified>埃莱娜王后</chineseSimplified>
+   <chineseTraditional>埃萊娜王后</chineseTraditional>
+  </name>
+  <objectId>90cc6ee8-f0c6-5705-835b-e4bbfc512c92</objectId>
+  <shipClassObjectId>27b2687e-91aa-54c8-bec6-02aa67e6c262</shipClassObjectId>
+  <applicableYearBegin>1907</applicableYearBegin>
+  <applicableYearEnd>1913</applicableYearEnd>
+  <builderDesc>
+   <english>La Spezia Naval Yard, La Spezia</english>
+  </builderDesc>
+  <remark>
+   <english>https://en.wikipedia.org/wiki/Italian_battleship_Regina_Elena</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Conte di Cavour</english>
+   <japanese>コンテ・ディ・カブール</japanese>
+   <chineseSimplified>加富尔伯爵</chineseSimplified>
+   <chineseTraditional>加富爾伯爵</chineseTraditional>
+  </name>
+  <objectId>34430f6a-4af3-5c72-afa3-a9406eb1e15a</objectId>
+  <shipClassObjectId>a8c35dfc-b047-51b3-8da9-e586ef4a50f4</shipClassObjectId>
+  <applicableYearBegin>1915</applicableYearBegin>
+  <applicableYearEnd>1916</applicableYearEnd>
+  <builderDesc>
+   <english>La Spezia Naval Yard, La Spezia</english>
+  </builderDesc>
+  <remark>
+   <english>https://en.wikipedia.org/wiki/Italian_battleship_Conte_di_Cavour</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Dante Alighieri</english>
+   <japanese>ダンテ・アリギエーリ</japanese>
+   <chineseSimplified>但丁·阿利吉耶里</chineseSimplified>
+   <chineseTraditional>但丁·阿利吉耶裡</chineseTraditional>
+  </name>
+  <objectId>a654fd1e-a346-5017-8527-9afa37cf168a</objectId>
+  <shipClassObjectId>c9710be5-110c-5adf-b70b-f2756bfbc81d</shipClassObjectId>
+  <applicableYearBegin>1913</applicableYearBegin>
+  <applicableYearEnd>1915</applicableYearEnd>
+  <builderDesc>
+   <english>Castellammare Naval Yard, Naples</english>
+  </builderDesc>
+  <remark>
+   <english>https://en.wikipedia.org/wiki/Italian_battleship_Dante_Alighieri</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Giuseppe Garibaldi</english>
+   <japanese>ジュゼッペ・ガリバルディ</japanese>
+   <chineseSimplified>朱塞佩·加里波蒂</chineseSimplified>
+   <chineseTraditional>朱塞佩·加里波蒂</chineseTraditional>
+  </name>
+  <objectId>eac22940-b9cb-520b-a1e4-009808badc48</objectId>
+  <shipClassObjectId>eed63a62-0df6-5a30-a81f-a847bcb03824</shipClassObjectId>
+  <applicableYearBegin>1901</applicableYearBegin>
+  <applicableYearEnd>1915</applicableYearEnd>
+  <builderDesc>
+   <english>Ansaldo, Genoa</english>
+  </builderDesc>
+  <remark>
+   <english>https://en.wikipedia.org/wiki/Italian_cruiser_Giuseppe_Garibaldi_(1899)</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Nino Bixio</english>
+   <japanese>ニーノ・ビクシオ</japanese>
+   <chineseSimplified>尼诺·比克肖</chineseSimplified>
+   <chineseTraditional>尼諾·比克肖</chineseTraditional>
+  </name>
+  <objectId>57f105d3-916e-55e6-8563-cde0ed459530</objectId>
+  <shipClassObjectId>d618c8a3-e727-57ba-ba6e-29733d4d4ee3</shipClassObjectId>
+  <applicableYearBegin>1914</applicableYearBegin>
+  <applicableYearEnd>1924</applicableYearEnd>
+  <builderDesc>
+   <english>Castellammare Naval Yard, Naples</english>
+  </builderDesc>
+  <remark>
+   <english>https://en.wikipedia.org/wiki/Italian_cruiser_Nino_Bixio</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Rosolino Pilo</english>
+   <japanese>ロソリーノ・ピロ</japanese>
+   <chineseSimplified>罗索利诺·皮洛</chineseSimplified>
+   <chineseTraditional>羅索利諾·皮洛</chineseTraditional>
+  </name>
+  <objectId>8ddaa632-7237-53c6-b75a-46690cde2266</objectId>
+  <shipClassObjectId>47470854-1c2b-5369-9f37-568816249b98</shipClassObjectId>
+  <applicableYearBegin>1916</applicableYearBegin>
+  <applicableYearEnd>1919</applicableYearEnd>
+  <builderDesc>
+   <english>Odero, Sestri Ponente, Genoa</english>
+  </builderDesc>
+  <remark>
+   <english>https://en.wikipedia.org/wiki/Italian_destroyer_Rosolino_Pilo</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Pelayo</english>
+   <japanese>ペラヨ</japanese>
+   <chineseSimplified>佩拉约</chineseSimplified>
+   <chineseTraditional>佩拉約</chineseTraditional>
+  </name>
+  <objectId>4abea3b1-74c1-55e0-8944-11aedebb4e1f</objectId>
+  <shipClassObjectId>19c83cfd-54a4-5d05-87a4-ac2b81d1a92a</shipClassObjectId>
+  <applicableYearBegin>1897</applicableYearBegin>
+  <applicableYearEnd>1903</applicableYearEnd>
+  <builderDesc>
+   <english>F C de la Méditerranee,La Seyne</english>
+  </builderDesc>
+  <remark>
+   <english>https://en.wikipedia.org/wiki/Spanish_battleship_Pelayo</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Emperador Carlos V</english>
+   <japanese>エンペラドル・カルロス5世</japanese>
+   <chineseSimplified>皇帝卡洛斯五世</chineseSimplified>
+   <chineseTraditional>皇帝卡洛斯五世</chineseTraditional>
+  </name>
+  <objectId>e30110bb-ee65-518c-a028-753b1e053a8c</objectId>
+  <shipClassObjectId>bcc5200d-2a3f-53bb-818e-79f4c2183f8e</shipClassObjectId>
+  <applicableYearBegin>1897</applicableYearBegin>
+  <applicableYearEnd>1919</applicableYearEnd>
+  <builderDesc>
+   <english>Vea Murguía, Cadiz</english>
+  </builderDesc>
+  <remark>
+   <english>https://en.wikipedia.org/wiki/Spanish_cruiser_Emperador_Carlos_V</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>España</english>
+   <japanese>エスパーニャ</japanese>
+   <chineseSimplified>西班牙</chineseSimplified>
+   <chineseTraditional>西班牙</chineseTraditional>
+  </name>
+  <objectId>ad39ace0-7550-5439-b477-4eac4303dfcd</objectId>
+  <shipClassObjectId>a459594f-8708-5939-86a6-6ad2c2bea205</shipClassObjectId>
+  <applicableYearBegin>1913</applicableYearBegin>
+  <applicableYearEnd>1919</applicableYearEnd>
+  <builderDesc>
+   <english>SECN, El Ferrol</english>
+  </builderDesc>
+  <remark>
+   <english>https://en.wikipedia.org/wiki/Spanish_battleship_Espa%C3%B1a</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Princesa de Asturias</english>
+   <japanese>プリンセサ・デ・アストゥリアス</japanese>
+   <chineseSimplified>阿斯图里亚斯女亲王</chineseSimplified>
+   <chineseTraditional>阿斯圖里亞斯女親王</chineseTraditional>
+  </name>
+  <objectId>cf0b25e5-a33f-5183-8422-235e42879ca1</objectId>
+  <shipClassObjectId>df9a2cf3-5de1-52ed-b96a-077c17f8340b</shipClassObjectId>
+  <applicableYearBegin>1903</applicableYearBegin>
+  <applicableYearEnd>1927</applicableYearEnd>
+  <builderDesc>
+   <english>Arsenal de la Caracca</english>
+  </builderDesc>
+  <remark>
+   <english>https://en.wikipedia.org/wiki/Spanish_cruiser_Princesa_de_Asturias</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Bustamante</english>
+   <japanese>ブスタマンテ</japanese>
+   <chineseSimplified>布斯塔曼特</chineseSimplified>
+   <chineseTraditional>布斯塔曼特</chineseTraditional>
+  </name>
+  <objectId>7fb7074d-ebe0-50b4-8bdb-3dbedf719b9e</objectId>
+  <shipClassObjectId>9119a6bc-6dc1-5d22-b52f-eb285f1602af</shipClassObjectId>
+  <applicableYearBegin>1914</applicableYearBegin>
+  <applicableYearEnd>1930</applicableYearEnd>
+  <builderDesc>
+   <english>SECN, Cartagena</english>
+  </builderDesc>
+  <remark>
+   <english>https://en.wikipedia.org/wiki/Bustamante-class_destroyer</english>
+  </remark>
  </NamedShip>
 </ArrayOfNamedShip>

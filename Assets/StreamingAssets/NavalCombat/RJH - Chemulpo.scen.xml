@@ -448,7 +448,7 @@
       </ammunition>
       <mountStatus>
        <MountStatusRecord>
-        <mountRecordId>5f9c56c3-5c03-4509-98aa-2d0d19ea061a</mountRecordId>
+        <mountRecordId>61fc9241-19cc-5935-8b0e-19c4197187ad</mountRecordId>
         <subStates />
         <objectId>e04e98fa-b8ed-4aeb-a5c8-a2286ad022f1</objectId>
         <status>Operational</status>
@@ -458,7 +458,7 @@
         <logs />
        </MountStatusRecord>
        <MountStatusRecord>
-        <mountRecordId>2de7a960-76c9-40e2-b8d5-9ae5fb4547d9</mountRecordId>
+        <mountRecordId>44a01687-e064-52f8-a010-ba4b4495de63</mountRecordId>
         <subStates />
         <objectId>977eaecd-d23c-4875-9e7d-339a391f6938</objectId>
         <status>Operational</status>
@@ -468,7 +468,7 @@
         <logs />
        </MountStatusRecord>
        <MountStatusRecord>
-        <mountRecordId>c0a2dc60-670d-4a7b-b4f7-b73675f04e79</mountRecordId>
+        <mountRecordId>01459048-55d9-51d3-9042-681ab3aaf306</mountRecordId>
         <subStates />
         <objectId>849a2720-77cf-4502-bb4b-a7317b2f3faf</objectId>
         <status>Operational</status>
@@ -478,7 +478,7 @@
         <logs />
        </MountStatusRecord>
        <MountStatusRecord>
-        <mountRecordId>f39b2c71-5c0a-5375-9224-99a7016abe2e</mountRecordId>
+        <mountRecordId>a0fff6b4-c2ea-5209-9d0d-428f3954a26d</mountRecordId>
         <subStates />
         <objectId>6f2c0c16-831c-40c2-bc2f-efc8afe24695</objectId>
         <status>Operational</status>
@@ -488,7 +488,7 @@
         <logs />
        </MountStatusRecord>
        <MountStatusRecord>
-        <mountRecordId>dd762625-ba85-443b-9538-d1fbfcab18c0</mountRecordId>
+        <mountRecordId>a010ffd4-f3cf-5ce9-9c27-eebf9e0bcd78</mountRecordId>
         <subStates />
         <objectId>14a6d395-5f90-4b40-9064-f7230039d0cc</objectId>
         <status>Operational</status>
@@ -498,7 +498,7 @@
         <logs />
        </MountStatusRecord>
        <MountStatusRecord>
-        <mountRecordId>b986059e-20a8-493b-9c8c-f7a985436b91</mountRecordId>
+        <mountRecordId>dcadae8f-a9cd-51e9-8f07-afd0acb25df6</mountRecordId>
         <subStates />
         <objectId>c87dec77-08d7-408c-9b78-23a508c68399</objectId>
         <status>Operational</status>
@@ -508,7 +508,7 @@
         <logs />
        </MountStatusRecord>
        <MountStatusRecord>
-        <mountRecordId>e3489534-94ba-45f1-8c0b-85011a645152</mountRecordId>
+        <mountRecordId>aaf7a7ab-17fd-59dd-a629-2d1f64dc0d8b</mountRecordId>
         <subStates />
         <objectId>d68c4eac-f47b-49ea-a86d-e8b425aa0cfe</objectId>
         <status>Operational</status>
@@ -518,7 +518,7 @@
         <logs />
        </MountStatusRecord>
        <MountStatusRecord>
-        <mountRecordId>32fece68-5f43-42d8-a58c-b988fdb940d2</mountRecordId>
+        <mountRecordId>adce94b6-bc42-5428-8646-0628e902cf8b</mountRecordId>
         <subStates />
         <objectId>49c51490-4e43-4374-aebd-31c9c5096e37</objectId>
         <status>Operational</status>
@@ -528,7 +528,7 @@
         <logs />
        </MountStatusRecord>
        <MountStatusRecord>
-        <mountRecordId>5c9d14bd-0a47-5158-b690-c2e34ed3bd40</mountRecordId>
+        <mountRecordId>93f00265-9fb3-50f6-892e-a083a97a3c46</mountRecordId>
         <subStates />
         <objectId>2f09deb7-9b8d-4fde-a85b-8460da13c2bb</objectId>
         <status>Operational</status>
@@ -538,7 +538,7 @@
         <logs />
        </MountStatusRecord>
        <MountStatusRecord>
-        <mountRecordId>60ac66b1-734d-4f56-a840-d167f4a7c6be</mountRecordId>
+        <mountRecordId>2f702149-3a06-5926-8a26-c11e7423d1ac</mountRecordId>
         <subStates />
         <objectId>7b31b400-9419-435e-8261-570dafed9bb8</objectId>
         <status>Operational</status>
@@ -571,7 +571,7 @@
      <ammunition>3</ammunition>
      <mountStatus>
       <TorpedoMountStatusRecord>
-       <mountRecordId>3fc3895a-6fef-4195-9448-c3226ee7f932</mountRecordId>
+       <mountRecordId>23187280-794e-52d6-9515-c9c55ab597e0</mountRecordId>
        <subStates />
        <objectId>52b33b99-925f-416f-9138-f8c05abd6a62</objectId>
        <status>Operational</status>
@@ -581,7 +581,7 @@
        <reloadedLoad>1</reloadedLoad>
       </TorpedoMountStatusRecord>
       <TorpedoMountStatusRecord>
-       <mountRecordId>81fdfc23-0b30-419d-b5c9-d69443a5a3a6</mountRecordId>
+       <mountRecordId>4d58cfcd-d94f-5f50-a3d6-80c6649d6e60</mountRecordId>
        <subStates />
        <objectId>133a9c4a-4071-40b7-bc7f-c29dbec3269e</objectId>
        <status>Operational</status>
@@ -591,7 +591,7 @@
        <reloadedLoad>1</reloadedLoad>
       </TorpedoMountStatusRecord>
       <TorpedoMountStatusRecord>
-       <mountRecordId>87ec94bc-6bbf-410e-8508-48454a5ad00e</mountRecordId>
+       <mountRecordId>f903a7a1-85da-5b34-a804-30aa616efee0</mountRecordId>
        <subStates />
        <objectId>6e58ca06-3d9d-41ba-918e-94898de0f60c</objectId>
        <status>Operational</status>

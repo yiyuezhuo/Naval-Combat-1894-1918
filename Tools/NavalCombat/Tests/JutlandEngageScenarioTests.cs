@@ -1,3 +1,4 @@
+using NavalCombat.Application;
 using NavalCombatCore;
 
 namespace NavalCombat.Tests;
@@ -5,6 +6,38 @@ namespace NavalCombat.Tests;
 public sealed class JutlandEngageScenarioTests
 {
     const string Scenario = "WWH - Jutland - The Battle Fleets Engage.scen.xml";
+
+    [Theory]
+    [InlineData(Scenario)]
+    [InlineData("WWH - Jutland - The Run to the South.scen.xml")]
+    public void AllJutlandClassesUseAuthoredLayouts(string scenario)
+    {
+        var ships = ScenarioFixture.LoadSession(scenario).GameState.shipLogsOnMapOrDestroyed.ToList();
+        Assert.NotEmpty(ships);
+        foreach (var ship in ships.Select(log => log.shipClass).Distinct())
+        {
+            var g = ship.graphicParameters;
+            Assert.True(g?.replaceStructures == true, ship.name.english);
+            Assert.NotEmpty(g.hullHalfOutline);
+            var layout = ShipGraphicLayoutBuilder.Build(ShipClassPlaceholderRenderAdapter.CreateRenderInput(ship));
+            Assert.Empty(layout.Warnings);
+            Assert.Contains(layout.Parts, p => p.StructureId == g.mainBridgeId);
+            Assert.All(layout.Parts.Where(p => p.Kind == ShipGraphicPartKind.Gun),
+                p => Assert.True(p.AuthoredRestAngle, ship.name.english));
+        }
+        foreach (var log in ships)
+        {
+            int? stacks = log.namedShip.name.english switch
+            {
+                "Moon" or "Morning Star" or "Mounsey" or "Nerissa" => 2,
+                "Michael" or "Milbrook" or "Minion" or "Munster" => 3,
+                _ => null
+            };
+            if (stacks.HasValue)
+                Assert.Equal(stacks.Value, log.shipClass.graphicParameters.structures.Count(
+                    s => s.kind == ShipGraphicPartKind.Funnel));
+        }
+    }
 
     [Fact]
     public void HistoricalStartingDamageAndExpenditureSurviveLoadingAndStepping()

@@ -6,6 +6,32 @@
   <namedShipsPath>NamedShips.xml</namedShipsPath>
  </streamingAssetReference>
  <navalGameState>
+  <leaderAppointments>
+   <LeaderAppointment>
+    <leaderObjectId>b06c5673-e679-4671-aa13-9e6bfb97bb5d</leaderObjectId>
+    <commandObjectId>db7827d9-6b82-4125-bd24-c857bffc5ccf</commandObjectId>
+    <post>Commander</post>
+    <shipObjectId>729b2768-87d1-4a8d-9f14-92c9bbf9fd07</shipObjectId>
+   </LeaderAppointment>
+   <LeaderAppointment>
+    <leaderObjectId>b06c5673-e679-4671-aa13-9e6bfb97bb5d</leaderObjectId>
+    <commandObjectId>f759bb09-3011-477f-a132-148c522ef7d1</commandObjectId>
+    <post>Commander</post>
+    <shipObjectId>729b2768-87d1-4a8d-9f14-92c9bbf9fd07</shipObjectId>
+   </LeaderAppointment>
+   <LeaderAppointment>
+    <leaderObjectId>b06c5673-e679-4671-aa13-9e6bfb97bb5d</leaderObjectId>
+    <commandObjectId>85ced11c-5673-4e61-a508-976f7439a109</commandObjectId>
+    <post>Commander</post>
+    <shipObjectId>729b2768-87d1-4a8d-9f14-92c9bbf9fd07</shipObjectId>
+   </LeaderAppointment>
+   <LeaderAppointment>
+    <leaderObjectId>d03cc3f1-4ede-4b12-80d0-9443331b9645</leaderObjectId>
+    <commandObjectId>5f97bf7e-85d7-4ab8-a0e6-32f4357433ff</commandObjectId>
+    <post>Commander</post>
+    <shipObjectId>875cc95d-f832-4cea-b76d-3730ae0b3bfe</shipObjectId>
+   </LeaderAppointment>
+  </leaderAppointments>
   <leadersBuiltin>false</leadersBuiltin>
   <shipClassesBuiltin>false</shipClassesBuiltin>
   <namedShipsBuiltin>false</namedShipsBuiltin>

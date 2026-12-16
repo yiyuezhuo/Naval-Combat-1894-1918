@@ -6,6 +6,26 @@
   <namedShipsPath>NamedShips.xml</namedShipsPath>
  </streamingAssetReference>
  <navalGameState>
+  <leaderAppointments>
+   <LeaderAppointment>
+    <leaderObjectId>dd09a700-93ff-4be0-b68e-06922f8d0098</leaderObjectId>
+    <commandObjectId>66141764-9969-4834-9015-d560027e4fcf</commandObjectId>
+    <post>Commander</post>
+    <shipObjectId>40e81c31-4eb7-47a0-b42b-c4a5af882b94</shipObjectId>
+   </LeaderAppointment>
+   <LeaderAppointment>
+    <leaderObjectId>dd09a700-93ff-4be0-b68e-06922f8d0098</leaderObjectId>
+    <commandObjectId>78d09850-2b42-473c-bce3-a50ceefa1e81</commandObjectId>
+    <post>Commander</post>
+    <shipObjectId>40e81c31-4eb7-47a0-b42b-c4a5af882b94</shipObjectId>
+   </LeaderAppointment>
+   <LeaderAppointment>
+    <leaderObjectId>dd09a700-93ff-4be0-b68e-06922f8d0098</leaderObjectId>
+    <commandObjectId>40e81c31-4eb7-47a0-b42b-c4a5af882b94</commandObjectId>
+    <post>Captain</post>
+    <shipObjectId>40e81c31-4eb7-47a0-b42b-c4a5af882b94</shipObjectId>
+   </LeaderAppointment>
+  </leaderAppointments>
   <leadersBuiltin>false</leadersBuiltin>
   <shipClassesBuiltin>false</shipClassesBuiltin>
   <namedShipsBuiltin>false</namedShipsBuiltin>

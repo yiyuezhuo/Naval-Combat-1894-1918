@@ -29,6 +29,9 @@
     <None Include="../../../Assets/StreamingAssets/NavalCombat\*.xml"
           Link="TestData\%(Filename)%(Extension)"
           CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../../Assets/NavalCombat/Runtime/Resources/Naval/ScenarioCatalog.json"
+          Link="TestData\ScenarioCatalog.json"
+          CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>
