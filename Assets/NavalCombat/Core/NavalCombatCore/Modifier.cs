@@ -141,26 +141,11 @@ namespace NavalCombatCore
         {
             get
             {
-                if (UsesDamageControlAllocation)
-                {
-                    var shipLog = EntityManager.Instance.GetParent<ShipLog>(this);
-                    if (shipLog != null)
-                    {
-                        var damageControlModifiers = shipLog.GetSubStates<IDamageControlModifier>().ToList();
-
-                        if (damageControlModifiers.Any(m => m.IsDamageControlBlocked()))
-                            return false;
-
-                        if (lifeCycle == StateLifeCycle.ShipboardFire &&
-                                damageControlModifiers.Any(m => m.IsFightingFireBlocked()))
-                            return false;
-
-                        if (IsBatteryRelated() && damageControlModifiers.Any(m => m.IsBatteryDamageControlBlock()))
-                            return false;
-                    }
-                    return true;
-                }
-                return false;
+                if (!UsesDamageControlAllocation) return false;
+                var blocks = EntityManager.Instance.GetParent<ShipLog>(this)?.CurrentDamageControlBlocks ?? DamageControlBlocks.None;
+                return (blocks & DamageControlBlocks.AllWork) == 0
+                    && (lifeCycle != StateLifeCycle.ShipboardFire || (blocks & DamageControlBlocks.Firefighting) == 0)
+                    && ((blocks & DamageControlBlocks.BatteryWork) == 0 || !IsBatteryRelated());
             }
         }
 
@@ -169,8 +154,7 @@ namespace NavalCombatCore
         public virtual double GetDamageControlPriorityCoef() => 1;
         public virtual double GetDamageControlPriority()
         {
-            if (!damageControllable)
-                return 0;
+            if (!damageControllable) return 0;
             if (lifeCycle == StateLifeCycle.ShipboardFire)
             {
                 return (severity + 100) * GetDamageControlPriorityCoef();
@@ -446,6 +430,9 @@ namespace NavalCombatCore
         bool IsTurnPortBlocked() => false;
         bool IsTurnStarboardBlocked() => false;
     }
+
+    [Flags]
+    internal enum DamageControlBlocks { None = 0, AllWork = 1, Firefighting = 2, BatteryWork = 4 }
 
     public interface IDamageControlModifier
     {

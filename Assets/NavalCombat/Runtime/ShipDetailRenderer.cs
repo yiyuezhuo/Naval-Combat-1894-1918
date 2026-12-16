@@ -40,8 +40,7 @@ public static class ShipDetailRenderer
         foreach (var record in input.torpedoMountRecords)
         {
             var mount = torpedoStates.GetValueOrDefault(record.objectId ?? "");
-            var canTrain = record.trainable && !(record.mountArcs.Count > 0 && record.mountArcs.All(a => a.CoverageDeg <= 30));
-            record.mountDirectionDeg = canTrain ? GetTargetDirectionRelativeToBow(ship, mount?.GetFiringTarget()) : double.NaN;
+            record.mountDirectionDeg = record.Trainable ? GetTargetDirectionRelativeToBow(ship, mount?.GetFiringTarget()) : double.NaN;
         }
         return input;
     }
@@ -49,13 +48,15 @@ public static class ShipDetailRenderer
     public static Texture2D RenderBitmap(ShipLog ship)
         => RenderBitmap(ship, ShipClassPlaceholderImageRendererCore.RenderLayer.All);
 
-    public static Texture2D RenderClassBitmapFresh(ShipClass shipClass)
+    public static Texture2D RenderClassBitmapFresh(ShipClass shipClass, bool hideFittings=false)
     {
         NavalCombat.Avalonia.Controls.ShipLayoutMesh.Invalidate(shipClass);
-        return RenderClassBitmap(shipClass);
+        return RenderClassBitmap(shipClass,hideFittings);
     }
 
-    public static Texture2D RenderClassBitmap(ShipClass shipClass)
+    public static Texture2D RenderClassBitmap(ShipClass shipClass) => RenderClassBitmap(shipClass,false);
+
+    static Texture2D RenderClassBitmap(ShipClass shipClass,bool hideFittings)
     {
         if (shipClass == null)
             return null;
@@ -67,10 +68,11 @@ public static class ShipDetailRenderer
             mount.mountDirectionDeg = double.NaN;
 
         var settings = CreateSettings(input);
+        settings.hideFittings = hideFittings;
         var image = ShipClassPlaceholderImageRendererCore.Render(
             input,
             settings,
-            ShipClassPlaceholderImageRendererCore.RenderVariant.Preview,
+            ShipClassPlaceholderImageRendererCore.RenderVariant.Blueprint,
             ShipClassPlaceholderImageRendererCore.RenderLayer.All);
         return ToBitmap(image);
     }
@@ -91,7 +93,7 @@ public static class ShipDetailRenderer
         var image = ShipClassPlaceholderImageRendererCore.Render(
             input,
             settings,
-            ShipClassPlaceholderImageRendererCore.RenderVariant.Preview,
+            ShipClassPlaceholderImageRendererCore.RenderVariant.Blueprint,
             layers);
         return ToBitmap(image);
     }
@@ -147,10 +149,5 @@ public static class ShipDetailRenderer
         var (_, bearingDeg) = MeasureStats.Approximation.CalculateDistanceKmAndBearingDeg(ship, target);
         return MeasureUtils.NormalizeAngle(bearingDeg - ship.headingDeg);
     }
-
-    static bool IsSubmerged(TorpedoMountRecord record) =>
-        record.mountArcs != null
-        && record.mountArcs.Count > 0
-        && record.mountArcs.All(arc => arc.CoverageDeg <= 30d);
 
 }

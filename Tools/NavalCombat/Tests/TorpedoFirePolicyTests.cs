@@ -60,7 +60,7 @@ public sealed class TorpedoFirePolicyTests
         {
             mount.status = MountStatus.Operational;
             mount.currentLoad = mount.barrels = 4;
-            mount.MountRecord.mountArcs = [new() { startDeg = 0, CoverageDeg = 360 }];
+            mount.MountRecord.arcOverride = [new() { startDeg = 0, CoverageDeg = 360 }];
             mount.SetFiringTarget(target);
         }
         return (game, ship, target);

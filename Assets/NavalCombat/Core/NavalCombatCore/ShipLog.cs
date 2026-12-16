@@ -189,6 +189,8 @@ namespace NavalCombatCore
         Destroyed // Sunk
     }
 
+    public enum BattleMobility { Mobile, Recoverable, Immobile }
+
     public enum ShipOperationalState // general performance evaluation,
     {
         Operational,
@@ -488,6 +490,8 @@ namespace NavalCombatCore
         // public ShipClass shipClass;
         // public string shipClassObjectId;
         public string namedShipObjectId;
+        [System.ComponentModel.DefaultValue(ShipPaintScheme.Auto)]
+        public ShipPaintScheme paintScheme;
 
         [XmlIgnore]
         NamedShip namedShipCache;
@@ -559,6 +563,8 @@ namespace NavalCombatCore
         public List<RapidFiringStatus> rapidFiringStatus = new();
         public DynamicStatus dynamicStatus = new();
         public SearchLightStatus searchLightHits = new();
+        [System.ComponentModel.DefaultValue(1d)]
+        public double crewDamageControlFactor = 1;
         public int damageControlRatingHits;
         public bool disableDamageInReset;
         // public List<DamageEffectRecord> damageEffectRecords = new(); // TODO: Remove
@@ -1005,7 +1011,7 @@ namespace NavalCombatCore
             if (parentGroup == null)
             {
                 // A ship without a parent group is treated as detached and must rely on ad-hoc local command.
-                yield return DowngradeOperationalSkillForDetached(leader?.navalOperational ?? LeaderSkillLevel.Unknown);
+                yield return DowngradeOperationalSkillForDetached(BattleCaptainSkill(leader?.navalOperational));
                 yield break;
             }
 
@@ -1015,7 +1021,7 @@ namespace NavalCombatCore
                 var group = parentGroup;
                 while (group != null)
                 {
-                    yield return group.leader?.navalOperational ?? LeaderSkillLevel.Unknown;
+                    yield return group.BattleOperationalSkill();
                     group = (group as IShipGroupMember).GetParentGroup();
                 }
             }
@@ -1023,12 +1029,12 @@ namespace NavalCombatCore
             {
                 // Detached ship: captain becomes the first ad-hoc superior (skill downgraded by one level),
                 // and the original formation chain moves to the second layer as a detached command friction penalty.
-                yield return DowngradeOperationalSkillForDetached(leader?.navalOperational ?? LeaderSkillLevel.Unknown);
+                yield return DowngradeOperationalSkillForDetached(BattleCaptainSkill(leader?.navalOperational));
 
                 var group = parentGroup;
                 while (group != null)
                 {
-                    yield return group.leader?.navalOperational ?? LeaderSkillLevel.Unknown;
+                    yield return group.BattleOperationalSkill();
                     group = (group as IShipGroupMember).GetParentGroup();
                 }
             }
@@ -1036,7 +1042,7 @@ namespace NavalCombatCore
 
         double GetIndependentResponseCoef()
         {
-            if (!CoreParameter.Instance.enableLeaderRuleVariant)
+            if (BattleLeaderRules.Current == LeaderRuleMode.None)
                 return 1d;
             if (GetEffectiveControlMode() != ControlMode.Independent)
                 return 1d;
@@ -1064,14 +1070,15 @@ namespace NavalCombatCore
 
         public double GetLeaderNavalTacticalOffsetForCrewQualityDisplay()
         {
-            if (!CoreParameter.Instance.enableLeaderRuleVariant)
+            if (BattleLeaderRules.Current == LeaderRuleMode.None)
                 return 0d;
-            return GetCrewQualityFloatVariantOffset(leader);
+            return BattleLeaderRules.Current == LeaderRuleMode.Enhanced ? EnhancedTacticalTier() : GetCrewQualityFloatVariantOffset(leader);
         }
 
         public LeaderSkillLevel GetLeaderNavalTacticalLevelForDisplay()
         {
-            return NormalizeLeaderSkillLevelForVariant(leader?.navalTactical ?? LeaderSkillLevel.Unknown);
+            return BattleLeaderRules.Current == LeaderRuleMode.Enhanced ? BattleCaptainSkill(leader?.navalTactical)
+                : NormalizeLeaderSkillLevelForVariant(leader?.navalTactical ?? LeaderSkillLevel.Unknown);
         }
 
         public string DescribeDetail()
@@ -1835,7 +1842,37 @@ namespace NavalCombatCore
             return projectedRoute[^1].latLon;
         }
 
-        public double GetMaxSpeedKnots() // cache in context?
+        public double GetMaxSpeedKnots() => CalculateMaxSpeed(false);
+
+        public BattleMobility GetBattleMobility()
+        {
+            if (GetMaxSpeedKnots() > 0) return BattleMobility.Mobile;
+            return CalculateMaxSpeed(true) > 0 ? BattleMobility.Recoverable : BattleMobility.Immobile;
+        }
+
+        public bool CountsAsOperationalFleetMember() =>
+            mapState == MapState.Deployed && operationalState == ShipOperationalState.Operational
+            && (IsLandBattery() ? isLandTarget : GetBattleMobility() != BattleMobility.Immobile);
+
+        static bool CanClearSpeedPenalty(object modifier)
+        {
+            if (modifier is not SubState state) return false;
+            if (state is FeedwaterPumpDamaged pump && pump.restorePropulsionPercentage > 0) return true;
+            if (state.lifeCycle == StateLifeCycle.Dependent)
+            {
+                var visited = new HashSet<SubState>();
+                while (state.lifeCycle == StateLifeCycle.Dependent)
+                {
+                    if (!visited.Add(state)) return false;
+                    state = EntityManager.Instance.Get<SubState>(state.dependentObjectId);
+                    if (state == null) return true;
+                }
+            }
+            return state.lifeCycle != StateLifeCycle.Permanent
+                && (state.lifeCycle != StateLifeCycle.DieRollPassed || state.dieRollThreshold > 0);
+        }
+
+        double CalculateMaxSpeed(bool projectRecovery)
         {
             if (shipClass == null || operationalState != ShipOperationalState.Operational)
                 return 0;
@@ -1844,7 +1881,12 @@ namespace NavalCombatCore
 
             var maxSpeedKnots = shipClass.speedKnots + dynamicStatus.maxSpeedKnotsOffset;
 
-            var modifiers = GetSubStates<IDynamicModifier>().ToList();
+            IEnumerable<T> SpeedModifiers<T>()
+            {
+                var active = GetSubStates<T>();
+                return projectRecovery ? active.Where(m => !CanClearSpeedPenalty(m)) : active;
+            }
+            var modifiers = SpeedModifiers<IDynamicModifier>().ToList();
             if (modifiers.Count > 0)
             {
                 var coef = modifiers.Select(m => m.GetMaxSpeedKnotCoef()).Min();
@@ -1856,11 +1898,11 @@ namespace NavalCombatCore
             var propulsionUpperLimit = shipClass.speedKnotsPropulsionShaftLevels.ElementAtOrDefault(dynamicStatus.propulsionShaftHits);
             maxSpeedKnots = Math.Min(maxSpeedKnots, propulsionUpperLimit);
 
-            var engineRoomHits = dynamicStatus.engineRoomHits + dynamicStatus.engineRoomFloodingHits + GetSubStates<IEngineRoomHitModifier>().Select(m => m.GetEngineRoomHitOffset()).DefaultIfEmpty(0).Sum();
+            var engineRoomHits = dynamicStatus.engineRoomHits + dynamicStatus.engineRoomFloodingHits + SpeedModifiers<IEngineRoomHitModifier>().Select(m => m.GetEngineRoomHitOffset()).DefaultIfEmpty(0).Sum();
             var engineUpperLimit = shipClass.speedKnotsEngineRoomsLevels.ElementAtOrDefault(engineRoomHits);
             maxSpeedKnots = Math.Min(maxSpeedKnots, engineUpperLimit);
 
-            var boilerRoomHits = dynamicStatus.boilerRoomHits + dynamicStatus.boilerRoomFloodingHits + GetSubStates<IBoilerRoomHitModifier>().Select(m => m.GetBoilerRoomHitOffset()).DefaultIfEmpty(0).Sum();
+            var boilerRoomHits = dynamicStatus.boilerRoomHits + dynamicStatus.boilerRoomFloodingHits + SpeedModifiers<IBoilerRoomHitModifier>().Select(m => m.GetBoilerRoomHitOffset()).DefaultIfEmpty(0).Sum();
             var boilerUpperLimit = shipClass.speedKnotsBoilerRooms.ElementAtOrDefault(boilerRoomHits); // default => 0 => Upper Limit => 0 (not movable)
             maxSpeedKnots = Math.Min(maxSpeedKnots, boilerUpperLimit);
 
@@ -2103,53 +2145,81 @@ namespace NavalCombatCore
             }
         }
 
+        public double EffectiveDamageControlRating => GetDamageControlRating() * crewDamageControlFactor * (1 + .2 * EnhancedTacticalTier());
+
         public int GetDamageControlRating()
         {
             var modOffset = GetSubStates<IDamageControlModifier>().Select(m => m.GetDamageControlRatingOffset()).DefaultIfEmpty(0).Sum();
             return Math.Max(0, (shipClass?.damageControlRatingUnmodified ?? 0) - damageControlRatingHits + modOffset);
         }
 
+        DamageControlBlocks? allocationBlocks;
+        internal DamageControlBlocks CurrentDamageControlBlocks => allocationBlocks ?? GetDamageControlBlocks();
+
+        DamageControlBlocks GetDamageControlBlocks()
+        {
+            var blocks = DamageControlBlocks.None;
+            foreach (var modifier in GetSubStates<IDamageControlModifier>())
+            {
+                if (modifier.IsDamageControlBlocked()) return DamageControlBlocks.AllWork;
+                if (modifier.IsFightingFireBlocked()) blocks |= DamageControlBlocks.Firefighting;
+                if (modifier.IsBatteryDamageControlBlock()) blocks |= DamageControlBlocks.BatteryWork;
+            }
+            return blocks;
+        }
+
         public void DamageControlAssetAllocation()
         {
-            // Damage Control Rating Allocation
-
-            // Priority
-            // 1. Shipboard fire (high to low)
-            // 2. Low Severity Modifiers (low to high (multiplied by priority))
-            // 3. Other Damage Controllable
-
-            var damageControllableSubStates = GetSubStatesDownward().Where(s => s.damageControllable).ToList();
-
-            // TODO: Doctrine should provide `reset all`, `not reset and allocate remain DCR`, and `not automate anything` mode.
-            // Reset DCA states
-            foreach (var subState in damageControllableSubStates)
+            var candidates = new List<(SubState state, double priority)>();
+            allocationBlocks = GetDamageControlBlocks();
+            try
             {
-                subState.damageControlApplied = false;
+                foreach (var state in GetSubStatesDownward())
+                {
+                    if (!state.damageControllable) continue;
+                    state.damageControlApplied = false;
+                    candidates.Add((state, state.GetDamageControlPriority()));
+                }
             }
-
-            damageControllableSubStates.Sort((left, right) => -left.GetDamageControlPriority().CompareTo(right.GetDamageControlPriority()));
-            var n = Math.Min(GetDamageControlRating(), damageControllableSubStates.Count);
+            finally
+            {
+                allocationBlocks = null;
+            }
+            candidates.Sort((left, right) => right.priority.CompareTo(left.priority));
+            double capacity = EffectiveDamageControlRating;
+            int whole = (int)capacity;
+            if (capacity > whole && RandomUtils.rand.NextDouble() < capacity - whole) whole++;
+            var n = Math.Min(whole, candidates.Count);
             for (int i = 0; i < n; i++)
             {
-                damageControllableSubStates[i].damageControlApplied = true;
+                candidates[i].state.damageControlApplied = true;
             }
+        }
+
+        bool TrySinkFromStructuralDamage()
+        {
+            if (mapState != MapState.Deployed || !NavalGameState.Instance.scenarioState.sinkOnStructuralDamage
+                || IsLandBattery() || shipClass.damagePoint <= 0 || damagePoint + pendingDamagePoint <= 10d * shipClass.damagePoint)
+                return false;
+
+            damagePoint += pendingDamagePoint;
+            pendingDamagePoint = 0;
+            mapState = MapState.Destroyed;
+            AddStringLog(Localize("Sunk due to structural damage (>1000% damage)"));
+            return true;
         }
 
         public override void StepDamageResolution(double deltaSeconds)
         {
-            // if (damagePoint > shipClass.damagePoint) // TODO: Temp workaround, this will be replaced with DE based implementation. 
-            // {
-            //     mapState = MapState.Destroyed;
-            //     var logger = ServiceLocator.Get<ILoggerService>();
-            //     logger.LogWarning($"{namedShip.name.GetMergedName()} ({objectId}) is destroyed");
-            // }
-
+            // Also handles existing saves that are already beyond the limit.
+            if (TrySinkFromStructuralDamage()) return;
             DamageControlAssetAllocation();
 
             // Damage Resolution
 
             // Step DE attached to this object and broadcast to sub-objects.
             base.StepDamageResolution(deltaSeconds);
+            if (TrySinkFromStructuralDamage()) return;
 
             // Damage Effects from Crossing Damage Tier (possibly sinking caused)
             var p1 = damagePoint / Math.Max(1, shipClass.damagePoint);

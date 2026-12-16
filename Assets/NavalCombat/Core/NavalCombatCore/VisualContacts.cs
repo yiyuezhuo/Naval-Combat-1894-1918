@@ -52,6 +52,7 @@ public partial class NavalGameState
         {
             if (!observer.ship.IsOnMap()) continue;
             var light = observer.sun.GetDayNightLevel();
+            bool noMoonlight = light == DayNightLevel.Night && !scenarioState.HasMoonlightAt(observer.ship.position);
             foreach (var target in ships)
             {
                 if (observer.side == target.side) continue;
@@ -63,7 +64,7 @@ public partial class NavalGameState
                     silhouette = NavalUtils.GetDawnDuskFireControlOffset(target.sun, bearing) > 0;
                 }
                 var yards = RuleChart.GetVisibilityRangeYards(observer.size, target.size, scenarioState.visibility,
-                    light, !scenarioState.hasMoonlight, silhouette, searchVesselIsNotAWarship: observer.civilian,
+                    light, noMoonlight, silhouette, searchVesselIsNotAWarship: observer.civilian,
                     searchVesselSpeedKnots: observer.ship.speedKnots, targetSpeedKnots: target.ship.speedKnots);
                 var a = observer.ship.position;
                 var b = target.ship.position;

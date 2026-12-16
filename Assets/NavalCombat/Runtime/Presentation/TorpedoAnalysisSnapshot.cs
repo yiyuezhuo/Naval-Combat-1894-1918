@@ -29,7 +29,7 @@ public sealed record TorpedoAnalysisSnapshot(string ShooterName, DateTime Time, 
             for (var i = 0; i < shooter.torpedoSectorStatus.mountStatus.Count; i++)
             {
                 var mount = shooter.torpedoSectorStatus.mountStatus[i];
-                var arcs = mount.MountRecord.mountArcs.Select(a => (a.startDeg, a.CoverageDeg)).ToArray();
+                var arcs = mount.MountRecord.EffectiveArcs.Select(a => (a.startDeg, a.CoverageDeg)).ToArray();
                 foreach (var evaluation in TorpedoFireEvaluation.Evaluate(shooter, target, mount, context))
                     options.Add(new(mount.objectId, i + 1, mount.currentLoad, arcs, evaluation));
             }

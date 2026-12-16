@@ -14,6 +14,8 @@ public static class ShipClassPlaceholderRenderAdapter
             graphicParameters = shipClass.graphicParameters,
             name = shipClass.name?.GetMergedName() ?? shipClass.name?.english ?? "ShipClass",
             type = ToPlaceholderShipType(shipClass.type),
+            referenceYear = shipClass.referenceYear,
+            extraShipType = shipClass.extraShipType,
             displacementTons = shipClass.displacementTons,
             lengthFoot = shipClass.lengthFoot,
             beamFoot = shipClass.beamFoot,
@@ -51,14 +53,14 @@ public static class ShipClassPlaceholderRenderAdapter
         return new PlaceholderMountRenderRecord
         {
             objectId = record.objectId,
-            casemate = record.mountArcsPattern == MountArcsPattern.Casemate,
-            fixedMount = record is GunMountRecord { mountType: GunMountType.FixedMlrBlr },
+            superfiresOverMountId = (record as GunMountRecord)?.superfiresOverMountId,
+            gunMounting = (record as GunMountRecord)?.gunMounting ?? GunMounting.TurretOrGunMount,
             mountLocation = ToPlaceholderMountLocation(record.mountLocation),
             barrels = record.barrels,
 
-            trainable = record is TorpedoMountRecord { trainable: true },
+            torpedoMounting = (record as TorpedoMountRecord)?.torpedoMounting ?? TorpedoMounting.Fixed,
             torpedoGraphic = (record as TorpedoMountRecord)?.torpedoGraphic,
-            mountArcs = (record.mountArcs ?? [])
+            mountArcs = record.EffectiveArcs
                 .Select(arc => new PlaceholderMountArcRenderRecord
                 {
                     startDeg = arc.startDeg,

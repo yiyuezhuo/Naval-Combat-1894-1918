@@ -64,64 +64,102 @@ namespace NavalCombatCore
                      !shipLogs.Any(s => s.objectId == appointment.commandObjectId)))
                     throw new InvalidOperationException($"Invalid leader appointment: {appointment.leaderObjectId}, ship {appointment.shipObjectId}");
             }
+            // Scenario appointments replace all inferred posts for that person.
+            var appointed = leaderAppointments.Select(a => a.leaderObjectId).ToHashSet();
+            var stations = new Dictionary<string, ShipLog>();
             foreach (var ship in shipLogs)
             {
                 ship.embarkedLeaders = new List<EmbarkedLeader>();
-                if (ship.leader != null)
-                    ship.embarkedLeaders.Add(new EmbarkedLeader
-                    {
-                        leaderObjectId = ship.leader.objectId,
-                        commandObjectId = ship.objectId,
-                        post = LeaderPost.Captain
-                    });
-            }
-            foreach (var group in shipGroups.OrderBy(group => group.objectId, StringComparer.Ordinal))
-            {
-                if (group.leader == null) continue;
-                var flagship = group.Walk<ShipLog>()
-                    .Where(ship => ship.controlMode == ControlMode.Independent)
-                    .OrderByDescending(ship => ship.shipClass?.displacementTons ?? 0)
-                    .ThenBy(ship => ship.objectId, StringComparer.Ordinal)
-                    .FirstOrDefault();
-                if (flagship == null) continue;
-                flagship.embarkedLeaders.Add(new EmbarkedLeader
+                var captain = ship.leader;
+                if (captain == null || appointed.Contains(captain.objectId)) continue;
+                stations.TryAdd(captain.objectId, ship);
+                ship.embarkedLeaders.Add(new EmbarkedLeader
                 {
-                    leaderObjectId = group.leader.objectId,
-                    commandObjectId = group.objectId,
-                    post = LeaderPost.Commander
+                    leaderObjectId = captain.objectId,
+                    commandObjectId = ship.objectId,
+                    post = LeaderPost.Captain
                 });
             }
-            SeparateSuperiorAndSubordinateCommanders();
-            foreach (var appointments in leaderAppointments.GroupBy(a => a.leaderObjectId))
+            foreach (var appointment in leaderAppointments)
             {
-                foreach (var ship in shipLogs)
-                    ship.embarkedLeaders.RemoveAll(e => e.leaderObjectId == appointments.Key);
-                foreach (var appointment in appointments)
-                    shipLogs.Single(s => s.objectId == appointment.shipObjectId).embarkedLeaders.Add(new EmbarkedLeader
-                    {
-                        leaderObjectId = appointment.leaderObjectId,
-                        commandObjectId = appointment.commandObjectId,
-                        post = appointment.post,
-                        title = appointment.title?.Clone(),
-                        displayPriority = appointment.displayPriority
-                    });
+                shipLogs.Single(s => s.objectId == appointment.shipObjectId).embarkedLeaders.Add(new EmbarkedLeader
+                {
+                    leaderObjectId = appointment.leaderObjectId,
+                    commandObjectId = appointment.commandObjectId,
+                    post = appointment.post,
+                    title = appointment.title?.Clone(),
+                    displayPriority = appointment.displayPriority
+                });
             }
+
+            AssignCommanders(appointed, stations);
+            SeparateSuperiorAndSubordinateCommanders(appointed);
             leaderEmbarkationInitialized = true;
         }
 
-        void SeparateSuperiorAndSubordinateCommanders()
+        void AssignCommanders(HashSet<string> appointed, Dictionary<string, ShipLog> stations)
+        {
+            // Visit subordinate formations first so a commander with several posts
+            // retains the station of the more specific command.
+            var flagships = new Dictionary<ShipGroup, ShipLog>();
+            ShipLog ResolveFlagship(ShipGroup group)
+            {
+                if (!flagships.TryAdd(group, null)) return flagships[group];
+                var children = group.GetChildren().ToList();
+                var formations = children.OfType<ShipGroup>().Select(ResolveFlagship).Where(s => s != null);
+                var heads = children.OfType<ShipLog>().Where(s => s.controlMode == ControlMode.Independent)
+                    .OrderByDescending(s => s.shipClass?.displacementTons ?? 0)
+                    .ThenBy(s => s.objectId, StringComparer.Ordinal);
+                // Stable ordering preserves the order of battle between equivalent
+                // formations. Tonnage only breaks ties among directly attached ships.
+                var flagship = formations.Concat(heads).OrderByDescending(FlagshipPriority).FirstOrDefault();
+                flagships[group] = flagship;
+                var leader = group.leader;
+                if (leader == null || appointed.Contains(leader.objectId)) return flagship;
+                if (!stations.TryGetValue(leader.objectId, out var station))
+                {
+                    if (flagship == null) return null;
+                    station = flagship;
+                    stations.Add(leader.objectId, station);
+                }
+                station.embarkedLeaders.Add(new EmbarkedLeader
+                {
+                    leaderObjectId = leader.objectId,
+                    commandObjectId = group.objectId,
+                    post = LeaderPost.Commander
+                });
+                return flagship;
+            }
+            foreach (var group in shipGroups.Where(g => string.IsNullOrEmpty(g.parentObjectId))) ResolveFlagship(group);
+            foreach (var group in shipGroups) ResolveFlagship(group);
+        }
+
+        static int FlagshipPriority(ShipLog ship) => ship.shipClass?.type switch
+        {
+            ShipType.Battleship => 3,
+            ShipType.Battlecruiser => 2,
+            ShipType.ArmoredCruiser => 1,
+            _ => 0
+        };
+
+        void SeparateSuperiorAndSubordinateCommanders(HashSet<string> appointed)
         {
             var moves = new List<(ShipLog source, ShipLog target, EmbarkedLeader entry)>();
             foreach (var ship in shipLogs)
             {
                 var commanders = ship.embarkedLeaders.Where(entry => entry.post == LeaderPost.Commander).ToList();
-                foreach (var entry in commanders)
+                if (commanders.Count < 2) continue;
+                foreach (var posts in commanders.GroupBy(entry => entry.leaderObjectId))
                 {
-                    var command = EntityManager.Instance.Get<ShipGroup>(entry.commandObjectId);
-                    if (command == null || !commanders.Any(other => other.leaderObjectId != entry.leaderObjectId &&
-                        IsSuperiorCommand(other.commandObjectId, command))) continue;
+                    if (appointed.Contains(posts.Key) || ship.leader?.objectId == posts.Key) continue;
+                    var command = posts.OrderByDescending(entry => entry.GetCommandDepth())
+                        .Select(entry => EntityManager.Instance.Get<ShipGroup>(entry.commandObjectId))
+                        .FirstOrDefault(group => group != null && commanders.Any(other => other.leaderObjectId != posts.Key &&
+                            IsSuperiorCommand(other.commandObjectId, group)));
+                    if (command == null) continue;
                     var tail = FindFormationTail(ship, command);
-                    if (tail != ship) moves.Add((ship, tail, entry));
+                    if (tail != ship)
+                        foreach (var entry in posts) moves.Add((ship, tail, entry));
                 }
             }
             foreach (var move in moves)

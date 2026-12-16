@@ -288,7 +288,7 @@ public sealed partial class NavalGame
                 ? int.MaxValue
                 : Math.Max(0, record.reloadLimit - mount.reloadedLoad);
             var loadingTubes = Math.Min(reloadLimit, Math.Min(requested, ship.torpedoSectorStatus.ammunition));
-            var remaining = Math.Max(0, (int)Math.Ceiling(360d - mount.reloadingSeconds));
+            var remaining = Math.Max(0, (int)Math.Ceiling(ship.TorpedoReloadSeconds() - mount.reloadingSeconds));
             for (var tube = 0; tube < loadingTubes; tube++)
                 reloads.Add(remaining);
         }

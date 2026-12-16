@@ -22,6 +22,15 @@ public enum BattleParticipationMode
     Observer
 }
 
+public enum BattleEndCause
+{
+    None,
+    Manual,
+    TimeLimit,
+    FleetMobility,
+    Disengagement
+}
+
 public enum SimulationSpeed
 {
     Paused = 0,
@@ -29,7 +38,8 @@ public enum SimulationSpeed
     Fast = 5,
     VeryFast = 20,
     Maximum = 60,
-    Extreme = 120
+    Extreme = 120,
+    Accelerated = 480
 }
 
 public enum DoctrineDomain
@@ -55,6 +65,12 @@ public sealed class BattleSession
     readonly List<GunneryShotResolvedEvent> pendingGunneryShots = [];
     readonly List<TorpedoLaunchedEvent> pendingTorpedoLaunches = [];
     double accumulatedSimulationSeconds;
+    // A renderer only needs the pair bracketing the last step, even in a catch-up frame.
+    public event Action BeforeLastStep;
+    bool hasStepInterval;
+    public double StepFraction => hasStepInterval && Phase == BattlePhase.Running
+        ? Math.Clamp(accumulatedSimulationSeconds, 0d, 1d) : 1d;
+    int timedSecondsRemaining;
 
     public BattleSession(IScenarioDataSource scenarioDataSource)
     {
@@ -82,6 +98,11 @@ public sealed class BattleSession
     public string ErrorMessage { get; private set; }
     public string ErrorDetails { get; private set; }
     public string EndReason { get; private set; }
+    public BattleEndCause EndCause { get; private set; }
+    string pendingMobilitySituation;
+    public bool AwaitingMobilityDecision => pendingMobilitySituation != null;
+    readonly List<(ShipLog ship, ShipLog enemy, double yards)> immobileShipLosses = new();
+    public IReadOnlyList<(ShipLog ship, ShipLog enemy, double yards)> ImmobileShipLosses => immobileShipLosses;
     public VictoryStatus Victory { get; private set; }
     public event Action Changed;
     public event Action<IReadOnlyList<GunneryShotResolvedEvent>, SimulationSpeed> GunneryShotsResolved;
@@ -134,11 +155,8 @@ public sealed class BattleSession
         PlayerRootGroupId = null;
         PlayerCommandObjectId = null;
         SelectedObjectId = null;
-        accumulatedSimulationSeconds = 0;
         Speed = SimulationSpeed.Paused;
         LastNonPausedSpeed = null;
-        EndReason = null;
-        Victory = null;
         ErrorMessage = null;
         ErrorDetails = null;
         Phase = BattlePhase.Briefing;
@@ -179,6 +197,7 @@ public sealed class BattleSession
         Speed = SimulationSpeed.Paused;
         LastNonPausedSpeed = null;
         GameState.InitializeLeaderEmbarkation();
+        GameState.PrepareLeaderInfluence();
         Phase = BattlePhase.Running;
         NotifyChanged();
     }
@@ -213,6 +232,7 @@ public sealed class BattleSession
         Speed = SimulationSpeed.Paused;
         LastNonPausedSpeed = null;
         GameState.InitializeLeaderEmbarkation();
+        GameState.PrepareLeaderInfluence();
         Phase = BattlePhase.Running;
         NotifyChanged();
     }
@@ -236,6 +256,7 @@ public sealed class BattleSession
         Speed = SimulationSpeed.Paused;
         LastNonPausedSpeed = null;
         GameState.InitializeLeaderEmbarkation();
+        GameState.PrepareLeaderInfluence();
         Phase = BattlePhase.Running;
         NotifyChanged();
     }
@@ -247,15 +268,44 @@ public sealed class BattleSession
         SetDoctrineValue(member.doctrine.searchlightAutomaticType, DoctrineSetting.Automatic);
     }
 
+    public void DelegateToAi()
+    {
+        if (Phase != BattlePhase.Running || AwaitingMobilityDecision) return;
+        if (PlayerCommandObjectId != null)
+        {
+            var command = EntityManager.Instance.Get<IShipGroupMember>(PlayerCommandObjectId);
+            if (command == null) return;
+            SetAllAiDoctrine(command);
+            if (command is ShipGroup group)
+                foreach (var member in group.Walk<IShipGroupMember>())
+                {
+                    SetDoctrineValue(member.doctrine.maneuverAutomaticType, DoctrineSetting.Inherited);
+                    SetDoctrineValue(member.doctrine.fireAutomaticType, DoctrineSetting.Inherited);
+                    SetDoctrineValue(member.doctrine.searchlightAutomaticType, DoctrineSetting.Inherited);
+                }
+        }
+        SetSimulationSpeed(SimulationSpeed.Accelerated);
+    }
+
     public void SetSimulationSpeed(SimulationSpeed speed)
     {
-        if (Phase != BattlePhase.Running)
+        if (Phase != BattlePhase.Running || AwaitingMobilityDecision)
             return;
+        timedSecondsRemaining = 0;
         if (speed != SimulationSpeed.Paused)
             LastNonPausedSpeed = speed;
         Speed = speed;
-        accumulatedSimulationSeconds = 0;
+        // Preserve the displayed fraction across pause/resume and speed changes.
+        accumulatedSimulationSeconds = Math.Min(1d, accumulatedSimulationSeconds);
         NotifyChanged();
+    }
+
+    public void RunForMinutes(int minutes)
+    {
+        if (minutes < 1 || minutes > 9 || Phase != BattlePhase.Running) return;
+        SetSimulationSpeed(Speed == SimulationSpeed.Paused
+            ? LastNonPausedSpeed ?? SimulationSpeed.Maximum : Speed);
+        timedSecondsRemaining = minutes * 60;
     }
 
     public void TogglePause()
@@ -273,7 +323,7 @@ public sealed class BattleSession
             return true;
         if (Phase != BattlePhase.Running || GameState == null)
             return false;
-        EndBattle(string.IsNullOrWhiteSpace(reason) ? "Action concluded." : reason);
+        EndBattle(BattleEndCause.Manual, string.IsNullOrWhiteSpace(reason) ? "Action concluded." : reason);
         NotifyChanged();
         return true;
     }
@@ -285,6 +335,8 @@ public sealed class BattleSession
 
         accumulatedSimulationSeconds += Math.Max(0, wallSeconds) * (int)Speed;
         var steps = Math.Min(60, (int)Math.Floor(accumulatedSimulationSeconds));
+        if (timedSecondsRemaining > 0)
+            steps = Math.Min(steps, timedSecondsRemaining);
         if (steps <= 0)
             return;
 
@@ -294,10 +346,26 @@ public sealed class BattleSession
         {
             for (var i = 0; i < steps && Phase == BattlePhase.Running; i++)
             {
+                if (i == steps - 1) BeforeLastStep?.Invoke();
                 GameState.Step(1d);
-                var reason = GetAutoEndReason();
-                if (reason != null)
-                    EndBattle(reason);
+                hasStepInterval = true;
+                var (cause, reason) = GetAutoEndReason();
+                if (cause == BattleEndCause.FleetMobility)
+                {
+                    Speed = SimulationSpeed.Paused;
+                    accumulatedSimulationSeconds = 0;
+                    hasStepInterval = false;
+                    break;
+                }
+                if (cause != BattleEndCause.None)
+                    EndBattle(cause, reason);
+                else if (timedSecondsRemaining > 0 && --timedSecondsRemaining == 0)
+                {
+                    Speed = SimulationSpeed.Paused;
+                    accumulatedSimulationSeconds = 0;
+                    hasStepInterval = false;
+                    break;
+                }
             }
         }
         catch (Exception ex)
@@ -756,23 +824,32 @@ public sealed class BattleSession
         value.value = setting == DoctrineSetting.Automatic ? AutomaticType.Automatic : AutomaticType.Manual;
     }
 
-    string GetAutoEndReason()
+    (BattleEndCause cause, string reason) GetAutoEndReason()
     {
         var state = GameState.scenarioState;
         if (state.hasEndDateTime && state.dateTime >= state.endDateTime)
-            return "The scenario end time has been reached.";
+            return (BattleEndCause.TimeLimit, "The scenario end time has been reached.");
 
         var operationalRoots = GetOperationalRootGroups();
-        if (!state.disableFirstRemainOneOperationalFleetPrompt && operationalRoots.Count <= 1)
-            return "Only one operational fleet remains.";
+        if (operationalRoots.Count > 1) state.acknowledgedMobilitySituation = null;
+        else if (!state.disableFirstRemainOneOperationalFleetPrompt)
+        {
+            var remaining = operationalRoots.FirstOrDefault()?.First();
+            var key = remaining == null ? "none" : "fleet:" + (((IShipGroupMember)remaining).GetRootParent()?.objectId ?? remaining.objectId);
+            if (state.acknowledgedMobilitySituation != key)
+            {
+                pendingMobilitySituation = key;
+                return (BattleEndCause.FleetMobility, null);
+            }
+        }
 
         var members = operationalRoots
             .Select(ships => ((IShipGroupMember)ships[0]).GetRootParent())
             .Where(member => member != null)
             .ToList();
         if (GameState.AreOperationalRootGroupsDisengaged(members))
-            return "The opposing fleets have disengaged.";
-        return null;
+            return (BattleEndCause.Disengagement, "The opposing fleets have disengaged.");
+        return (BattleEndCause.None, null);
     }
 
     List<List<ShipLog>> GetOperationalRootGroups()
@@ -793,15 +870,50 @@ public sealed class BattleSession
             .ToList();
     }
 
-    static bool IsOperationalShip(ShipLog ship) => ship != null
-        && ship.mapState == MapState.Deployed
-        && ship.operationalState == ShipOperationalState.Operational
-        && (ship.GetMaxSpeedKnots() > 0 || (ship.IsLandBattery() && ship.isLandTarget));
+    static bool IsOperationalShip(ShipLog ship) => ship?.CountsAsOperationalFleetMember() == true;
 
-    void EndBattle(string reason)
+    public void ResolveMobilityDecision(bool conclude)
+    {
+        if (!AwaitingMobilityDecision) return;
+        GameState.scenarioState.acknowledgedMobilitySituation = pendingMobilitySituation;
+        pendingMobilitySituation = null;
+        if (conclude)
+        {
+            EndBattle(BattleEndCause.FleetMobility, "Fewer than two operational fleets remain.");
+            NotifyChanged();
+        }
+        else SetSimulationSpeed(LastNonPausedSpeed ?? SimulationSpeed.Realtime);
+    }
+
+    static bool IsArmed(ShipClass design) =>
+        design.batteryRecords.Any(b => b.mountLocationRecords.Any(m => m.barrels > 0))
+        || design.rapidFireBatteryRecords.Any(b => b.barrelsLevelPort.FirstOrDefault() > 0 || b.barrelsLevelStarboard.FirstOrDefault() > 0)
+        || design.torpedoSector.mountLocationRecords.Any(m => m.barrels > 0);
+
+    void ResolveImmobileShips()
+    {
+        var deployed = GameState.shipLogs.Where(s => s.mapState == MapState.Deployed && !s.IsLandBattery())
+            .Select(s => (ship: s, fleet: ((IShipGroupMember)s).GetRootParent()?.objectId, mobility: s.GetBattleMobility()))
+            .Where(s => s.fleet != null).ToList();
+        var armed = deployed.Where(s => s.mobility == BattleMobility.Mobile && IsArmed(s.ship.shipClass)).ToList();
+        foreach (var target in deployed.Where(s => s.mobility == BattleMobility.Immobile))
+        {
+            var nearby = armed.Select(a => (a.ship, a.fleet, yards: MeasureStats.Approximation.HaversineDistanceYards(target.ship.position, a.ship.position)))
+                .Where(a => a.yards <= 36_000).ToList();
+            if (nearby.Count == 0 || nearby.Any(a => a.fleet == target.fleet)) continue;
+            var enemy = nearby.OrderBy(a => a.yards).First();
+            target.ship.mapState = MapState.Destroyed;
+            immobileShipLosses.Add((target.ship, enemy.ship, enemy.yards));
+        }
+    }
+
+    void EndBattle(BattleEndCause cause, string reason)
     {
         Speed = SimulationSpeed.Paused;
+        EndCause = cause;
         EndReason = reason;
+        pendingMobilitySituation = null;
+        if (GameState.scenarioState.resolveImmobileShips) ResolveImmobileShips();
         Victory = VictoryStatus.Generate(GameState);
         Phase = BattlePhase.Ended;
     }
@@ -810,13 +922,21 @@ public sealed class BattleSession
 
     void AttachGameState(NavalGameState gameState)
     {
+        accumulatedSimulationSeconds = 0;
+        hasStepInterval = false;
+        timedSecondsRemaining = 0;
         if (GameState != null)
         {
             GameState.GunneryShotResolved -= OnGunneryShotResolved;
             GameState.TorpedoLaunched -= OnTorpedoLaunched;
         }
 
+        pendingMobilitySituation = null;
+        immobileShipLosses.Clear();
         pendingGunneryShots.Clear(); pendingTorpedoLaunches.Clear();
+        EndCause = BattleEndCause.None;
+        EndReason = null;
+        Victory = null;
         GameState = gameState;
         if (GameState != null)
         {

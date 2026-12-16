@@ -16,7 +16,7 @@ public sealed class TorpedoCatalogConsistencyTests
     {
         var input=new ShipClassPlaceholderRenderInput { type=PlaceholderShipType.ArmoredCruiser };
         input.torpedoMountRecords.Add(new PlaceholderMountRenderRecord {
-            objectId="tube",mountLocation=PlaceholderMountLocation.PortMidship,trainable=trainable,
+            objectId="tube",mountLocation=PlaceholderMountLocation.PortMidship,torpedoMounting=trainable ? NavalCombatCore.TorpedoMounting.Trainable : NavalCombatCore.TorpedoMounting.Fixed,
             torpedoGraphic=installation==TorpedoInstallation.Automatic?null:new() {installation=installation}
         });
         var part=ShipGraphicLayoutBuilder.Build(input).Parts.Single(p=>p.MountRecordId=="tube");

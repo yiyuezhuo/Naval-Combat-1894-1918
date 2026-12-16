@@ -392,17 +392,6 @@ namespace NavalCombatCore
                 && !shipLog.IsLandBattery();
         }
 
-        static bool IsSnapshotAutoEndOperationalShip(ShipLog shipLog)
-        {
-            return shipLog != null
-                && shipLog.mapState == MapState.Deployed
-                && shipLog.operationalState == ShipOperationalState.Operational
-                && (
-                    shipLog.GetMaxSpeedKnots() > 0
-                    || (shipLog.IsLandBattery() && shipLog.isLandTarget)
-                );
-        }
-
         static MeasureUtils.LocalProjection BuildHostileProximityProjection(IReadOnlyList<ShipLog> shipLogs)
         {
             var minLat = double.PositiveInfinity;
@@ -432,7 +421,7 @@ namespace NavalCombatCore
             };
 
             var maneuverCandidateShips = shipLogs.Where(IsSnapshotManeuverCandidateShip).ToList();
-            var autoEndOperationalShips = shipLogs.Where(IsSnapshotAutoEndOperationalShip).ToList();
+            var autoEndOperationalShips = shipLogs.Where(ship => ship?.CountsAsOperationalFleetMember() == true).ToList();
             var projectedShips = maneuverCandidateShips
                 .Concat(autoEndOperationalShips)
                 .Where(ship => ship != null)

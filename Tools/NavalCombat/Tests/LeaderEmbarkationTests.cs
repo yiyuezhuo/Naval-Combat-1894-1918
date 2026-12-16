@@ -92,17 +92,21 @@ public sealed class LeaderEmbarkationTests
         var second = state.shipGroups.Single(g => g.name.english == "Second Squadron" && g.parentObjectId == combined.objectId);
         var firstDivision = state.shipGroups.Single(g => g.name.english == "First Division" && g.parentObjectId == first.objectId);
         var secondDivision = state.shipGroups.Single(g => g.name.english == "Second Division" && g.parentObjectId == second.objectId);
-        void Aboard(ShipGroup command, string shipName)
+        void Aboard(ShipGroup command, string namedShipId)
         {
             var ship = Assert.Single(state.shipLogs, s => s.embarkedLeaders.Any(e =>
                 e.post == LeaderPost.Commander && e.commandObjectId == command.objectId));
-            Assert.Equal(shipName, ship.namedShip.name.english);
+            Assert.Equal(namedShipId, ship.namedShipObjectId);
         }
-        Aboard(combined, "Mikasa");
-        Aboard(first, "Mikasa");
-        Aboard(firstDivision, "Nisshin");
-        Aboard(second, "Idzumo");
-        Aboard(secondDivision, "Iwate");
+        const string mikasa = "63b7b57c-04c4-434a-a1d1-7fb4736177a6";
+        const string nisshin = "362b20c0-c7d3-4635-b936-833659468d3b";
+        const string idzumo = "b0f32440-586e-4d54-b34d-b5d473d7a3e4";
+        const string iwate1905 = "a1a27f80-64f5-4c1e-9b40-e9b89bf39a8e";
+        Aboard(combined, mikasa);
+        Aboard(first, mikasa);
+        Aboard(firstDivision, nisshin);
+        Aboard(second, idzumo);
+        Aboard(secondDivision, iwate1905);
     }
 
     [Fact]
@@ -125,8 +129,60 @@ public sealed class LeaderEmbarkationTests
         Assert.DoesNotContain(Ship("Mikasa").embarkedLeaders,e=>e.commandObjectId==Group("First Division").objectId);
         Assert.DoesNotContain(Ship("Idzumo").embarkedLeaders,e=>e.commandObjectId==Group("Second Division").objectId);
         Assert.All(state.shipLogs.Where(s=>s.leader!=null),s=>Assert.Contains(s.embarkedLeaders,e=>e.post==LeaderPost.Captain));
-        Aboard("Russian Forces","Peresviet");Aboard("Battle Squadron","Peresviet");
+        var starck=Group("Russian Forces").leader.objectId;
+        var flagship=Assert.Single(state.shipLogs,s=>s.embarkedLeaders.Any(e=>e.leaderObjectId==starck));
+        Assert.Equal("Petropavlovsk",flagship.namedShip.name.english);
+        Aboard("2nd Sub-Division","Peresviet");
+        Aboard("Russian Forces","Petropavlovsk");Aboard("Battle Squadron","Petropavlovsk");
         Aboard("1st Sub-Division","Petropavlovsk");
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void CombinedPacificFleetUsesFirstBattleDivisionAndKeepsConcurrentPostsTogether(bool useAppointment)
+    {
+        var session = ScenarioFixture.LoadSession("RJS - Six-Six Fleet vs Combined Pacific Fleets.scen.xml");
+        var state = session.GameState;
+        var fleet = state.shipGroups.Single(g => g.name.english == "Combined Pacific Fleet");
+        var petropavlovsk = state.shipLogs.Single(s => s.namedShip.name.english == "Petropavlovsk");
+        Assert.Contains(state.leaderAppointments, a => a.leaderObjectId == fleet.leader.objectId &&
+            a.commandObjectId == fleet.objectId && a.post == LeaderPost.Commander && a.shipObjectId == petropavlovsk.objectId);
+        if (!useAppointment)
+        {
+            state.leaderAppointments.Clear();
+            // List the heavier cruiser squadron first and scramble the flat records.
+            state.shipGroups.Single(g => g.name.english == "First Pacific Fleet").childrenObjectIds.Reverse();
+            state.shipGroups.Reverse();
+        }
+        session.StartBattle(fleet.objectId);
+
+        ShipLog Station(string name, int commandCount)
+        {
+            var id = state.leaders.Single(l => l.name.english == name).objectId;
+            var ship = Assert.Single(state.shipLogs, s => s.embarkedLeaders.Any(e => e.leaderObjectId == id));
+            Assert.Equal(commandCount, ship.embarkedLeaders.Count(e => e.leaderObjectId == id && e.post == LeaderPost.Commander));
+            return ship;
+        }
+        Assert.Same(petropavlovsk, Station("Stepan Makarov", 1));
+        Assert.Same(petropavlovsk, session.GetInitialSelectedShip());
+        Assert.Equal("Peresviet", Station("Wilgelm Vitgeft", 2).namedShip.name.english);
+        Assert.Equal("Rossiya", Station("Karl Jessen", 1).namedShip.name.english);
+    }
+
+    [Fact]
+    public void CaptainRetainsShipWhenAlsoCommandingAFormation()
+    {
+        var state = ScenarioFixture.LoadSession().GameState;
+        var captainShip = state.shipLogs.First(s => s.leader != null && s.controlMode == ControlMode.FollowTarget);
+        var formation = state.shipGroups.Single(g => g.objectId == captainShip.parentObjectId);
+        formation.leaderReference.referenceObjectId = captainShip.leader.objectId;
+        state.InitializeLeaderEmbarkation();
+
+        var station = Assert.Single(state.shipLogs, s => s.embarkedLeaders.Any(e => e.leaderObjectId == captainShip.leader.objectId));
+        Assert.Same(captainShip, station);
+        Assert.Contains(station.embarkedLeaders, e => e.post == LeaderPost.Captain && e.commandObjectId == captainShip.objectId);
+        Assert.Contains(station.embarkedLeaders, e => e.post == LeaderPost.Commander && e.commandObjectId == formation.objectId);
     }
 
     [Fact]

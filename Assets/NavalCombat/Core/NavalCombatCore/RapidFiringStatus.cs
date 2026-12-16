@@ -427,7 +427,7 @@ namespace NavalCombatCore
             {
                 breakdown.dawnDuskOffset = NavalUtils.GetDawnDuskFireControlOffset(targetSunState, stats.observerToTargetTrueBearingRelativeToNorthDeg);
                 if (targetSunState.GetDayNightLevel() == DayNightLevel.Night)
-                    breakdown.nightMoonlightOffset = NavalGameState.Instance.scenarioState.hasMoonlight ? -2 : -4;
+                    breakdown.nightMoonlightOffset = targetIlluminationSup.targetHasMoonlight ? -2 : -4;
             }
 
             breakdown.illuminationOffset = targetIlluminationSup?.fireControlOffset ?? 0;

@@ -107,6 +107,10 @@ namespace NavalCombatCore
         public string parentObjectId { get; set; }
 
         public List<string> childrenObjectIds = new();
+        [System.ComponentModel.DefaultValue(ShipPaintScheme.Auto)]
+        public ShipPaintScheme paintScheme;
+        public List<ShipType> paintShipTypes;
+        public bool ShouldSerializepaintShipTypes() => paintShipTypes?.Count > 0;
 
         public IEnumerable<IShipGroupMember> GetChildren()
         {

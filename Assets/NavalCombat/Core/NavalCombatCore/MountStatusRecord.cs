@@ -340,7 +340,8 @@ namespace NavalCombatCore
             {
                 reloadingSeconds += deltaSeconds;
 
-                while (reloadingSeconds >= 360 && transferred > 0) // 6min torpedo reload time (SK5 & DoB)
+                double reloadTime = platform.TorpedoReloadSeconds();
+                while (reloadingSeconds >= reloadTime && transferred > 0)
                 {
                     requested = barrels - currentLoad;
                     ammunitionCap = platform.torpedoSectorStatus.ammunition;
@@ -350,7 +351,7 @@ namespace NavalCombatCore
                     platform.torpedoSectorStatus.ammunition -= transferred;
                     reloadedLoad += transferred;
 
-                    reloadingSeconds -= 360;
+                    reloadingSeconds -= reloadTime;
                 }
             }
             else
@@ -368,8 +369,9 @@ namespace NavalCombatCore
             var evaluation = TorpedoFireEvaluation.BestEligible(TorpedoFireEvaluation.Evaluate(
                 platform, tgt, this, TorpedoAttackContext.GetCurrentOrCreateTemp()));
             if (evaluation == null) return;
+            double angleError = platform.TorpedoAngleErrorDegrees();
             var firingAngle = MeasureUtils.NormalizeAngle(evaluation.Azimuth
-                + RandomUtils.NextFloat(-torpedoFiringAngleErrorDeg, torpedoFiringAngleErrorDeg));
+                + RandomUtils.NextFloat(-angleError, angleError));
 
             // Launch Torpedo!
             var newTorpedo = new LaunchedTorpedo()
@@ -806,7 +808,7 @@ namespace NavalCombatCore
                 // Moonlight: -2
                 if (targetSunState.GetDayNightLevel() == DayNightLevel.Night)
                 {
-                    breakdown.nightMoonlightOffset = NavalGameState.Instance.scenarioState.hasMoonlight ? -2 : -4;
+                    breakdown.nightMoonlightOffset = targetIlluminationSup.targetHasMoonlight ? -2 : -4;
                 }
             }
 

@@ -47,6 +47,8 @@ public sealed class ShipClassPlaceholderRenderInput
     public ShipGraphicParameters graphicParameters;
     public string name;
     public PlaceholderShipType type;
+    public int referenceYear;
+    public NavalCombatCore.ExtraShipType extraShipType;
     public double displacementTons;
     public double lengthFoot;
     public double beamFoot;
@@ -68,13 +70,16 @@ public sealed class PlaceholderBatteryRenderRecord
 public sealed class PlaceholderMountRenderRecord
 {
     public string objectId;
-    public bool casemate;
-    public bool fixedMount;
+    public string superfiresOverMountId;
+    public NavalCombatCore.GunMounting gunMounting;
+    public bool casemate => gunMounting == NavalCombatCore.GunMounting.Casemate;
+    public bool fixedMount => gunMounting == NavalCombatCore.GunMounting.Fixed;
     public PlaceholderMountLocation mountLocation;
     public int barrels;
 
     public List<PlaceholderMountArcRenderRecord> mountArcs = new();
-    public bool trainable;
+    public NavalCombatCore.TorpedoMounting torpedoMounting;
+    public bool Trainable => torpedoMounting == NavalCombatCore.TorpedoMounting.Trainable;
     public TorpedoGraphicParameters torpedoGraphic;
     public double mountDirectionDeg = double.NaN;
 }
@@ -257,6 +262,7 @@ static class PixelMath
 
 public struct ShipClassPlaceholderImageRenderSettings
 {
+    public bool hideFittings;
     public int canvasWidth;
     public int canvasHeight;
     public int hullPadding;
@@ -280,6 +286,7 @@ public static class ShipClassPlaceholderImageRendererCore
         Preview,
         TopJpg,
         IconPng,
+        Blueprint,
     }
 
     [Flags]
@@ -370,7 +377,10 @@ public static class ShipClassPlaceholderImageRendererCore
                     var a=points[i];var b=points[(i+1)%points.Length];
                     if((a.y<=y && b.y>y)||(b.y<=y && a.y>y))crossings.Add(a.x+(b.x-a.x)*(y-a.y)/(b.y-a.y));
                 }
-                if(crossings.Count>=2)for(var x=Math.Max(0,(int)Math.Ceiling(crossings.Min()));x<=Math.Min(width-1,(int)Math.Floor(crossings.Max()));x++)SetPixel(x,y,color);
+                crossings.Sort();
+                for(int i=1;i<crossings.Count;i+=2)
+                    for(int x=Math.Max(0,(int)Math.Ceiling(crossings[i-1]));x<=Math.Min(width-1,(int)Math.Floor(crossings[i]));x++)
+                        SetPixel(x,y,color);
             }
         }
 
@@ -597,14 +607,17 @@ public static class ShipClassPlaceholderImageRendererCore
                 DrawPhysicalTorpedoMount(canvas,pos,direction,part,shipPixelRect.width/ShipGraphicLayoutBuilder.Dimensions(shipClass).Length,settings.weaponScale,palette.hullOutline,palette.detailFill,palette.torpedoBaseFill);
             else if(part.Kind==ShipGraphicPartKind.Mast)
             {
-                canvas.DrawLine(new(pos.x,pos.y-shipPixelRect.height*part.CrossbarWidth/2),new(pos.x,pos.y+shipPixelRect.height*part.CrossbarWidth/2),Math.Max(2,settings.lineWidth),palette.hullOutline);
+                var offset=part.LongitudinalSlope*part.Height/ShipGraphicLayoutBuilder.Dimensions(shipClass).Length*shipPixelRect.width;
+                if(offset!=0)canvas.DrawLine(pos,new(pos.x+offset,pos.y),Math.Max((int)Math.Ceiling(w),settings.lineWidth),palette.hullOutline);
+                var yardX=pos.x+offset*.7;
+                canvas.DrawLine(new(yardX,pos.y-shipPixelRect.height*part.CrossbarWidth/2),new(yardX,pos.y+shipPixelRect.height*part.CrossbarWidth/2),Math.Max(2,settings.lineWidth),palette.hullOutline);
                 canvas.FillEllipse(pos,Math.Max(2,l/2),Math.Max(2,w/2),palette.hullOutline);
                 if(part.StructureStyle==ShipStructureStyle.TripodMast)
                     foreach(var side in new[]{-1,1})canvas.DrawLine(pos,new(pos.x-Math.Max(part.Length,.1*ShipGraphicLayoutBuilder.Dimensions(shipClass).Beam/ShipGraphicLayoutBuilder.Dimensions(shipClass).Length)*shipPixelRect.width,pos.y+side*Math.Max(part.Width*3,.1)*shipPixelRect.height),settings.lineWidth,palette.hullOutline);
             }
             else if(part.Kind==ShipGraphicPartKind.Funnel)
             {
-                var offset=-Math.Tan(part.RakeDegrees*Math.PI/180)*part.Height/ShipGraphicLayoutBuilder.Dimensions(shipClass).Length*shipPixelRect.width;
+                var offset=part.LongitudinalSlope*part.Height/ShipGraphicLayoutBuilder.Dimensions(shipClass).Length*shipPixelRect.width;
                 for(int i=0;i<=Math.Ceiling(Math.Abs(offset));i++)
                     canvas.FillEllipse(new(pos.x+Math.Sign(offset)*i,pos.y),l/2,w/2,palette.funnelOutline);
                 for(int i=0;i<=Math.Ceiling(Math.Abs(offset));i++)
@@ -612,6 +625,12 @@ public static class ShipClassPlaceholderImageRendererCore
                 var top=new PixelVector2(pos.x+offset,pos.y);
                 canvas.FillEllipse(top,l/2,w/2,palette.funnelOutline);
                 canvas.FillEllipse(top,Math.Max(1,l/2-settings.lineWidth),Math.Max(1,w/2-settings.lineWidth),palette.funnelFill);
+            }
+            else if(part.HalfOutline!=null)
+            {
+                var path=part.Outline().Select(v=>new PixelVector2(pos.x+v.Y*l,pos.y+v.X*w)).ToArray();
+                canvas.FillPolygon(path,palette.detailFill);
+                for(int i=0;i<path.Length;i++)canvas.DrawLine(path[i],path[(i+1)%path.Length],settings.lineWidth,palette.hullOutline);
             }
             else if(part.Kind==ShipGraphicPartKind.Deck)
             {
@@ -631,6 +650,59 @@ public static class ShipClassPlaceholderImageRendererCore
                 for(int i=0;i<polygon.Length;i++)canvas.DrawLine(polygon[i],polygon[(i+1)%polygon.Length],settings.lineWidth,palette.hullOutline);
             }
             else DrawDeckBlock(canvas,new PixelRect(pos.x-l/2,pos.y-w/2,l,w),palette.detailFill,palette.hullOutline,settings.lineWidth);
+            if(!settings.hideFittings && part.Fittings!=null)
+            {
+                var dims=ShipGraphicLayoutBuilder.Dimensions(shipClass);
+                foreach(var f in part.Fittings)
+                {
+                    double radians=f.heading*Math.PI/180,c=Math.Cos(radians),sn=Math.Sin(radians);
+                    PixelVector2 At(double x,double y)=>new(
+                        pos.x+(f.y+y*c-x*sn)*shipPixelRect.width/dims.Length,
+                        pos.y+(f.x+x*c+y*sn)*shipPixelRect.height/dims.Beam);
+                    if(f.IsBoat)
+                    {
+                        var boat=ShipBoatDeck.Hull.Select(v=>At(v.X*f.width,v.Y*f.length)).ToArray();
+                        canvas.FillPolygon(boat,palette.detailFill);
+                        for(int j=0;j<boat.Length;j++)
+                            canvas.DrawLine(boat[j],boat[(j+1)%boat.Length],settings.lineWidth,palette.hullOutline);
+                        if(f.length*shipPixelRect.width/dims.Length>=24)
+                            foreach(var seat in ShipBoatDeck.Seats(f.kind))
+                                canvas.DrawLine(At(-seat.Span*f.width/2,seat.Y*f.length),
+                                    At(seat.Span*f.width/2,seat.Y*f.length),1,palette.hullOutline);
+                        if(f.kind==ShipFittingKind.Launch)canvas.FillEllipse(At(0,.07*f.length),1,1,palette.hullOutline);
+                    }
+                    else if(f.kind is ShipFittingKind.Derrick or ShipFittingKind.Strut)
+                        canvas.DrawLine(At(0,0),At(0,f.length),settings.lineWidth,palette.hullOutline);
+                    else if(f.kind==ShipFittingKind.Helm)
+                        canvas.DrawLine(At(-f.width/2,0),At(f.width/2,0),settings.lineWidth,palette.hullOutline);
+                    else if(f.kind==ShipFittingKind.Ladder)
+                    {
+                        foreach(int sign in new[]{-1,1})
+                            canvas.DrawLine(At(sign*f.width/2,0),At(sign*f.width/2,f.length),1,palette.hullOutline);
+                        for(int i=1;i<=5;i++)
+                            canvas.DrawLine(At(-f.width/2,f.length*i/5),At(f.width/2,f.length*i/5),1,palette.hullOutline);
+                    }
+                    else if(f.kind==ShipFittingKind.PedestalGun)
+                    {
+                        double r=Math.Max(1,f.width*.5*shipPixelRect.height/dims.Beam);
+                        canvas.FillEllipse(At(0,0),r,r,palette.hullOutline);
+                        canvas.DrawLine(At(0,0),At(0,f.length*.84),settings.lineWidth,palette.hullOutline);
+                    }
+                    else if(f.kind==ShipFittingKind.Grille)
+                        canvas.DrawLine(At(-f.width/2,0),At(f.width/2,0),settings.lineWidth,palette.hullOutline);
+                    else if(f.kind==ShipFittingKind.CowlVentilator)
+                    {
+                        var lip=At(0,.72*f.length);
+                        canvas.DrawLine(At(0,0),lip,settings.lineWidth,palette.hullOutline);
+                        canvas.DrawLine(At(-.5*f.width,.72*f.length),At(.5*f.width,.72*f.length),settings.lineWidth,palette.hullOutline);
+                    }
+                    else if(f.kind==ShipFittingKind.Searchlight)
+                    {
+                        double r=Math.Max(1,f.width*.5*shipPixelRect.height/dims.Beam);
+                        canvas.FillEllipse(At(0,0),r,r,palette.hullOutline);
+                    }
+                }
+            }
         }
         if((layers & RenderLayer.WeaponsAndDetails)!=0)
             DrawRapidFireDetails(canvas,shipClass,shipPixelRect,centerY,settings,palette,topEdge,bottomEdge);
@@ -809,7 +881,7 @@ public static class ShipClassPlaceholderImageRendererCore
         var torpedoEntries = (shipClass.torpedoMountRecords ?? new List<PlaceholderMountRenderRecord>())
             .Select((record, index) =>
             {
-                var submerged = IsSubmergedTorpedoRecord(record);
+                var submerged = ShipGraphicLayoutBuilder.IsSubmerged(shipClass.type, record);
                 var baseSize = PixelMath.Clamp(5d + record.barrels * 0.7d, 5d, 11d) * settings.weaponScale * 2d * torpedoVisualScale;
                 return new
                 {
@@ -850,7 +922,7 @@ public static class ShipClassPlaceholderImageRendererCore
                 {
                     var totalMounts = orderedEntries.Sum(entry => 1);
                     var layoutSize = orderedEntries.Max(entry => entry.size);
-                    var keepSideMountsAligned = orderedEntries.Any(entry => entry.record.trainable);
+                    var keepSideMountsAligned = orderedEntries.Any(entry => entry.record.Trainable);
                     var positions = ResolveDeckTorpedoPositions(
                         shipClass.type,
                         group.Key,
@@ -881,7 +953,7 @@ public static class ShipClassPlaceholderImageRendererCore
                 for (var mountIndex = 0; mountIndex < mountPositions.Count; mountIndex++)
                 {
                     var direction = ResolveMountDirection(entry.record);
-                    DrawDeckTorpedoMount(canvas, mountPositions[mountIndex], direction, entry.record.barrels, entry.size, entry.record.trainable, palette.hullOutline, palette.detailFill, palette.torpedoBaseFill);
+                    DrawDeckTorpedoMount(canvas, mountPositions[mountIndex], direction, entry.record.barrels, entry.size, entry.record.Trainable, palette.hullOutline, palette.detailFill, palette.torpedoBaseFill);
                 }
             }
         }
@@ -975,7 +1047,7 @@ public static class ShipClassPlaceholderImageRendererCore
         if (submerged)
             return baseSize;
 
-        if (!record.trainable)
+        if (!record.Trainable)
             return baseSize * 1.55d;
 
         var pixelsPerFoot = EstimatePixelsPerFoot(shipClass, shipPixelRect);
@@ -1170,13 +1242,7 @@ public static class ShipClassPlaceholderImageRendererCore
         return shipType == PlaceholderShipType.Destroyer || shipType == PlaceholderShipType.TorpedoBoat;
     }
 
-    static bool IsSubmergedTorpedoRecord(PlaceholderMountRenderRecord record)
-    {
-        if (record.mountArcs == null || record.mountArcs.Count == 0)
-            return false;
 
-        return record.mountArcs.All(arc => arc.CoverageDeg <= 30d);
-    }
 
     static List<PixelVector2> ResolveSubmergedTorpedoPositions(PlaceholderMountRenderRecord record, double symbolSize, PixelRect shipPixelRect, double centerY, double[] topEdge, double[] bottomEdge, PixelVector2 direction)
     {
@@ -1456,6 +1522,11 @@ public static class ShipClassPlaceholderImageRendererCore
             var across=new PixelVector2(-forward.y,forward.x);
             Polygon(ShipGraphicLayoutBuilder.HousingOutline(part.HousingShape)
                 .Select(v=>pos+across*(v.X*width)+forward*(v.Y*length)).ToArray());
+        }
+        else if(part.Appearance==ShipGunAppearance.HoodedShield)
+        {
+            Polygon([pos-side*(width*.5)-direction*(length*.5),pos+side*(width*.5)-direction*(length*.5),
+                pos+side*(width*.41)+direction*(length*.5),pos-side*(width*.41)+direction*(length*.5)]);
         }
         else if(part.Appearance==ShipGunAppearance.FixedMount)
         {
@@ -1807,6 +1878,21 @@ public static class ShipClassPlaceholderImageRendererCore
     {
         return variant switch
         {
+            // Light linework on dark UI surfaces. Keep export palettes unchanged.
+            RenderVariant.Blueprint => new RenderPalette
+            {
+                background = new RgbaColor(0, 0, 0, 0),
+                hullFill = new RgbaColor(32, 61, 78, 255),
+                hullOutline = new RgbaColor(197, 224, 240, 255),
+                interiorLine = new RgbaColor(154, 188, 209, 255),
+                detailFill = new RgbaColor(25, 46, 63, 255),
+                torpedoBaseFill = new RgbaColor(52, 83, 102, 255),
+                mountFill = new RgbaColor(197, 224, 240, 255),
+                rapidFire = new RgbaColor(178, 209, 225, 255),
+                funnelFill = new RgbaColor(25, 46, 63, 255),
+                funnelOutline = new RgbaColor(197, 224, 240, 255),
+                mastLine = new RgbaColor(178, 209, 225, 255),
+            },
             RenderVariant.TopJpg => new RenderPalette
             {
                 background = new RgbaColor(255, 255, 255, 255),

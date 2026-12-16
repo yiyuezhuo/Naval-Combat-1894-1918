@@ -86,6 +86,7 @@ namespace NavalCombatCore
         {
             public ShipLog target;
             public SunState targetSunState;
+            public bool targetHasMoonlight;
             public int fireControlOffset;
             public bool targetUsingSearchlight;
             public bool targetIlluminatedBySearchlight;
@@ -130,6 +131,8 @@ namespace NavalCombatCore
             {
                 target = target,
                 targetSunState = targetSunState,
+                targetHasMoonlight = targetSunState?.GetDayNightLevel() == DayNightLevel.Night
+                    && NavalGameState.Instance.scenarioState.HasMoonlightAt(target.position),
                 fireControlOffset = illuminationModifier.fireControlOffset,
                 targetUsingSearchlight = illuminationModifier.targetUsingSearchlight,
                 targetIlluminatedBySearchlight = illuminationModifier.targetIlluminatedBySearchlight,

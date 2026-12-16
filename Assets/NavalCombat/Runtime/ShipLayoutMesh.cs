@@ -154,7 +154,7 @@ internal static class ShipLayoutMesh
                         : (NavalMesh.Prepare(raw),Array.Empty<float[]>()));
                     var records=p.Kind==ShipGraphicPartKind.Gun?input.batteryRecords[p.BatteryIndex].mountLocationRecords:input.torpedoMountRecords;
                     var record=records[p.RecordIndex];
-                    weaponBindings.Add((record,record.trainable &&
+                    weaponBindings.Add((record,record.Trainable &&
                         !(record.mountArcs.Count>0 && record.mountArcs.All(a=>a.CoverageDeg<=30))));
                     continue;
                 }

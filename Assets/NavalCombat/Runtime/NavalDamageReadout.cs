@@ -91,7 +91,7 @@ public sealed partial class NavalGame
             var states = ship.GetSubStatesDownward().ToList();
             var controllable = states.Count(state => state.damageControllable);
             var assigned = states.Count(state => state.damageControllable && state.damageControlApplied);
-            return $"{ship.GetDamageControlRating()}/{ship.shipClass.damageControlRatingUnmodified} DCR"
+            return $"{ship.EffectiveDamageControlRating:0.##}/{ship.shipClass.damageControlRatingUnmodified} DCR"
                 + NavalCombatStrings.Text("Ui.Shell.ValueValueAssigned", assigned, controllable);
         }
     }

@@ -33,6 +33,25 @@ namespace NavalCombatCore
         }
     }
 
+    public enum MoonlightMode { Automatic, Moonlit, Moonless }
+
+    public readonly struct MoonState
+    {
+        public readonly double AzimuthDeg, AltitudeDeg, LitFraction, Transmission, Strength;
+
+        public MoonState(double azimuth, double altitude, double fraction, double transmission)
+        {
+            AzimuthDeg = azimuth;
+            AltitudeDeg = altitude;
+            LitFraction = fraction;
+            Transmission = transmission;
+            // Relative illumination for gameplay, normalized to a clear full moon overhead.
+            Strength = transmission * fraction * fraction * Math.Max(0, Math.Sin(altitude * Math.PI / 180));
+        }
+
+        public bool ProvidesMoonlight => Strength >= .12;
+    }
+
     public enum VisibilityDescription
     {
         DenseFog, // Code: 0-2, 0%
@@ -58,7 +77,48 @@ namespace NavalCombatCore
         // public DateTime dateTime = new DateTime(2013, 9, 17, 4, 30, 0, DateTimeKind.Utc);
         public VisibilityDescription visibility = VisibilityDescription.ExceptionallyClear;
         public int seaStateBeaufort;
-        public bool hasMoonlight = true;
+        public bool hasMoonlight = true; // Authored value in legacy scenarios.
+        public bool automaticMoonlight;
+        [System.Xml.Serialization.XmlIgnore]
+        public MoonlightMode Moonlight
+        {
+            get => automaticMoonlight ? MoonlightMode.Automatic : hasMoonlight ? MoonlightMode.Moonlit : MoonlightMode.Moonless;
+            set
+            {
+                automaticMoonlight = value == MoonlightMode.Automatic;
+                if (!automaticMoonlight) hasMoonlight = value == MoonlightMode.Moonlit;
+            }
+        }
+
+        long illuminationMinute = -1;
+        double illuminatedFraction;
+
+        public MoonState GetMoonState(LatLon location)
+        {
+            var utc = DateTime.SpecifyKind(dateTime, DateTimeKind.Utc);
+            long minute = utc.Ticks / TimeSpan.TicksPerMinute;
+            if (minute != illuminationMinute)
+            {
+                illuminatedFraction = MoonCalc.GetMoonIllumination(new DateTime(minute * TimeSpan.TicksPerMinute, DateTimeKind.Utc)).Fraction;
+                illuminationMinute = minute;
+            }
+            var pos = MoonCalc.GetMoonPosition(utc, location.LatDeg, location.LonDeg);
+            double transmission = visibility switch
+            {
+                VisibilityDescription.DenseFog => .02,
+                VisibilityDescription.LightFog => .07,
+                VisibilityDescription.ThinFog => .20,
+                VisibilityDescription.Haze => .40,
+                VisibilityDescription.LightHaze => .65,
+                VisibilityDescription.Clear => .85,
+                _ => 1,
+            };
+            return new MoonState((pos.Azimuth * 180 / Math.PI + 180) % 360,
+                pos.Altitude * 180 / Math.PI, illuminatedFraction, transmission);
+        }
+
+        public bool HasMoonlightAt(LatLon location) =>
+            automaticMoonlight ? GetMoonState(location).ProvidesMoonlight : hasMoonlight;
         public bool surpriseAttack;
         public double awakeDistanceYards;
 
@@ -87,6 +147,11 @@ namespace NavalCombatCore
         public PictureReference backgroundPictureReference = new();
 
         public bool disableFirstRemainOneOperationalFleetPrompt;
+        public string acknowledgedMobilitySituation;
+        public bool resolveImmobileShips;
+        public bool immobileShipRuleChosen;
+        public bool sinkOnStructuralDamage = true;
+        public bool structuralDamageRuleChosen;
         public bool disableStartupAIDialog;
         public VictoryStatusBaseline initialVictoryStatusBaseline;
 

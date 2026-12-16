@@ -341,7 +341,7 @@ namespace NavalCombatCore
         }
     }
 
-    public class MountArcRecord
+    public struct MountArcRecord
     {
         [XmlAttribute]
         public double startDeg;
@@ -351,13 +351,6 @@ namespace NavalCombatCore
 
         [XmlAttribute]
         public bool isCrossDeckFire;
-
-        public MountArcRecord Clone() => new()
-        {
-            startDeg = startDeg,
-            CoverageDeg = CoverageDeg,
-            isCrossDeckFire = isCrossDeckFire
-        };
 
         public string Summary()
         {
@@ -381,128 +374,121 @@ namespace NavalCombatCore
         }
     }
 
-    public enum MountArcsPattern // G1 Table
-    {
-        Normal,
-        Narrow, // mainly for torpedo 
-        Casemate // mainly for battery
-    }
+    public enum GunMounting { TurretOrGunMount, Casemate, Fixed }
+    public enum TorpedoMounting { Fixed, Trainable }
 
     public abstract class MountRecord : IObjectIdLabeled
     {
         public string objectId { get; set; }
-        public MountLocation mountLocation;
-        public int barrels = 1; // Guns per gun mounting, tubes per torpedo launcher.
-
-        // public List<MountArcRecord> mountArcs = new() { new() };
-        public List<MountArcRecord> mountArcs = new();
-        // public bool useRestAngle; // If rest angle is not overriden, it's derived from arc.
-        // public double restAngleDeg; // Graphic purpose only
-        // public bool defaultNarrow;
-        public MountArcsPattern mountArcsPattern;
-        
-        public string SummaryArcs() => string.Join(",", mountArcs.Select(arc => arc.Summary()));
-
-        public IEnumerable<IObjectIdLabeled> GetSubObjects()
+        MountLocation location;
+        public MountLocation mountLocation
         {
-            yield break;
-        }
-
-        public override string ToString()
-        {
-            return $"{GetType().Name}({mountLocation}, {barrels})";
-        }
-
-        public class DefaultMountArcsConfig
-        {
-            public List<MountArcRecord> normal = new();
-            public List<MountArcRecord> narrow = new(); // or "fixed", reserved for torpedo
-            public List<MountArcRecord> casemate = new();
-        }
-
-        static Dictionary<MountLocation, DefaultMountArcsConfig> mountLocation2defaultMountArcsConfig = new() // G1 Arc of Fire Examples
-        {
-            {MountLocation.NotSpecified, new()},
-            {MountLocation.Forward, new(){
-                normal=new(){new(){startDeg=240, CoverageDeg=240}},
-                narrow=new(){new(){startDeg=345, CoverageDeg=30}}
-            }},
-            {MountLocation.StarboardForward, new(){
-                normal=new(){new(){startDeg=0, CoverageDeg=120}},
-                narrow=new(){new(){startDeg=75, CoverageDeg=30}},
-                casemate=new(){new(){startDeg=10, CoverageDeg=100}}
-            }},
-            {MountLocation.StarboardMidship, new(){
-                normal=new(){new(){startDeg=30, CoverageDeg=120}},
-                narrow=new(){new(){startDeg=75, CoverageDeg=30}},
-                casemate=new(){new(){startDeg=20, CoverageDeg=140}}
-            }},
-            {MountLocation.StarboardAfter, new(){
-                normal=new(){new(){startDeg=60, CoverageDeg=120}},
-                narrow=new(){new(){startDeg=75, CoverageDeg=30}},
-                casemate=new(){new(){startDeg=70, CoverageDeg=100}}
-            }},
-            {MountLocation.After, new(){
-                normal=new(){new(){startDeg=60, CoverageDeg=240}},
-                narrow=new(){new(){startDeg=165, CoverageDeg=30}}
-            }},
-            {MountLocation.PortAfter, new(){
-                normal=new(){new(){startDeg=180, CoverageDeg=120}},
-                narrow=new(){new(){startDeg=255, CoverageDeg=30}},
-                casemate=new(){new(){startDeg=190, CoverageDeg=100}}
-            }},
-            {MountLocation.PortMidship, new(){
-                normal=new(){new(){startDeg=210, CoverageDeg=120}},
-                narrow=new(){new(){startDeg=255, CoverageDeg=30}},
-                casemate=new(){new(){startDeg=200, CoverageDeg=140}}
-            }},
-            {MountLocation.PortForward, new(){
-                normal=new(){new(){startDeg=240, CoverageDeg=120}},
-                narrow=new(){new(){startDeg=255, CoverageDeg=30}},
-                casemate=new(){new(){startDeg=250, CoverageDeg=100}}
-            }},
-            {MountLocation.Midship, new(){
-                normal=new(){
-                    new(){startDeg=30, CoverageDeg=120},
-                    new(){startDeg=210, CoverageDeg=120}
-                },
-                narrow=new(){
-                    new(){startDeg=75, CoverageDeg=30},
-                    new(){startDeg=255, CoverageDeg=30}
-                }
-            }},
-        };
-
-        public void SyncDefaultMountArcs()
-        {
-            if(mountLocation2defaultMountArcsConfig.TryGetValue(mountLocation, out var defaultMountArcsConfig))
+            get => location;
+            set
             {
-                mountArcs.Clear();
-                // var defaultMountArcs = defaultNarrow ? defaultMountArcsConfig.narrow : defaultMountArcsConfig.normal;
-                var defaultMountArcs = mountArcsPattern switch
-                {
-                    MountArcsPattern.Normal => defaultMountArcsConfig.normal,
-                    MountArcsPattern.Narrow => defaultMountArcsConfig.narrow,
-                    MountArcsPattern.Casemate => defaultMountArcsConfig.casemate,
-                    _ => defaultMountArcsConfig.normal
-                };
-                mountArcs.AddRange(defaultMountArcs.Select(arc => arc.Clone()));
+                if (location != MountLocation.NotSpecified) ResolveLegacyArcs();
+                location = value;
             }
         }
 
+        public int barrels = 1;
+        MountArcRecord[] customArcs;
+        MountArcRecord[] legacyArcs;
+
+        // Only null means automatic. Even an override equal to the template stays custom.
+        public MountArcRecord[] arcOverride
+        {
+            get { ResolveLegacyArcs(); return customArcs; }
+            set { customArcs = value; legacyArcs = null; }
+        }
+
+        [XmlIgnore] public abstract IReadOnlyList<MountArcRecord> DefaultArcs { get; }
+        [XmlIgnore] public IReadOnlyList<MountArcRecord> EffectiveArcs => arcOverride ?? DefaultArcs;
+
+        // Read the old XML in any element order. Never emit its redundant fields.
+        [XmlArray("mountArcs")]
+        public MountArcRecord[] LegacyArcs
+        {
+            get => null;
+            set => legacyArcs = value;
+        }
+
+        protected void ResolveLegacyArcs()
+        {
+            if (legacyArcs == null) return;
+            if (customArcs == null && (legacyArcs.Length == 0 || !legacyArcs.SequenceEqual(DefaultArcs)))
+                customArcs = legacyArcs;
+            legacyArcs = null;
+        }
+
+        public string SummaryArcs() => string.Join(",", EffectiveArcs.Select(arc => arc.Summary()));
+        public IEnumerable<IObjectIdLabeled> GetSubObjects() { yield break; }
+        public override string ToString() => $"{GetType().Name}({mountLocation}, {barrels})";
+
+        // Immutable shared sectors. MountArcRecord is a value type, so UI edits cannot
+        // mutate another mount's template. Unsupported combinations require an override.
+        protected sealed class Sectors
+        {
+            public readonly IReadOnlyList<MountArcRecord> gun, casemate, fixedGun, trainableTube, fixedTube;
+            public Sectors(IReadOnlyList<MountArcRecord> gun, IReadOnlyList<MountArcRecord> fixedGun,
+                IReadOnlyList<MountArcRecord> casemate = null, IReadOnlyList<MountArcRecord> trainableTube = null,
+                IReadOnlyList<MountArcRecord> fixedTube = null)
+            {
+                this.gun = gun;
+                this.fixedGun = fixedGun;
+                this.casemate = casemate ?? Array.Empty<MountArcRecord>();
+                this.trainableTube = trainableTube ?? gun;
+                this.fixedTube = fixedTube ?? fixedGun;
+            }
+        }
+
+        static IReadOnlyList<MountArcRecord> Sector(int start, int width, int? secondStart = null)
+        {
+            MountArcRecord At(int angle) => new() { startDeg = angle, CoverageDeg = width };
+            return Array.AsReadOnly(secondStart.HasValue
+                ? new[] { At(start), At(secondStart.Value) } : new[] { At(start) });
+        }
+
+        // SK5 G1. Cross-deck sectors are ship-specific overrides.
+        static readonly Dictionary<MountLocation, Sectors> sectors = new()
+        {
+            [MountLocation.NotSpecified] = new(Array.Empty<MountArcRecord>(), Array.Empty<MountArcRecord>()),
+            [MountLocation.Forward] = new(Sector(240,240), Sector(345,30)),
+            [MountLocation.Midship] = new(Sector(30,120,210), Sector(75,30,255)),
+            [MountLocation.After] = new(Sector(60,240), Sector(165,30)),
+            [MountLocation.StarboardForward] = new(Sector(0,160), Sector(0,30), Sector(10,100), Sector(0,120), Sector(75,30)),
+            [MountLocation.StarboardMidship] = new(Sector(10,160), Sector(75,30), Sector(20,140), Sector(30,120)),
+            [MountLocation.StarboardAfter] = new(Sector(20,160), Sector(150,30), Sector(70,100), Sector(60,120), Sector(75,30)),
+            [MountLocation.PortForward] = new(Sector(200,160), Sector(330,30), Sector(250,100), Sector(240,120), Sector(255,30)),
+            [MountLocation.PortMidship] = new(Sector(190,160), Sector(255,30), Sector(200,140), Sector(210,120)),
+            [MountLocation.PortAfter] = new(Sector(180,160), Sector(180,30), Sector(190,100), Sector(180,120), Sector(255,30)),
+        };
+
+        protected Sectors Defaults => sectors[location];
+
         public bool IsInArc(double bearingRelativeToBowDeg)
         {
-            return mountArcs.Any(arc => arc.IsInArc(bearingRelativeToBowDeg));
+            var arcs = EffectiveArcs;
+            for (int i = 0; i < arcs.Count; i++)
+                if (arcs[i].IsInArc(bearingRelativeToBowDeg)) return true;
+            return false;
         }
 
         public bool IsInArcRelaxed(double bearingRelativeToBowDeg, double relaxedAngle)
         {
-            return mountArcs.Any(arc => arc.IsInArc(bearingRelativeToBowDeg, relaxedAngle));
+            var arcs = EffectiveArcs;
+            for (int i = 0; i < arcs.Count; i++)
+                if (arcs[i].IsInArc(bearingRelativeToBowDeg, relaxedAngle)) return true;
+            return false;
         }
 
         public double AngleDifferenceFromArc(double bearingRelativeToBowDeg)
         {
-            return mountArcs.Min(arc => arc.AngleDifferenceFromArc(bearingRelativeToBowDeg));
+            var arcs = EffectiveArcs;
+            double min = 360;
+            for (int i = 0; i < arcs.Count; i++)
+                min = Math.Min(min, arcs[i].AngleDifferenceFromArc(bearingRelativeToBowDeg));
+            return min;
         }
 
         public static Dictionary<MountLocation, string> mountLocationAcronymMap = new()
@@ -535,19 +521,64 @@ namespace NavalCombatCore
     /// <summary>One physical gun mounting; barrels is its gun count.</summary>
     public sealed class GunMountRecord : MountRecord
     {
-        [System.ComponentModel.DefaultValue(GunMountType.Unspecified)]
-        public GunMountType mountType;
-    }
+        // Appearance only. Reference to the lower mount in this battery.
+        public string superfiresOverMountId;
+        GunMounting mounting;
+        public GunMounting gunMounting
+        {
+            get => mounting;
+            set { ResolveLegacyArcs(); mounting = value; }
+        }
 
-    // The printed mounting type is independent of the gun's recorded arcs.
-    public enum GunMountType { Unspecified, FixedMlrBlr }
+        [XmlIgnore] public override IReadOnlyList<MountArcRecord> DefaultArcs => mounting switch
+        {
+            GunMounting.Fixed => Defaults.fixedGun,
+            GunMounting.Casemate => Defaults.casemate,
+            _ => Defaults.gun,
+        };
+
+        [XmlElement("mountType")]
+        public string LegacyGunType
+        {
+            get => null;
+            set { if (value == "FixedMlrBlr") mounting = GunMounting.Fixed; }
+        }
+
+        [XmlElement("mountArcsPattern")]
+        public string LegacyPattern
+        {
+            get => null;
+            set
+            {
+                if (value == "Narrow") mounting = GunMounting.Fixed;
+                if (value == "Casemate" && mounting != GunMounting.Fixed) mounting = GunMounting.Casemate;
+            }
+        }
+    }
 
     /// <summary>One physical torpedo launcher; barrels is its tube count.</summary>
     public sealed class TorpedoMountRecord : MountRecord
     {
         public TorpedoGraphicParameters torpedoGraphic = new();
-        public bool trainable;
         public int reloadLimit;
+        TorpedoMounting mounting;
+        public TorpedoMounting torpedoMounting
+        {
+            get => mounting;
+            set { ResolveLegacyArcs(); mounting = value; }
+        }
+
+        [XmlIgnore] public override IReadOnlyList<MountArcRecord> DefaultArcs =>
+            mounting == TorpedoMounting.Trainable ? Defaults.trainableTube : Defaults.fixedTube;
+
+        // The original boolean determined the mounting, even when the pattern disagreed.
+        [XmlElement("trainable")]
+        public bool LegacyTrainable
+        {
+            get => mounting == TorpedoMounting.Trainable;
+            set => mounting = value ? TorpedoMounting.Trainable : TorpedoMounting.Fixed;
+        }
+        public bool ShouldSerializeLegacyTrainable() => false;
     }
 
     public partial class BatteryRecord : IObjectIdLabeled

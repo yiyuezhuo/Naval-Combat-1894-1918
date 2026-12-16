@@ -16,8 +16,9 @@ namespace CoreUtils
         AustriaHungary, // Austria-Hungary 
         Portugal,
         Spain,
-        // Germany,
-        // Turkey, // Ottoman
+        Chile,
+        Argentina,
+        Turkey, // Ottoman Empire
         // Holland,
         // Korea
     }

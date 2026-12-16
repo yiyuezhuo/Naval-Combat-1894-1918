@@ -14,6 +14,71 @@ public sealed class IndividualMountTests
 
     static T Copy<T>(T value) => (T)new XmlSerializer(typeof(T)).Deserialize(new StringReader(Xml(value)))!;
 
+    static T ReadMount<T>(string fields) => (T)new XmlSerializer(typeof(T))
+        .Deserialize(new StringReader($"<{typeof(T).Name}>{fields}</{typeof(T).Name}>"))!;
+
+    [Fact]
+    public void ZentaUsesDeckMountDefaultsIncludingBothCenterlinePositions()
+    {
+        var zenta = ScenarioFixture.LoadSession().GameState.shipClasses.Single(s => s.name.english == "Zenta");
+        var guns = Assert.Single(zenta.batteryRecords).mountLocationRecords;
+        Assert.Equal(8, guns.Count);
+        Assert.All(guns, gun =>
+        {
+            Assert.Equal(GunMounting.TurretOrGunMount, gun.gunMounting);
+            Assert.Null(gun.arcOverride);
+            Assert.NotEmpty(gun.EffectiveArcs);
+        });
+        Assert.True(Assert.Single(guns, g => g.mountLocation == MountLocation.Forward).IsInArc(0));
+        Assert.True(Assert.Single(guns, g => g.mountLocation == MountLocation.After).IsInArc(180));
+    }
+
+    [Fact]
+    public void OnlyLegacyArcsAreInferredFromEqualityWithTheTemplate()
+    {
+        var gun = ReadMount<GunMountRecord>(
+            "<mountArcs><MountArcRecord startDeg='10' CoverageDeg='100'/></mountArcs>" +
+            "<mountArcsPattern>Casemate</mountArcsPattern><mountLocation>StarboardForward</mountLocation>");
+        Assert.Equal(GunMounting.Casemate, gun.gunMounting);
+        Assert.DoesNotContain("mountArcs", Xml(gun));
+        Assert.DoesNotContain("arcOverride", Xml(gun));
+        gun.arcOverride = gun.DefaultArcs.ToArray();
+        var copy = Copy(gun);
+        copy.gunMounting = GunMounting.TurretOrGunMount;
+        Assert.Equal(100, Assert.Single(copy.EffectiveArcs).CoverageDeg);
+        copy.arcOverride = null;
+        Assert.Equal(160, Assert.Single(copy.EffectiveArcs).CoverageDeg);
+    }
+
+    [Fact]
+    public void LegacyFixedAndCrossDeckFlagsSurviveConflictingPatterns()
+    {
+        var gun = ReadMount<GunMountRecord>(
+            "<mountLocation>StarboardMidship</mountLocation><mountType>FixedMlrBlr</mountType>" +
+            "<mountArcsPattern>Normal</mountArcsPattern><mountArcs>" +
+            "<MountArcRecord startDeg='75' CoverageDeg='30' isCrossDeckFire='true'/></mountArcs>");
+        Assert.Equal(GunMounting.Fixed, gun.gunMounting);
+        Assert.True(Assert.Single(Copy(gun).arcOverride).isCrossDeckFire);
+        Assert.DoesNotContain("<mountType>", Xml(gun));
+        var empty = ReadMount<GunMountRecord>("<mountLocation>Forward</mountLocation><mountArcs/>");
+        Assert.Empty(Copy(empty).EffectiveArcs);
+    }
+
+    [Fact]
+    public void NarrowCustomSectorDoesNotChangeTrainableInstallation()
+    {
+        var tube = ReadMount<TorpedoMountRecord>(
+            "<mountLocation>StarboardForward</mountLocation><mountArcsPattern>Narrow</mountArcsPattern>" +
+            "<mountArcs><MountArcRecord startDeg='75' CoverageDeg='30'/></mountArcs><trainable>true</trainable>");
+        Assert.Equal(TorpedoMounting.Trainable, Copy(tube).torpedoMounting);
+        Assert.Equal(30, Assert.Single(Copy(tube).arcOverride).CoverageDeg);
+        Assert.DoesNotContain("<trainable>", Xml(tube));
+        tube.arcOverride = null;
+        Assert.Equal(120, Assert.Single(tube.EffectiveArcs).CoverageDeg);
+        tube.torpedoMounting = TorpedoMounting.Fixed;
+        Assert.Equal(75, Assert.Single(tube.EffectiveArcs).startDeg);
+    }
+
     [Fact]
     public void ExplicitInstallationEditsRetainSurvivorsAndDoNotCreateTorpedoAmmunition()
     {
@@ -105,7 +170,7 @@ public sealed class IndividualMountTests
             batteryRecords = [new() { mountLocationRecords = [new()
                 { objectId = "gun", barrels = 2, mountLocation = MountLocation.Forward }] }],
             torpedoSector = new() { mountLocationRecords = [new()
-                { objectId = "tube", barrels = 3, trainable = true, reloadLimit = 6 }] }
+                { objectId = "tube", barrels = 3, torpedoMounting = TorpedoMounting.Trainable, reloadLimit = 6 }] }
         };
         var serializer = new XmlSerializer(typeof(ShipClass));
         using var text = new StringWriter();
@@ -121,7 +186,7 @@ public sealed class IndividualMountTests
         Assert.Equal(2, Assert.Single(copy.batteryRecords[0].mountLocationRecords).barrels);
         var launcher = Assert.Single(copy.torpedoSector.mountLocationRecords);
         Assert.Equal("tube", launcher.objectId);
-        Assert.True(launcher.trainable);
+        Assert.Equal(TorpedoMounting.Trainable, launcher.torpedoMounting);
         Assert.Equal(6, launcher.reloadLimit);
     }
 

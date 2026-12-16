@@ -90,7 +90,7 @@ public static class DossierSnapshotFactory
             DossierKind.Battery => CreateBattery(EntityManager.Instance.Get<BatteryRecord>(reference.ObjectId)),
             DossierKind.Torpedo => CreateTorpedo(EntityManager.Instance.Get<ShipClass>(reference.ObjectId)),
             DossierKind.NamedShip => CreateNamedShip(EntityManager.Instance.Get<NamedShip>(reference.ObjectId)),
-            DossierKind.Leader => CreateLeader(EntityManager.Instance.Get<Leader>(reference.ObjectId)),
+            DossierKind.Leader => CreateLeader(EntityManager.Instance.Get<Leader>(reference.ObjectId), session),
             DossierKind.ShipState => CreateShipState(session, EntityManager.Instance.Get<ShipLog>(reference.ObjectId)),
             _ => null,
         };
@@ -248,7 +248,7 @@ public static class DossierSnapshotFactory
             facts.Add(Fact(NavalCombatStrings.Text("Ui.Shell.Warhead"), $"{sector.metaInfo.warheadLb:0.#} lb"));
         var mountRows = sector.mountLocationRecords.Select(record => new DossierRowSnapshot(
             Friendly(record.mountLocation),
-            NavalCombatStrings.Text("Ui.Shell.ValueMountsValueTubesEachValue", 1, record.barrels, ((record is TorpedoMountRecord { trainable: true }) ? "trainable" : "fixed")),
+            NavalCombatStrings.Text("Ui.Shell.ValueMountsValueTubesEachValue", 1, record.barrels, ((record is TorpedoMountRecord { torpedoMounting: TorpedoMounting.Trainable }) ? "trainable" : "fixed")),
             NavalCombatStrings.Text("Ui.Shell.FiringArcsValue", record.SummaryArcs())))
             .ToList();
         return new DossierSnapshot
@@ -315,7 +315,7 @@ public static class DossierSnapshotFactory
         };
     }
 
-    public static DossierSnapshot CreateLeader(Leader leader)
+    public static DossierSnapshot CreateLeader(Leader leader, BattleSession session = null)
     {
         if (leader == null)
             return null;
@@ -331,6 +331,33 @@ public static class DossierSnapshotFactory
             .ToList();
         var noteRows = new List<DossierRowSnapshot>();
         AddTextRow(noteRows, NavalCombatStrings.Text("Ui.Shell.Notes"), Text(leader.remark));
+        var tabs = new List<DossierTabSnapshot>
+        {
+            Tab(NavalCombatStrings.Text("Ui.Shell.Record"),
+                Section(NavalCombatStrings.Text("Ui.Shell.NavalCommandAbility"), skills),
+                Section(NavalCombatStrings.Text("Ui.Shell.RecordedTraits"), rows: traits, note: traits.Count == 0 ? NavalCombatStrings.Text("Ui.Shell.NoTraitsAreRecorded") : ""),
+                Section(NavalCombatStrings.Text("Ui.Shell.BiographicalNotes"), rows: noteRows, note: noteRows.Count == 0 ? NavalCombatStrings.Text("Ui.Shell.NoAdditionalNotesAreRecorded") : ""))
+        };
+        var game = session?.GameState;
+        if (game?.scenarioState.leaderRules == LeaderRuleMode.Enhanced && game.scenarioState.commandChainPrepared)
+        {
+            string title = NavalCombatStrings.Text("Ui.CommandInfluence");
+            var sections = new List<DossierSectionSnapshot>();
+            foreach (var (superior, post) in game.CommandInfluences())
+            {
+                var group = post as ShipGroup;
+                var subject = group != null ? group.leader : ((ShipLog)post).leader;
+                if (subject != leader && superior.leader != leader) continue;
+                int shift = group?.leaderBattleShift ?? ((ShipLog)post).captainBattleShift;
+                string Change(LeaderSkillLevel level) => NavalCombatStrings.Text("Core.LeaderSkillLevel." + level) + " → " +
+                    NavalCombatStrings.Text("Core.LeaderSkillLevel." + BattleLeaderRules.Adjust(level, shift));
+                var facts = new List<DossierFactSnapshot> { Fact(NavalCombatStrings.Text("Ui.Shell.NavalOperational"), Change(subject?.navalOperational ?? BattleLeaderRules.AnonymousCaptainSkill)) };
+                if (group == null) facts.Add(Fact(NavalCombatStrings.Text("Ui.Shell.NavalTactical"), Change(subject?.navalTactical ?? BattleLeaderRules.AnonymousCaptainSkill)));
+                string subjectName = subject == null ? NavalCombatStrings.Text("Ui.AnonymousCaptain") : Name(subject.name);
+                sections.Add(Section($"{Name(superior.leader.name)} → {subjectName} · {post.GetMemberName()} ({shift:+0;-0;0})", facts));
+            }
+            if (sections.Count > 0) tabs.Add(new DossierTabSnapshot(title, sections));
+        }
         return new DossierSnapshot
         {
             Kind = DossierKind.Leader,
@@ -339,13 +366,7 @@ public static class DossierSnapshotFactory
             Title = Name(leader.name),
             Subtitle = AlternateNames(leader.name),
             Monogram = Monogram(Name(leader.name)),
-            Tabs =
-            [
-                Tab(NavalCombatStrings.Text("Ui.Shell.Record"),
-                    Section(NavalCombatStrings.Text("Ui.Shell.NavalCommandAbility"), skills),
-                    Section(NavalCombatStrings.Text("Ui.Shell.RecordedTraits"), rows: traits, note: traits.Count == 0 ? NavalCombatStrings.Text("Ui.Shell.NoTraitsAreRecorded") : ""),
-                    Section(NavalCombatStrings.Text("Ui.Shell.BiographicalNotes"), rows: noteRows, note: noteRows.Count == 0 ? NavalCombatStrings.Text("Ui.Shell.NoAdditionalNotesAreRecorded") : "")),
-            ],
+            Tabs = tabs,
         };
     }
 
@@ -410,7 +431,7 @@ public static class DossierSnapshotFactory
             Fact(NavalCombatStrings.Text("Ui.Shell.PropulsionShafts"), NavalCombatStrings.Text("Ui.Shell.ValueHits", machinery.propulsionShaftHits)),
             Fact(NavalCombatStrings.Text("Ui.Shell.BoilerRooms"), NavalCombatStrings.Text("Ui.Shell.ValueHitsValueFloodingHits", machinery.boilerRoomHits, machinery.boilerRoomFloodingHits)),
             Fact(NavalCombatStrings.Text("Ui.Shell.MaximumSpeedOffset"), $"{machinery.maxSpeedKnotsOffset:+0.0;-0.0;0.0} kn"),
-            Fact(NavalCombatStrings.Text("Ui.Shell.DamageControl"), NavalCombatStrings.Text("Ui.Shell.ValueEffectiveValueHits", ship.GetDamageControlRating(), ship.damageControlRatingHits)),
+            Fact(NavalCombatStrings.Text("Ui.Shell.DamageControl"), NavalCombatStrings.Text("Ui.Shell.ValueEffectiveValueHits", ship.EffectiveDamageControlRating.ToString("0.##"), ship.damageControlRatingHits)),
             Fact(NavalCombatStrings.Text("Ui.Shell.SmokeGenerator"), ship.smokeGeneratorDisabled ? NavalCombatStrings.Text("Core.Disabled") : NavalCombatStrings.Text("Ui.Shell.Available")),
             Fact(NavalCombatStrings.Text("Ui.Shell.PortSearchlight"), Searchlight(ship.searchLightHits.portEnabled, ship.searchLightHits.portHit, ship.searchLightHits.portDirectionDeg)),
             Fact(NavalCombatStrings.Text("Ui.Shell.StarboardSearchlight"), Searchlight(ship.searchLightHits.starboardEnabled, ship.searchLightHits.starboardHit, ship.searchLightHits.starboardDirectionDeg)),
@@ -594,7 +615,7 @@ public static class DossierSnapshotFactory
             return NavalCombatStrings.Text("Ui.Shell.ReloadingDisabled");
         var values = ship.torpedoSectorStatus.mountStatus
             .Where(mount => mount.IsOperational() && mount.currentLoad < mount.barrels && mount.reloadingSeconds > 0)
-            .Select(mount => Math.Max(0, (int)Math.Ceiling(360d - mount.reloadingSeconds)))
+            .Select(mount => Math.Max(0, (int)Math.Ceiling(ship.TorpedoReloadSeconds() - mount.reloadingSeconds)))
             .GroupBy(seconds => seconds)
             .OrderBy(group => group.Key)
             .Select(group => group.Count() == 1 ? $"{group.Key} s" : $"{group.Key} s ×{group.Count()}")
@@ -648,7 +669,7 @@ public static class DossierSnapshotFactory
                     location,
                     records.Count(),
                     records.Sum(record => record.barrels),
-                    records.SelectMany(record => record.mountArcs)
+                    records.SelectMany(record => record.EffectiveArcs)
                         .Select(arc => new DossierArcSnapshot(arc.startDeg, arc.CoverageDeg, arc.isCrossDeckFire))
                         .ToList());
             })
@@ -716,7 +737,7 @@ public static class DossierSnapshotFactory
 
     static string Mounts(IEnumerable<MountRecord> records, bool includeTrainability) => string.Join(" · ", records.Select(record =>
         NavalCombatStrings.Text("Ui.Shell.ValueValueAtValue", 1, record.barrels, Friendly(record.mountLocation))
-        + (includeTrainability ? $" · {((record is TorpedoMountRecord { trainable: true }) ? NavalCombatStrings.Text("Ui.Shell.TrainableTube") : NavalCombatStrings.Text("Ui.Shell.FixedTube"))}" : "")
+        + (includeTrainability ? $" · {((record is TorpedoMountRecord { torpedoMounting: TorpedoMounting.Trainable }) ? NavalCombatStrings.Text("Ui.Shell.TrainableTube") : NavalCombatStrings.Text("Ui.Shell.FixedTube"))}" : "")
         + NavalCombatStrings.Text("Ui.Shell.ArcsValue", record.SummaryArcs())));
 
     static string RapidFireCaliber(RapidFireBatteryRecord record) => record.metaInfo == null
