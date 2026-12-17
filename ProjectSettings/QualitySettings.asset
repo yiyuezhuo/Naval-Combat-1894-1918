@@ -60,6 +60,8 @@ QualitySettings:
     terrainMaxTrees: 50
     excludedTargetPlatforms:
     - Standalone
+    - WebGL
+    - Android
   - serializedVersion: 5
     name: PC
     pixelLightCount: 2
@@ -113,10 +115,8 @@ QualitySettings:
     terrainFadeLength: 5
     terrainMaxTrees: 50
     excludedTargetPlatforms:
-    - Android
     - iPhone
     - tvOS
-    - WebGL
     - Nintendo Switch
     - Nintendo Switch 2
   m_TextureMipmapLimitGroupNames: []

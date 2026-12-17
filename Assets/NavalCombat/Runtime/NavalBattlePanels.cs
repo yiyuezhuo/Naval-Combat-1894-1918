@@ -23,7 +23,7 @@ public sealed partial class NavalGame
     void SetupPanels()
     {
         shipNamePrefix=(ShipNamePrefixMode)PlayerPrefs.GetInt("Naval.NamePrefix",(int)ShipNamePrefixMode.Extended);trimShipSuffix=PlayerPrefs.GetInt("Naval.TrimName",1)!=0;
-        shipLabelMode=Mathf.Clamp(PlayerPrefs.GetInt("Naval.LabelMode",0),0,3);
+        shipLabelMode=Mathf.Clamp(PlayerPrefs.GetInt("Naval.LabelMode",1),0,3);
         hideSmallShipLabels=PlayerPrefs.GetInt("Naval.HideSmallLabels",0)!=0;
         shipLabelMinPixels=Mathf.Max(0,PlayerPrefs.GetFloat("Naval.LabelMinPixels",1.7f));
         World.SceneStyle=PlayerPrefs.GetInt("Naval.SceneStyle",0);World.ProjectileMode=(NavalCombat.Avalonia.Services.GunneryVisualMode)PlayerPrefs.GetInt("Naval.Projectiles",2);
