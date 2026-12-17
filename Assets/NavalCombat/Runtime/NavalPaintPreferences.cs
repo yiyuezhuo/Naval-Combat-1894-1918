@@ -5,23 +5,18 @@ using UnityEngine.UIElements;
 
 namespace NavalCombat.Unity;
 
-// Values also define the dropdown order. The old on/off preference used 1 for the early livery.
+// Values also define the dropdown order.
 public enum NavalPaintMode { Realistic = 0, Early = 1, Enhanced = 2 }
 
 // The display preference is independent of the ship and fleet colours in a save.
 public static class NavalPaintPreferences
 {
-    const string Key = "Naval.EnhancedPaint";
+    const string Key = "Naval.ShipPaintMode";
     static NavalPaintMode? mode;
 
     public static NavalPaintMode Mode
     {
-        get => mode ??= PlayerPrefs.GetInt(Key, (int)NavalPaintMode.Enhanced) switch
-        {
-            0 => NavalPaintMode.Realistic,
-            1 => NavalPaintMode.Early,
-            _ => NavalPaintMode.Enhanced
-        };
+        get => mode ??= (NavalPaintMode)PlayerPrefs.GetInt(Key, (int)NavalPaintMode.Enhanced);
         set
         {
             if ((uint)value > (uint)NavalPaintMode.Enhanced || Mode == value) return;
