@@ -125,16 +125,106 @@ public sealed partial class NavalGame
         catch(ArgumentException e){OpenCommandError(e.Message);}
     }
     void CloseContext(){contextMenu?.RemoveFromHierarchy();contextMenu=null;}
+    // Prefer the far edge of the anchor. Flip if the menu won't fit, then
+    // clamp only when neither side offers enough room.
+    const float MenuMargin=8;
+    static float MenuOffset(float start,float end,float size,float extent)
+    {
+        float limit=Mathf.Max(MenuMargin,extent-MenuMargin-size);
+        bool flip=end>limit && (start-size>=MenuMargin || start>extent-end);
+        return Mathf.Clamp(flip?start-size:end,MenuMargin,limit);
+    }
+    void LayoutContextMenu(VisualElement menu,Vector2 point,List<(Button button,VisualElement panel)> groups)
+    {
+        void Position(GeometryChangedEvent _)
+        {
+            if(menu.panel==null || !(menu.layout.width>0 && menu.layout.height>0))return;
+            var bounds=root.layout.size;
+            float x=MenuOffset(point.x-4,point.x+4,menu.layout.width,bounds.x);
+            float y=MenuOffset(point.y-4,point.y+4,menu.layout.height,bounds.y);
+            menu.style.translate=new Translate(x,y);
+            foreach(var (button,panel) in groups)
+            {
+                if(!(panel.layout.width>0 && panel.layout.height>0))continue;
+                float left=MenuOffset(x,x+menu.layout.width,panel.layout.width,bounds.x);
+                float top=Mathf.Clamp(y+button.layout.y-panel.resolvedStyle.paddingTop,MenuMargin,
+                    Mathf.Max(MenuMargin,bounds.y-MenuMargin-panel.layout.height));
+                panel.style.translate=new Translate(left-x,top-y);
+                button.EnableInClassList("context-opens-left",left<x);
+            }
+        }
+        menu.RegisterCallback<GeometryChangedEvent>(Position);
+        foreach(var (button,panel) in groups)
+        {
+            button.RegisterCallback<GeometryChangedEvent>(Position);
+            panel.RegisterCallback<GeometryChangedEvent>(Position);
+        }
+        root.RegisterCallback<GeometryChangedEvent>(Position);
+        menu.RegisterCallback<DetachFromPanelEvent>(_=>root.UnregisterCallback<GeometryChangedEvent>(Position));
+    }
     public void ShowTacticalMenu(ShipLog hit,Vector2 panelPosition)
     {
         CloseContext();if(hit==null || Session==null || !Session.CanDisplay(hit))return;
         if(World.ViewMode=="Bridge" && EntityManager.Instance.Get<ShipLog>(World.BridgeObserverId) is {} observer)Select(observer);
         var actor=selection as ShipLog;
         if(actor==null){Select(hit);actor=hit;}
-        contextMenu=new VisualElement{name="tacticalContextMenu",userData=hit};contextMenu.AddToClassList("tactical-context");root.Add(contextMenu);
-        void Item(string label,Action action,bool enabled=true){ActionButton(contextMenu,label,()=>{CloseContext();Tactical(action);},enabled).AddToClassList("context-item");}
+        var menu=contextMenu=new VisualElement{name="tacticalContextMenu",userData=hit};
+        menu.AddToClassList("tactical-context");
+        var groups=new List<(Button button,VisualElement panel)>();
+        void Expand(VisualElement active)
+        {
+            foreach(var (button,panel) in groups)
+            {
+                panel.style.visibility=panel==active?Visibility.Visible:Visibility.Hidden;
+                button.EnableInClassList("context-expanded",panel==active);
+            }
+        }
+        // Allow a diagonal path across adjacent rows into an open submenu.
+        void OnHover(Button button,VisualElement panel)
+        {
+            IVisualElementScheduledItem hover=null;
+            button.RegisterCallback<PointerEnterEvent>(e=>
+            {
+                if(e.pointerType==UnityEngine.UIElements.PointerType.mouse)
+                    hover=button.schedule.Execute(()=>Expand(panel)).StartingIn(150);
+            });
+            button.RegisterCallback<PointerLeaveEvent>(_=>hover?.Pause());
+        }
+        VisualElement Group(string id,string label)
+        {
+            // Keep hidden panels measurable and inside the existing outside-click boundary.
+            var panel=new VisualElement{name=id+"Menu"};
+            panel.AddToClassList("tactical-context");
+            panel.AddToClassList("context-submenu");
+            panel.style.visibility=Visibility.Hidden;
+            void Open(){Expand(panel);panel.Q<Button>()?.Focus();}
+            var button=ActionButton(menu,label,Open);
+            button.name=id;
+            button.AddToClassList("context-item");
+            button.AddToClassList("context-group");
+            var arrow=new VisualElement{pickingMode=PickingMode.Ignore};
+            arrow.AddToClassList("context-arrow");button.Add(arrow);
+            groups.Add((button,panel));
+            OnHover(button,panel);
+            button.RegisterCallback<NavigationMoveEvent>(e=>
+            {
+                if(e.direction==NavigationMoveEvent.Direction.Right){Open();e.StopPropagation();}
+            });
+            panel.RegisterCallback<NavigationMoveEvent>(e=>
+            {
+                if(e.direction==NavigationMoveEvent.Direction.Left){Expand(null);button.Focus();e.StopPropagation();}
+            });
+            return panel;
+        }
+        void Item(string label,Action action,bool enabled=true,VisualElement parent=null)
+        {
+            var button=ActionButton(parent??menu,label,()=>{CloseContext();Tactical(action);},enabled);
+            button.AddToClassList("context-item");
+            if(parent==null)OnHover(button,null);
+        }
         bool can=Session.Phase==BattlePhase.Running&&Session.IsPlayerShip(actor)&&actor.mapState==MapState.Deployed&&actor.operationalState==ShipOperationalState.Operational;
-        if(Session.IsContact(hit))
+        bool contact=Session.IsContact(hit);
+        if(contact)
         {
             Item(ContactTitle(),()=>Select(hit));
             if(can && actor!=hit)Item(U("Core.TheaterPosture.Attack"),()=>Session.SetAttackConstraint(actor.objectId,hit.objectId),Session.GameState.CanSee(actor,hit));
@@ -149,13 +239,6 @@ public sealed partial class NavalGame
                 Item(U("Ui.Arrange formation in relative bearing"),()=>OpenFormation(actor,"RelativeFormation"));
                 Item(U("Ui.Arrange formation in follow chain"),()=>OpenFormation(actor,"FollowFormation"));
             }
-            Item(U("Ui.TorpedoAnalysis.Title"),()=>OpenTorpedoAnalysis(hit),hit.shipClass.torpedoSector.torpedoSettings.Count>0&&hit.torpedoSectorStatus.mountStatus.Count>0);
-            Item(L("ShowShipClass"),()=>OpenDossier(new(DossierKind.ShipClass,hit.shipClass.objectId,"")));
-            Item(L("ShowNamedShip"),()=>OpenDossier(new(DossierKind.NamedShip,hit.namedShip.objectId,"")),hit.namedShip!=null);
-            Item(L("ShowShipState"),()=>OpenDossier(new(DossierKind.ShipState,hit.objectId,"")));
-            var aboard=LeadersAboard(hit);
-            var leader=aboard.FirstOrDefault(person=>person.objectId==previewLeaderId)??aboard.FirstOrDefault()??hit.leader;
-            Item(L("ShowLeader"),()=>OpenDossier(new(DossierKind.Leader,leader.objectId,"")),leader!=null);
         }
         else if(can && Session.GetSideId(actor)==Session.GetSideId(hit)&&!actor.IsLandBattery())
         {
@@ -169,10 +252,30 @@ public sealed partial class NavalGame
             Item(U("Core.TheaterPosture.Attack"),()=>Session.SetAttackConstraint(actor.objectId,hit.objectId));
             if(!string.IsNullOrWhiteSpace(actor.shipLevelFiringTargetObjectId))Item(L("CancelAttack"),()=>Session.CancelAttackConstraint(actor.objectId));
         }
-        if(Session.CanInspect(hit))Item(Message("Show in order of battle","戦闘序列で表示","在战斗序列中显示","在戰鬥序列中顯示"),()=>OpenFleetDialog(false,hit));
-        var menu=contextMenu;
-        menu.transform.position=new Vector3(panelPosition.x,panelPosition.y);
-        menu.schedule.Execute(()=>{if(menu.panel!=null)menu.transform.position=new Vector3(Mathf.Clamp(panelPosition.x,0,Mathf.Max(0,root.layout.width-menu.layout.width)),Mathf.Clamp(panelPosition.y,0,Mathf.Max(0,root.layout.height-menu.layout.height)));});
+        bool selected=hit==actor&&!contact;
+        bool inspect=Session.CanInspect(hit);
+        if(selected||inspect)
+        {
+            var show=Group("contextShow",Message("Show","表示","查看","查看"));
+            if(selected)
+            {
+                Item(U("Ui.Ship Class"),()=>OpenDossier(new(DossierKind.ShipClass,hit.shipClass.objectId,"")),parent:show);
+                Item(U("Ui.Named Ship"),()=>OpenDossier(new(DossierKind.NamedShip,hit.namedShip.objectId,"")),hit.namedShip!=null,show);
+                Item(U("Ui.Ship State"),()=>OpenDossier(new(DossierKind.ShipState,hit.objectId,"")),parent:show);
+                var aboard=LeadersAboard(hit);
+                var leader=aboard.FirstOrDefault(person=>person.objectId==previewLeaderId)??aboard.FirstOrDefault()??hit.leader;
+                Item(U("Ui.Leader"),()=>OpenDossier(new(DossierKind.Leader,leader.objectId,"")),leader!=null,show);
+            }
+            if(inspect)Item(U("Ui.Order of Battle"),()=>OpenFleetDialog(false,hit),parent:show);
+        }
+        if(selected)
+        {
+            var misc=Group("contextMisc",U("Ui.Misc"));
+            Item(U("Ui.TorpedoAnalysis.Title"),()=>OpenTorpedoAnalysis(hit),hit.shipClass.torpedoSector.torpedoSettings.Count>0&&hit.torpedoSectorStatus.mountStatus.Count>0,misc);
+        }
+        foreach(var group in groups)menu.Add(group.panel);
+        root.Add(menu);
+        LayoutContextMenu(menu,panelPosition,groups);
         menu.Q<Button>()?.Focus();
     }
     public void OpenFormation(ShipLog ship,string kind)

@@ -54,7 +54,8 @@ public static class NavalUiValidation
         Invoke("CloseDialog");Invoke("CloseDialog");
         var target=game.Session.GameState.shipLogs.Last(s=>!game.Session.IsPlayerShip(s));
         game.ShowTacticalMenu(target,new Vector2(200,200));
-        Click(root.Q<VisualElement>("tacticalContextMenu").Query<Button>().ToList().Last());
+        Click(root.Q<Button>("contextShow"));
+        Click(root.Q<VisualElement>("contextShowMenu").Q<Button>());
         await Task.Delay(100);
         tree=root.Q<TreeView>("units");
         var row=tree.GetRootElementForIndex(tree.selectedIndex);
@@ -118,8 +119,32 @@ public static class NavalUiValidation
         var friend=game.Session.GameState.shipLogsOnMap.First(s=>s!=own&&game.Session.IsPlayerShip(s));
         var enemy=game.Session.GameState.shipLogsOnMap.First(s=>!game.Session.IsPlayerSideMember(s));
         game.Select(own);await Task.Delay(100);
-        game.ShowTacticalMenu(own,new Vector2(400,200));
-        Check(root.Q<VisualElement>("tacticalContextMenu").Query<Button>().ToList().Any(b=>b.text==NavalCombatStrings.Text("Ui.TorpedoAnalysis.Title")),"Selected-ship menu includes torpedo analysis and dossiers");
+        foreach(bool right in new[]{false,true})
+        foreach(bool bottom in new[]{false,true})
+        {
+            var point=new Vector2(right?root.layout.width-12:12,bottom?root.layout.height-12:12);
+            game.ShowTacticalMenu(own,point);await Task.Delay(100);
+            var menu=root.Q<VisualElement>("tacticalContextMenu");
+            var anchor=root.LocalToWorld(point);
+            var main=menu.worldBound;
+            Check((right?main.xMax<anchor.x:main.xMin>anchor.x) && (bottom?main.yMax<anchor.y:main.yMin>anchor.y),
+                $"Menu opens away from the edges at {point}");
+            var show=menu.Q<VisualElement>("contextShowMenu");
+            var misc=menu.Q<VisualElement>("contextMiscMenu");
+            Check(!show.visible && !misc.visible,"Both submenus start closed");
+            Click(menu.Q<Button>("contextShow"));await Task.Delay(60);
+            Check(show.visible && !misc.visible && show.Query<Button>().ToList().Select(b=>b.text).SequenceEqual(
+                new[]{"Ship Class","Named Ship","Ship State","Leader","Order of Battle"}.Select(k=>NavalCombatStrings.Text("Ui."+k))),
+                "Show contains the five inspection entries in order");
+            Click(menu.Q<Button>("contextMisc"));await Task.Delay(60);
+            Check(!show.visible && misc.visible && misc.Query<Button>().ToList().Single().text==NavalCombatStrings.Text("Ui.TorpedoAnalysis.Title"),
+                "Misc replaces Show and contains the analysis entry");
+            foreach(var box in new[]{main,show.worldBound,misc.worldBound})
+                Check(root.worldBound.Contains(box.min)&&root.worldBound.Contains(box.max),"Menu fits inside the panel");
+            foreach(var panel in new[]{show,misc})
+                Check(right?panel.worldBound.xMax<=main.xMin+1:panel.worldBound.xMin>=main.xMax-1,
+                    "Submenu opens on the free side of the parent menu");
+        }
         game.ShowTacticalMenu(friend,new Vector2(400,200));
         Check(root.Q<VisualElement>("tacticalContextMenu").Query<Button>().ToList().Any(b=>b.text==NavalCombatStrings.Text("Ui.Shell.Relative")),"Friendly-ship menu includes relative station keeping");
         game.ShowTacticalMenu(enemy,new Vector2(400,200));

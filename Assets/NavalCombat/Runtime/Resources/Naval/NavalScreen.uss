@@ -133,8 +133,14 @@ Button.primary { -unity-font-style: bold; }
 .dialog-compact .unity-scroll-view { max-height: 430px; }
 .dialog-medium { width: 760px; height: 76%; }
 .dialog-large { width: 88%; height: 88%; }
-.tactical-context { position: absolute; left: 0; top: 0; min-width: 230px; max-width: 420px; padding: 5px; background-color: #eef0f2; }
+.tactical-context { position: absolute; left: 0; top: 0; min-width: 230px; max-width: 420px; padding: 5px; background-color: #eef0f2; overflow: visible; }
+.context-submenu { min-width: 180px; }
 .context-item { margin: 0; -unity-text-align: middle-left; }
+.context-group { min-height: 40px; padding-right: 30px; }
+.context-arrow { position: absolute; right: 12px; top: 50%; margin-top: -4px; width: 8px; height: 8px; border-right-width: 2px; border-bottom-width: 2px; border-color: #475561; rotate: -45deg; }
+.context-opens-left .context-arrow { rotate: 135deg; }
+Button.context-expanded { background-color: #3d5563; color: #ffffff; border-color: #263b49; }
+.context-expanded .context-arrow { border-color: #ffffff; }
 .analysis-targets { width: 45%; margin-right: 14px; }
 .analysis-details { flex-grow: 1; flex-basis: 0; min-width: 0; }
 .torpedo-diagram { flex-grow: 1; min-height: 240px; background-color: #f5f5f2; overflow: hidden; }
