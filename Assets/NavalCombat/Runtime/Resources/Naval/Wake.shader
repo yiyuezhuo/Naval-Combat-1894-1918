@@ -8,6 +8,8 @@ Shader "Naval/Wake"
         {
             Blend SrcAlpha OneMinusSrcAlpha, One OneMinusSrcAlpha
             ZWrite Off
+            // Bias against the sea at distance, with a slope term for grazing views.
+            Offset -0.5, -2
             Cull Off
             HLSLPROGRAM
             #pragma vertex vert
