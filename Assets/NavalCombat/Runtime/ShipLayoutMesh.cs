@@ -11,7 +11,7 @@ namespace NavalCombat.Avalonia.Controls;
 /// <summary>Physical mesh generation independent of 2D glyph sizing.</summary>
 internal static class ShipLayoutMesh
 {
-    static readonly ConditionalWeakTable<ShipClass, Dictionary<(ShipPaintScheme Scheme,bool Enhanced),Model>> models = new();
+    static readonly ConditionalWeakTable<ShipClass, Dictionary<(ShipPaintScheme Scheme,bool Early),Model>> models = new();
     // Linear vertex colours shared by the shipyard, Campaign inspection and battlefield.
     readonly struct Paint(Vector3 hull, Vector3 upper, Vector3 funnel, float cap, Vector3 spar, Vector3? trim=null)
     {
@@ -82,9 +82,9 @@ internal static class ShipLayoutMesh
         }
         internal void Update(ShipLog ship) => Model.UpdatePose(ship,Angles,States);
     }
-    internal static Pose UpdatePose(ShipLog ship)
+    internal static Pose UpdatePose(ShipLog ship,int year)
     {
-        var model=Cached(ship.shipClass,ship.paintScheme);
+        var model=Cached(ship.shipClass,ship.paintScheme,year,ship.paintCountry);
         if(!poses.TryGetValue(ship,out var pose) || !ReferenceEquals(pose.Model,model))
         {
             poses.Remove(ship);poses.Add(ship,pose=new Pose(model));
@@ -105,20 +105,17 @@ internal static class ShipLayoutMesh
         && double.IsFinite(ship.lengthFoot) && ship.lengthFoot > 0 && double.IsFinite(ship.beamFoot) && ship.beamFoot > 0;
     internal static void Invalidate(ShipClass ship) => models.Remove(ship);
     internal static ShipClassGraphicLayout Layout(ShipClass ship) => ShipGraphicLayoutBuilder.Build(ShipClassPlaceholderRenderAdapter.CreateRenderInput(ship));
-    internal static Model Cached(ShipClass ship,ShipPaintScheme scheme=ShipPaintScheme.NeutralGrey)
+    internal static Model Cached(ShipClass ship,ShipPaintScheme scheme=ShipPaintScheme.NeutralGrey,int year=0,Country owner=Country.General)
     {
-        bool enhanced=UsePeacetimePaint(ship);
-        if(enhanced || scheme==ShipPaintScheme.Auto)scheme=ShipPaintScheme.NeutralGrey;
+        bool early=NavalPaintPreferences.UseEarly(ship,year,owner);
+        if(early || scheme==ShipPaintScheme.Auto)scheme=ShipPaintScheme.NeutralGrey;
         var variants=models.GetOrCreateValue(ship);
-        var key=(scheme,enhanced);
+        var key=(scheme,early);
         if(!variants.TryGetValue(key,out var model) ||
            model.Revision!=ship.RuntimeLayoutRevision || model.Ram!=ship.ram)
-            variants[key]=model=new Model(ship,scheme);
+            variants[key]=model=new Model(ship,scheme,early);
         return model;
     }
-    static bool UsePeacetimePaint(ShipClass ship) => ship.type!=ShipType.LandBattery && NavalPaintPreferences.Enhanced;
-    internal static float[] Build(ShipClass ship,Func<ShipGraphicPart,bool> highlighted=null,ShipPaintScheme scheme=ShipPaintScheme.NeutralGrey) =>
-        new Model(ship,scheme).Raw(highlighted);
     internal static Vector3 Eye(ShipClass ship)
     {
         var eye=Cached(ship).Layout.Observer;
@@ -218,11 +215,13 @@ internal static class ShipLayoutMesh
         }
 
         readonly Paint paint;
-        internal Model(ShipClass ship,ShipPaintScheme scheme=ShipPaintScheme.NeutralGrey,bool hideFittings=false)
+        internal Model(ShipClass ship,bool hideFittings=false)
+            : this(ship,ShipPaintScheme.NeutralGrey,NavalPaintPreferences.UseEarly(ship),hideFittings) {}
+
+        internal Model(ShipClass ship,ShipPaintScheme scheme,bool early,bool hideFittings=false)
         {
-            var enhanced=UsePeacetimePaint(ship);
-            paint=enhanced?Paint.Peacetime(ship):Paint.For(scheme);
-            var rigging=enhanced?new Vector3(.12f,.14f,.16f):paint.Hull;
+            paint=early?Paint.Peacetime(ship):Paint.For(scheme);
+            var rigging=early?new Vector3(.12f,.14f,.16f):paint.Hull;
             Revision=ship.RuntimeLayoutRevision;
             Ram=ship.ram;
             input=ShipClassPlaceholderRenderAdapter.CreateRenderInput(ship);

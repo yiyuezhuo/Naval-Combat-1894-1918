@@ -371,7 +371,7 @@ public sealed partial class NavalGame
                 game.scenarioState.leaderRulesChosen = true;
                 game.PrepareLeaderInfluence();
             }
-            NavalPaintPreferences.Enhanced=shipPaint.index==1;
+            NavalPaintPreferences.Mode=(NavalPaintMode)shipPaint.index;
             if(fogOfWar!=fog.value)
             {
                 fogOfWar=fog.value;

@@ -8376,8 +8376,9 @@ Threshold {3:0.00} (not a hit probability)</value>
   </data>
   <data name="Ui.ShipPaint.Title" xml:space="preserve"><value>Ship paint</value></data>
   <data name="Ui.ShipPaint.Realistic" xml:space="preserve"><value>Realistic</value></data>
+  <data name="Ui.ShipPaint.Early" xml:space="preserve"><value>Early</value></data>
   <data name="Ui.ShipPaint.Enhanced" xml:space="preserve"><value>Enhanced</value></data>
-  <data name="Ui.ShipPaint.Hint" xml:space="preserve"><value>Realistic uses the original colours. Enhanced uses peacetime-inspired liveries.</value></data>
+  <data name="Ui.ShipPaint.Hint" xml:space="preserve"><value>Realistic uses the original colours. Early uses colourful peacetime liveries in every era. Enhanced switches from Early to Realistic when each navy adopts grey in peacetime.</value></data>
   <data name="Core.ShipGunAppearance.HoodedShield" xml:space="preserve">
     <value>Hooded shield</value>
   </data>

@@ -8376,8 +8376,9 @@ https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo
   </data>
   <data name="Ui.ShipPaint.Title" xml:space="preserve"><value>舰船涂装</value></data>
   <data name="Ui.ShipPaint.Realistic" xml:space="preserve"><value>真实</value></data>
+  <data name="Ui.ShipPaint.Early" xml:space="preserve"><value>早期</value></data>
   <data name="Ui.ShipPaint.Enhanced" xml:space="preserve"><value>增强</value></data>
-  <data name="Ui.ShipPaint.Hint" xml:space="preserve"><value>真实模式沿用原有配色。增强模式采用以和平时期为灵感的涂装。</value></data>
+  <data name="Ui.ShipPaint.Hint" xml:space="preserve"><value>真实模式沿用原有配色。早期模式始终使用早年的彩色涂装。增强模式按各国海军在和平时期改用灰色涂装的年份，自动从早期切换到真实。</value></data>
   <data name="Core.ShipGunAppearance.HoodedShield" xml:space="preserve">
     <value>带顶炮盾</value>
   </data>

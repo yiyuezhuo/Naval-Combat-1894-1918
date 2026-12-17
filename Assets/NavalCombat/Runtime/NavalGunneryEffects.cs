@@ -72,7 +72,7 @@ public sealed partial class NavalWorld
             // Resolve even if the chart has not needed to instantiate this vessel's model.
             if(!shell.Muzzle.HasValue && shot.WeaponKind==GunneryWeaponKind.Battery)
             {
-                var pose=ShipLayoutMesh.UpdatePose(source);
+                var pose=ShipLayoutMesh.UpdatePose(source,paintYear);
                 if(pose.Mounts.TryGetValue(shot.WeaponId,out var index)&&pose.Recoils[index].Length>0)
                     shell.Muzzle=pose.Model.Muzzle(index,shell.BarrelSequence%pose.Recoils[index].Length,pose.Angles[index],DisplayHeading(source));
             }

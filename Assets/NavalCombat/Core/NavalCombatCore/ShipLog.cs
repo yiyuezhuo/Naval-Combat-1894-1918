@@ -492,6 +492,8 @@ namespace NavalCombatCore
         public string namedShipObjectId;
         [System.ComponentModel.DefaultValue(ShipPaintScheme.Auto)]
         public ShipPaintScheme paintScheme;
+        // Campaign ownership may differ from the design's country. Rebound on resume.
+        [XmlIgnore] public Country paintCountry;
 
         [XmlIgnore]
         NamedShip namedShipCache;

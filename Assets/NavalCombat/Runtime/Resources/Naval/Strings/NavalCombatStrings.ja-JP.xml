@@ -8375,8 +8375,9 @@ https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo
   </data>
   <data name="Ui.ShipPaint.Title" xml:space="preserve"><value>艦船の塗装</value></data>
   <data name="Ui.ShipPaint.Realistic" xml:space="preserve"><value>リアル</value></data>
+  <data name="Ui.ShipPaint.Early" xml:space="preserve"><value>初期</value></data>
   <data name="Ui.ShipPaint.Enhanced" xml:space="preserve"><value>強調</value></data>
-  <data name="Ui.ShipPaint.Hint" xml:space="preserve"><value>リアルでは従来の配色を、強調では平時をイメージした塗装を使用します。</value></data>
+  <data name="Ui.ShipPaint.Hint" xml:space="preserve"><value>「リアル」は従来の配色、「初期」は年代を問わず華やかな平時の塗装を使用します。「強調」は各国海軍が平時にも灰色を採用した年に「初期」から「リアル」へ切り替わります。</value></data>
   <data name="Core.ShipGunAppearance.HoodedShield" xml:space="preserve">
     <value>天蓋付き防盾</value>
   </data>

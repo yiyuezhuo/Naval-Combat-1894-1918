@@ -25,6 +25,7 @@ public sealed partial class NavalWorld : MonoBehaviour
     internal Color SelectionColor = new Color32(34,197,94,255);
     public readonly GunneryVisualTracker Gunfire = new();
     public BattleSession Session;
+    int paintYear;
     double originLat, originLon;
     Vector3 focus;
     float distance = 10000, yaw, pitch = 52, bridgeYaw, bridgePitch;
@@ -65,10 +66,10 @@ public sealed partial class NavalWorld : MonoBehaviour
         // Freeze inherited colours before ships can be detached or reassigned.
         var scenario=session.GameState.scenarioState;
         var start=scenario.beginDateTime==default?scenario.dateTime:scenario.beginDateTime;
-        int year=start==default?0:session.ToScenarioTime(start).Year;
+        paintYear=start==default?0:session.ToScenarioTime(start).Year;
         foreach(var ship in session.GameState.shipLogs)
             if(ship.paintScheme==ShipPaintScheme.Auto && ship.shipClass!=null)
-                ship.paintScheme=ShipPaintRules.Battle(ship,year);
+                ship.paintScheme=ShipPaintRules.Battle(ship,paintYear);
         ResetTracks();
         ResetRangeOverlays();
         var ships=session.GameState.shipLogsOnMap.ToList();
@@ -167,8 +168,12 @@ public sealed partial class NavalWorld : MonoBehaviour
         meshes.Add(raw,mesh);
         return mesh;
     }
-    public static Mesh BuildShipModel(ShipClass design,ShipPaintScheme scheme=ShipPaintScheme.NeutralGrey) =>
-        BuildShipMesh(ShipLayoutMesh.Build(design,scheme:scheme),9);
+    public static Mesh BuildShipModel(ShipClass design,ShipPaintScheme scheme=ShipPaintScheme.NeutralGrey,
+        int year=0,CoreUtils.Country owner=CoreUtils.Country.General)
+    {
+        var early=NavalPaintPreferences.UseEarly(design,year,owner);
+        return BuildShipMesh(new ShipLayoutMesh.Model(design,scheme,early).Raw(),9);
+    }
 
     internal static Mesh BuildShipMesh(float[] raw,int actualStride=MeijiPolitics.Rendering.SketchMesh.Stride)
     {
