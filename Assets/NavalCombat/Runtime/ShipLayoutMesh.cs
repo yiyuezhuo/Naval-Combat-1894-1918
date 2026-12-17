@@ -433,12 +433,12 @@ internal static class ShipLayoutMesh
                         break;
                     case ShipGraphicPartKind.Funnel:
                         var rake=(float)p.LongitudinalSlope;
-                        Ellipse(structure,pos,w/2,l/2,h,paint.Funnel,rake);
+                        Vector3 FunnelCenter(float z)=>pos+new Vector3(0,rake*z,z);
+                        var outlet=FunnelCenter(h+.02f);
+                        Funnel(structure,pos,FunnelCenter(h*(1-paint.Cap)),outlet,w,l,paint.Funnel);
+                        FunnelOutlets.Add((outlet,Math.Min(w,l)*.5f));
                         void Band(float z,float thickness,Vector3 tint)=>
-                            Ellipse(structure,pos+new Vector3(0,rake*z,z),w*.516f,l*.516f,thickness,tint,rake);
-                        Band(h*(1-paint.Cap),h*paint.Cap+.02f,new(.026f,.029f,.032f));
-                        float outletHeight=h+.02f;
-                        FunnelOutlets.Add((pos+new Vector3(0,rake*outletHeight,outletHeight),Math.Min(w,l)*.5f));
+                            Ellipse(structure,FunnelCenter(z),w*.516f,l*.516f,thickness,tint,rake);
                         Band(0,h*.035f,shell);
                         if(h>5)foreach(float fraction in new[]{.32f,.65f})
                             Band(h*fraction,.07f,paint.Funnel*.72f);
@@ -1118,6 +1118,28 @@ internal static class ShipLayoutMesh
                     mesh.Quad(Point(r,i),Point(r+1,i),Point(r+1,i+1),Point(r,i+1),color);
                 mesh.Triangle(origin+new Vector3(0,length*cut,0),Point(0,i),Point(0,i+1),color);
                 mesh.Triangle(origin+new Vector3(0,length,0),Point(stations.Length-1,i+1),Point(stations.Length-1,i),color);
+            }
+        }
+        static void Funnel(NavalMesh mesh,Vector3 foot,Vector3 collar,Vector3 outlet,float width,float length,Vector3 body)
+        {
+            // Join the barrel to the wider cap at its lower lip. Only the outlet has a top face.
+            const int sides=16;
+            var black=new Vector3(.026f,.029f,.032f);
+            Vector3 Radial(int i)
+            {
+                float angle=(i%sides)*2*MathF.PI/sides;
+                return new(MathF.Cos(angle)*width,MathF.Sin(angle)*length,0);
+            }
+            for(int i=0;i<sides;i++)
+            {
+                var a=Radial(i);var b=Radial(i+1);
+                var innerA=collar+a*.5f;var innerB=collar+b*.5f;
+                var outerA=collar+a*.516f;var outerB=collar+b*.516f;
+                var topA=outlet+a*.516f;var topB=outlet+b*.516f;
+                mesh.Quad(foot+a*.5f,foot+b*.5f,innerB,innerA,body);
+                mesh.Quad(innerA,innerB,outerB,outerA,black);
+                mesh.Quad(outerA,outerB,topB,topA,black);
+                mesh.Triangle(outlet,topA,topB,black);
             }
         }
         static void Ellipse(NavalMesh mesh,Vector3 position,float rx,float ry,float height,Vector3 color,float rake=0)
