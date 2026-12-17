@@ -19996,6 +19996,8 @@
       <beginDateTime>1916-05-31T15:30:00Z</beginDateTime>
       <seaStateBeaufort>1</seaStateBeaufort>
       <visibility>VeryClear2</visibility>
+      <hasEndDateTime>true</hasEndDateTime>
+      <endDateTime>1916-05-31T16:45:00Z</endDateTime>
       <globalDescription>
         <english>Source: High Seas Fleet, 2nd ed., pp. 64–68.</english>
         <japanese>Source: High Seas Fleet, 2nd ed., pp. 64–68.</japanese>

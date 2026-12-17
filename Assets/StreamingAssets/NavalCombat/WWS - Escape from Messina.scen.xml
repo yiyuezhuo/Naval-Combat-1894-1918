@@ -1690,6 +1690,8 @@
       <beginDateTime>1914-08-08T11:00:00Z</beginDateTime>
       <seaStateBeaufort>3</seaStateBeaufort>
       <visibility>VeryClear2</visibility>
+      <hasEndDateTime>true</hasEndDateTime>
+      <endDateTime>1914-08-08T17:00:00Z</endDateTime>
       <globalDescription>
         <english>A hypothetical interception south of Corfu. Troubridge’s four armoured cruisers patrol eight nautical miles apart. Goeben and Breslau approach from the west. The German track crosses the middle of the screen at 18 knots. The British battlecruisers start 12 nautical miles south of the southern cruiser. High Seas Fleet, 2nd ed., pp. 17–18.</english>
         <japanese>コルフ島南方での仮想迎撃戦。トラウブリッジの装甲巡洋艦4隻が8海里間隔で哨戒する。ゲーベンとブレスラウは西から18ノットで哨戒線中央へ向かう。英巡洋戦艦は南端の巡洋艦から12海里南にいる。『High Seas Fleet』第2版17–18頁。</japanese>

@@ -244,7 +244,7 @@
       "file": "WWH - Jutland - The Run to the South.scen.xml",
       "historical": true,
       "startUtc": "1916-05-31T15:30:00Z",
-      "recommendation": "discouraged",
+      "recommendation": "neutral",
       "names": {
         "english": "WWH - Jutland - The Run to the South",
         "japanese": "WWH - ユトランド沖海戦 - 南への追撃",
@@ -340,7 +340,7 @@
       "file": "SJS - Manual Single Ship Duel.scen.xml",
       "historical": false,
       "startUtc": "1894-09-17T06:30:00Z",
-      "recommendation": "neutral",
+      "recommendation": "discouraged",
       "names": {
         "english": "SJS - Manual Single Ship Duel",
         "japanese": "SJS - 手動操作での1対1戦闘",

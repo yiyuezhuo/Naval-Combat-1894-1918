@@ -2386,6 +2386,8 @@
       <beginDateTime>1914-11-02T00:00:00Z</beginDateTime>
       <visibility>VeryClear1</visibility>
       <seaStateBeaufort>4</seaStateBeaufort>
+      <hasEndDateTime>true</hasEndDateTime>
+      <endDateTime>1914-11-02T02:30:00Z</endDateTime>
       <globalDescription>
         <english>Source: High Seas Fleet, 2nd ed., pp. 32–33.</english>
         <japanese>Source: High Seas Fleet, 2nd ed., pp. 32–33.</japanese>

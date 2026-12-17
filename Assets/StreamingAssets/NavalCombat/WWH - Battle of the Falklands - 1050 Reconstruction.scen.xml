@@ -3665,6 +3665,8 @@
       <beginDateTime>1914-12-08T14:50:00Z</beginDateTime>
       <visibility>ExceptionallyClear</visibility>
       <seaStateBeaufort>0</seaStateBeaufort>
+      <hasEndDateTime>true</hasEndDateTime>
+      <endDateTime>1914-12-09T01:30:00Z</endDateTime>
       <globalDescription>
         <english>The British pursuit is underway. Invincible and Inflexible lead the main force at 24 knots, with Glasgow scouting ahead and the armored cruisers following. The Germans are heading east, with Leipzig at the rear.
 
