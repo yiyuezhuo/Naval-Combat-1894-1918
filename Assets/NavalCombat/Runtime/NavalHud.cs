@@ -10,6 +10,8 @@ public sealed partial class NavalGame
 {
     Button fleetDynamic,fleetOob;
     Label battleClock, battleClockTooltip;
+    Label mapConditions;
+    (VisibilityDescription visibility, int beaufort, string culture) displayedConditions;
     VisualElement previewSquare;
     VisualElement hudRight,hudLog,contactPanel;
     Label contactName,contactType,contactCourse,contactDamage,contactArmament;
@@ -139,6 +141,8 @@ public sealed partial class NavalGame
         var scaleBar=new VisualElement{name="mapScale",pickingMode=PickingMode.Ignore};
         scaleBar.Add(new Label{name="mapScaleText",pickingMode=PickingMode.Ignore});viewport.Add(scaleBar);
         viewport.Add(new Label{name="cursorRange",pickingMode=PickingMode.Ignore});
+        mapConditions=new Label{name="mapConditions",pickingMode=PickingMode.Ignore};
+        viewport.Add(mapConditions);
     }
     bool HasBattleTimeRange()
     {
@@ -236,6 +240,18 @@ public sealed partial class NavalGame
 
     void UpdateMapReference()
     {
+        var state=Session?.GameState?.scenarioState;
+        var strings=NavalText.Instance;
+        if(state!=null && displayedConditions!=(state.visibility,state.seaStateBeaufort,strings.Culture))
+        {
+            var visibility=strings.GetEnum(state.visibility);
+            // The scenario descriptions append a code and percentage after the name.
+            int details=visibility.IndexOf(" (Code",StringComparison.Ordinal);
+            if(details>=0)visibility=visibility.Substring(0,details);
+            mapConditions.text=strings.Get("Visibility: {0}",visibility)+"\n"+
+                strings.Get("Sea State (Beaufort): {0}",state.seaStateBeaufort);
+            displayedConditions=(state.visibility,state.seaStateBeaufort,strings.Culture);
+        }
         var range=Q<Label>("cursorRange");range.text="";
         if(mapHover.HasValue && !modal && SelectedShip!=null && World.SeaPoint(PanelToScreen(mapHover.Value),out var point))
         {
